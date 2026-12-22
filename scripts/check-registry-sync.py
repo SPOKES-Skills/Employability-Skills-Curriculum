@@ -24,6 +24,7 @@ COMPARED_FIELDS = (
     "path",
     "status",
     "slides",
+    "chapters",
     "videos",
     "interactions.implemented",
 )

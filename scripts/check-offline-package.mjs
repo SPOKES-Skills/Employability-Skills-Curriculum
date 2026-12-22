@@ -1,7 +1,7 @@
 // Opens a built offline lessons copy over file://, the way a teacher's
 // computer opens it from a flash drive, and fails on anything that breaks:
 // failed requests, console errors, fonts, images, videos, caption tracks,
-// Dashboard lesson links, and axe WCAG A/AA rules on START HERE.
+// Dashboard lesson links, and axe WCAG A/AA rules on both launch pages.
 //
 // Usage: node scripts/check-offline-package.mjs <package-folder> [--browser chromium|webkit]
 // Build the folder first: python3 scripts/build-offline-package.py --no-zip
@@ -18,10 +18,6 @@ import { chromium, webkit } from "playwright";
 
 const BROWSERS = { chromium, webkit };
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
-// Without a server the Dashboard cannot read lesson-registry.json (it is not
-// in the copy) and shows its built-in FALLBACK_LESSONS list instead.
-const EXPECTED_CONSOLE = /lesson-registry\.json|Cross origin requests are only supported for HTTP/;
-
 function parseArgs(argv) {
   const [packageDir, ...rest] = argv;
   const browserFlag = rest.indexOf("--browser");
@@ -51,13 +47,12 @@ async function openPage(context, file) {
     problems.push(`request failed (${error}): ${decodeURI(request.url())}`);
   });
   page.on("console", (message) => {
-    if (message.type() === "error" && !EXPECTED_CONSOLE.test(message.text())) {
+    if (message.type() === "error") {
       problems.push(`console error: ${message.text().slice(0, 240)}`);
     }
   });
-  // WebKit reports the same registry read as a page error, not a console one.
   page.on("pageerror", (error) => {
-    if (!EXPECTED_CONSOLE.test(error.message)) problems.push(`script error: ${error.message.slice(0, 240)}`);
+    problems.push(`script error: ${error.message.slice(0, 240)}`);
   });
   await page.goto(pathToFileURL(file).href, { waitUntil: "load" });
   return { page, problems };
@@ -101,29 +96,49 @@ async function inspectMedia() {
   return problems;
 }
 
+async function checkAccessibility(page, axeSource, problems) {
+  await page.addScriptTag({ content: axeSource });
+  // Use loaded styles. Browsers block axe's second request for local CSS over file://.
+  const axe = await page.evaluate((tags) => window.axe.run(document, { preload: false, runOnly: { type: "tag", values: tags } }), AXE_TAGS);
+  for (const violation of axe.violations) problems.push(`axe ${violation.id}: ${violation.nodes.length} node(s)`);
+}
+
 async function checkStartPage(context, root, axeSource) {
   const { page, problems } = await openPage(context, path.join(root, "START HERE.html"));
   problems.push(...(await page.evaluate(inspectMedia)));
-  await page.addScriptTag({ content: axeSource });
-  const axe = await page.evaluate((tags) => window.axe.run(document, { runOnly: { type: "tag", values: tags } }), AXE_TAGS);
-  for (const violation of axe.violations) problems.push(`axe ${violation.id}: ${violation.nodes.length} node(s)`);
+  await checkAccessibility(page, axeSource, problems);
   await Promise.all([page.waitForEvent("load"), page.click("a.open")]);
   if (!page.url().endsWith("/lesson-files/Dashboard.html")) problems.push(`"Open the lessons" went to ${page.url()}`);
   await page.close();
   return problems;
 }
 
-async function checkDashboard(context, root, lessons) {
+async function checkDashboard(context, root, lessons, axeSource) {
   const { page, problems } = await openPage(context, path.join(root, "lesson-files", "Dashboard.html"));
   await page.waitForFunction(() => document.querySelectorAll("#dashboardGrid a[href]").length > 0, null, { timeout: 10000 })
     .catch(() => problems.push("Dashboard showed no lesson cards"));
   problems.push(...(await page.evaluate(inspectMedia)));
-  const links = await page.$$eval("#dashboardGrid a[href]", (anchors) => anchors.map((a) => a.getAttribute("href")));
-  const linked = new Set(links.map((href) => href.split("/")[0]));
-  for (const lesson of lessons) if (!linked.has(lesson)) problems.push(`no Dashboard card links to ${lesson}`);
-  for (const href of links) {
-    if (!existsSync(path.join(root, "lesson-files", href))) problems.push(`Dashboard links to ${href}, which is not in the copy`);
+  await checkAccessibility(page, axeSource, problems);
+  for (const [width, columns] of [[1280, 3], [768, 2], [375, 1]]) {
+    await page.setViewportSize({ width, height: 850 });
+    const fits = await page.evaluate((expected) => {
+      const style = getComputedStyle(document.getElementById("dashboardGrid"));
+      return style.display === "grid" && style.gridTemplateColumns.split(" ").length === expected
+        && document.documentElement.scrollWidth <= innerWidth;
+    }, columns);
+    if (!fits) problems.push("Dashboard layout failed at " + width + "px");
   }
+  const cards = await page.$$eval("#dashboardGrid a[href]", (anchors) => anchors.map((a) => ({
+    href: a.getAttribute("href"),
+    cover: a.querySelector("img")?.getAttribute("src"),
+  })));
+  if (cards.length !== lessons.length) problems.push("Expected one card per packaged lesson");
+  for (const lesson of lessons) {
+    const card = cards.find((c) => c.href === lesson + "/index.html");
+    if (!card) problems.push("Missing direct link to " + lesson);
+    else if (card.cover !== lesson + "/print/s01.jpg") problems.push("Wrong cover for " + lesson);
+  }
+  if (await page.locator('a[href^="bespoke/"]').count()) problems.push("Online wizard link in offline copy");
   await page.close();
   return problems;
 }
@@ -144,7 +159,7 @@ async function run({ root, browser }) {
   const results = [];
   try {
     results.push(["START HERE.html", await checkStartPage(context, root, axeSource)]);
-    results.push(["Dashboard.html", await checkDashboard(context, root, lessons)]);
+    results.push(["Dashboard.html", await checkDashboard(context, root, lessons, axeSource)]);
     for (const lesson of lessons) results.push([lesson, await checkLesson(context, root, lesson)]);
   } finally {
     await instance.close();

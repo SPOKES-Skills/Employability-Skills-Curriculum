@@ -48,6 +48,7 @@ REGISTRY = """{"lessons": [
 TRACKED = {
     "lesson-registry.json": REGISTRY,
     "Dashboard.html": DASHBOARD_HTML,
+    "instructor/guides.css": ".tile {}",
     "SPOKES-Logo.png": "png",
     "fonts/a.woff2": "font",
     "scripts/print-slides.js": "// print",
@@ -55,6 +56,8 @@ TRACKED = {
     "scripts/build-tool.py": "# not for teachers",
     "bespoke/index.html": "<html></html>",
     "lesson-alpha/index.html": LESSON_HTML,
+    "lesson-alpha/START HERE.html": "instructor only",
+    "lesson-alpha/START-HERE.md": "instructor only",
     "lesson-alpha/videos/clip.mp4": "mp4",
     "lesson-alpha/videos/clip.vtt": VTT,
     "lesson-alpha/print/manifest.js": 'window.PRINT = [{"src": "print/s01.jpg"}];',
@@ -117,7 +120,7 @@ class OfflinePackageBuild(unittest.TestCase):
             self.assertTrue((self.files / rel).is_file(), rel)
 
     def test_copies_shared_files_the_pages_use(self):
-        for rel in ("Dashboard.html", "SPOKES-Logo.png", "fonts/a.woff2", "scripts/print-slides.js", "scripts/print-planner.js"):
+        for rel in ("Dashboard.html", "instructor/guides.css", "SPOKES-Logo.png", "fonts/a.woff2", "scripts/print-slides.js", "scripts/print-planner.js"):
             self.assertTrue((self.files / rel).is_file(), rel)
 
     def test_leaves_out_drafts_tools_and_local_files(self):
@@ -133,6 +136,11 @@ class OfflinePackageBuild(unittest.TestCase):
             "lesson-alpha/untracked.txt",
         ):
             self.assertFalse((self.files / rel).exists(), rel)
+
+    def test_instructor_views_stay_out_of_classroom_package(self):
+        for name in ("START HERE.html", "START-HERE.md"):
+            self.assertTrue((self.files / "lesson-alpha/index.html").exists())
+            self.assertFalse((self.files / "lesson-alpha" / name).exists())
 
     def test_embeds_captions_in_the_lesson_page(self):
         html = (self.files / "lesson-alpha/index.html").read_text(encoding="utf-8")

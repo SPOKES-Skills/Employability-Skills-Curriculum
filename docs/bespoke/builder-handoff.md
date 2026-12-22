@@ -10,8 +10,10 @@ choices must survive every save and artifact boundary.
 Review & save. Twelve actual layout thumbnails replace the six starting swatches.
 The compact toolbar edits sample text, size, color, horizontal alignment and
 vertical placement, with one additional text area per role. The preset supplies
-gradient direction. Detailed controls and the guide remain optional. This is local
-implementation; the hosted acceptance boundary below remains in force.
+gradient direction. Detailed controls and the guide remain optional. On October 7
+this was a local implementation. The builder and service have since been deployed,
+and hosted Save, Open and Send passed on October 30. The November 4 note below
+records it.
 
 The optional role fields `headingPlacement`, `bodyPlacement`, `extraText`,
 `extraColor`, `extraSize`, `extraAlignment`, `extraPlacement` and `boxHeadings`
@@ -23,10 +25,11 @@ the escaped additional text and individual box headings, and `design.css` contai
 alignment and placement rules. Deploy the compatible catalog, schema and model
 with the service before accepting these new designs on a hosted installation.
 
-**September 24, 2026:** this implementation is prepared for local review. Service
-behavior has synthetic tests; the revised wizard/service have not been deployed
-or accepted on the hosted environment. September 22 live acceptance describes the
-previous v1 deployment. Do not infer hosted v2 readiness from it or from local tests.
+**November 4, 2026:** the v2 builder and service are deployed. Hosted Save, Open
+and Send passed on October 30: a synthetic Money Management design reached a
+draft proposal pull request through the live workflow (closed as a test). Team
+view links were checked on the deployed service on November 4. The September 22
+acceptance describes the earlier v1 deployment.
 
 The current user decisions are in [decisions.md](decisions.md). They supersede the
 September 23 spec's restricted palette, fixed font pairing and removal of presets.
@@ -67,7 +70,7 @@ the shared font defaults. Navigation and these labels do not change the saved
 selection contract or authorize a lesson build.
 
 The [team guide](../../bespoke/team-guide.html) is the instructor-facing reference.
-Its connected Save/Open/Send instructions do not establish hosted v2 acceptance.
+Hosted Save, Open and Send passed on October 30, 2026.
 The local preview uses Save test design/Open test design and blocks review delivery.
 
 ## Selection and recovery contract
@@ -93,7 +96,7 @@ submission timestamp, plus a complete `design`:
   visibility, sample words, chapter/activity labels and decorative watermarks.
   Explicit inherit values follow shared defaults. Hidden choices retain their values.
 - `design.roles.sidebarText` is optional. When present it is one of the eleven color ids and the generated CSS sets `--role-sidebar-ink` to it. When absent the model picks White or Royal for the sidebar text, as before. Do not add the field to a design that lacks it.
-- `team.builder.name` is optional. It names the one person who edits the design. When absent, the Team Leader in `team.spokesperson.name` is the builder.
+- `team.builder.name` is optional. It names the one person who edits the design. When absent, the spokesperson in `team.spokesperson.name` is the builder.
 
 Each present role record is closed and includes the original required fields;
 the October 7 additions are optional for backward compatibility. Designs without the extension
@@ -186,8 +189,8 @@ Private team links and service credentials must stay out of proposals/logs.
 Proposals are public repository artifacts; use work contact details and non-sensitive
 sample text. [Shared service setup](auto-handoff-setup.md) describes provisioning
 and hosted acceptance. Deploy the updated service authority/schema/model before
-exposing v2 writes, then perform hosted acceptance. No deployment or production
-configuration change is included in this local implementation.
+exposing v2 writes, then perform hosted acceptance. For v2 this was done on
+October 30, 2026.
 
 ## For a separately authorized lesson build
 

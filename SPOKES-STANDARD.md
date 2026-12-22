@@ -129,6 +129,12 @@ There are no predefined theme packages. Each lesson's design is made for that le
 - **Rule:** All fonts must be self-hosted from the repo `fonts/` directory via `@font-face` rules with `font-display: swap`. External font CDN links (`fonts.googleapis.com` / `fonts.gstatic.com`) are prohibited.
 - **Rationale:** Self-hosted fonts render identically offline, over `file://`, and behind school content filters — CDN links fail silently in all three cases, degrading each lesson's registered typography to fallback stacks. `font-display: swap` still applies so text is never invisible while local files load. (Updated 2026-08-17; previously this rule required Google Fonts links to carry `display=swap`.)
 
+### TYP-06: Room-Scale Sizing
+- **Severity:** INFO
+- **Validation:** guideline, checked in a browser by `scripts/check-lesson-fit.mjs`
+- **Rule:** Past 768px wide, a lesson's root font size follows the screen: `clamp(12px, min(2.1vh, 1.181vw), 48px)`, set in a `Room-scale sizing` block in `theme-override`. Every layout size is in rem (run `scripts/lesson-px-to-rem.py`). No rule past 768px wide depends on the screen's height or on a pixel width above 1100. Content slides stop 5.25rem above the bottom, clear of the corner logo and the navigation hint. A slide that holds more than fits is drawn smaller as a whole with `style="--fit: 0.9"` on the slide, never under 0.84 and never on a slide sized from `vh`. Every slide passes `node scripts/check-lesson-fit.mjs`.
+- **Rationale:** A lesson is projected in rooms of many sizes. With the root following the screen, every 16:9 screen is 47.6rem tall, so a slide that fits one fits them all, and text is about 19% larger at 1920x1080 than under the old fixed step. Approved 2026-11-10 (Britt) and applied to the six released lessons.
+
 ---
 
 ## Section 3: Accessibility
@@ -173,7 +179,7 @@ There are no predefined theme packages. Each lesson's design is made for that le
 - **Severity:** CRITICAL
 - **Validation:** deterministic
 - **Rule:** All `<video>` elements must have a `<track kind="captions">` with a VTT file.
-- **Rationale:** WCAG 1.2.2 (Level A) requires captions for prerecorded audio content. 18 of 23 videos across SPOKES lessons lack captions, which is the most numerous CRITICAL accessibility violation in the curriculum.
+- **Rationale:** WCAG 1.2.2 (Level A) requires captions for prerecorded audio content. All 23 videos in the six released lessons carry a captions track.
 
 ### A11Y-08 — Nav Aria Labels
 - **Severity:** WARN
@@ -312,6 +318,8 @@ Generation D merges the best features from three incompatible navigation engine 
 - **`sessionStorage` persistence** (new)
 - **Touch swipe scoped to `.main` with `{ passive: true }`** (from Gen B)
 
+The validator checks that these parts are present in the file. `scripts/test-lesson-navigation.mjs` checks in a browser that they work: keys, the presenter remote, video, tabs, the sidebar, swipes, the print dialog and reduced motion, on every released lesson and the builder template.
+
 ### NAV-01 — ES6 Syntax
 - **Severity:** WARN
 - **Validation:** heuristic
@@ -363,13 +371,17 @@ Generation D merges the best features from three incompatible navigation engine 
 ### NAV-09 — Keyboard Handler Guards
 - **Severity:** CRITICAL
 - **Validation:** heuristic
-- **Rule:** Keyboard handler must guard against `textarea`, `input`, `[role="tablist"]` focus before consuming Space/Arrow keys.
-- **Rationale:** Without guards, pressing Space to type in a textarea or arrow keys to navigate a tablist triggers slide navigation instead, making form inputs and tab components unusable via keyboard.
+- **Rule:** Keyboard handler must guard against `textarea`, `input`, `[role="tablist"]` focus before consuming Space/Arrow keys. In full:
+  - Typing keeps every key. So does an open dialog, wherever focus is. Keys pressed with Ctrl, Alt or Meta are left to the browser.
+  - Space on a focused button, link or other control presses that control.
+  - On a focused tab, the arrows move to the next tab.
+  - A focused video keeps Space (play and pause) always. It keeps the arrows (seek) only while it is part way through, so the arrows still move the deck before it starts and after it ends.
+- **Rationale:** Without guards, pressing Space to type in a textarea or arrow keys to navigate a tablist triggers slide navigation instead, making form inputs and tab components unusable via keyboard. Before 2026-12-01 a video had no guard, so Space on a playing video jumped to the next slide and the video could not be paused from the keyboard.
 
 ### NAV-10 — Touch Swipe Scoping
 - **Severity:** WARN
 - **Validation:** heuristic
-- **Rule:** Touch swipe must be scoped to `.main` element (not `document`) with `{ passive: true }`.
+- **Rule:** Touch swipe must be scoped to `.main` element (not `document`) with `{ passive: true }`. A swipe counts only when it moves more than twice as far across as up or down, and when it did not start on a video, a tab list, a carousel or a text box.
 - **Rationale:** Document-level touch handlers intercept sidebar swipes and browser gestures. Scoping to `.main` ensures swipe navigation only activates on the slide area. `{ passive: true }` tells the browser the handler will not call `preventDefault()`, enabling smooth scrolling performance.
 
 ### NAV-11 — Tab Function Signature
@@ -389,6 +401,24 @@ Generation D merges the best features from three incompatible navigation engine 
 - **Validation:** heuristic
 - **Rule:** Sidebar chapter-header activation toggles list expansion only and maintains `aria-expanded`; navigation occurs via the slide items inside the expanded list.
 - **Rationale:** Header-click navigation moved the projected deck whenever an instructor peeked at a chapter mid-lecture, and screen-reader users received an unannounced context change from a control with no disclosure state. Expand-only headers with `aria-expanded` make the sidebar a safe wayfinding surface. Approved 2026-08-04 (docs/proposal-chapter-header-navigation.md) and applied to all six lessons the same day.
+
+### NAV-14: Presenter Remote Keys
+- **Severity:** INFO
+- **Validation:** guideline
+- **Rule:** The keyboard handler also accepts `PageDown` (next slide), `PageUp` (previous slide), `Home` (first slide) and `End` (last slide). `PageDown` and `PageUp` always move the deck, except while typing, while a dialog is open, or while Ctrl, Alt or Meta is held. `Home` and `End` are left to a video or a tab list while it has focus.
+- **Rationale:** Most presenter remotes send Page Down and Page Up, not the arrow keys, so a lesson that listens only for arrows does not advance from a clicker. Approved 2026-11-09 (Britt) and applied to all six lessons and the builder template the same day. Changed 2026-12-01 (Britt): the first version also ignored these keys while focus was in a video or a tab list, so one mouse click on either left the remote dead. Nothing on a slide uses Page Down or Page Up, so they now always reach the deck.
+
+### NAV-15: A Mouse Click on a Tab Releases Focus
+- **Severity:** INFO
+- **Validation:** checked in a browser by `scripts/test-lesson-navigation.mjs`
+- **Rule:** After a click on a tab with a mouse, pen or finger, the tab gives up keyboard focus, so the arrows and Space move the deck again. A keyboard user keeps focus on the tab: Enter, Space and a scripted click report `event.detail` 0.
+- **Rationale:** A presenter clicks through the tabs on a slide, then presses the arrow key to go on. With focus left on the tab, the arrow changed tabs and the deck seemed stuck. Problem Solving had this fix first; applied to every lesson 2026-12-01.
+
+### NAV-16: The Sidebar Starts Open and Says How to Hide It
+- **Severity:** INFO
+- **Validation:** checked in a browser by `scripts/test-lesson-navigation.mjs`
+- **Rule:** Past 768px wide, a lesson opens with the sidebar showing. A button with the words "Hide menu" sits in the sidebar under the lesson title and closes it. The corner toggle's tooltip reads "Hide menu" while the sidebar is open and "Show menu" while it is closed. Both controls meet MOB-02. The sidebar's look stays open to design (DSN-02).
+- **Rationale:** An instructor should see the menu on the first visit, and should also learn that hiding it gives the slide the whole screen. A bare arrow icon did not say so. Approved 2026-12-01 (Britt): start open, and tell them it can be closed.
 
 ---
 
@@ -510,7 +540,7 @@ Generation D merges the best features from three incompatible navigation engine 
 ### RDM-01 — CSS Reduced Motion Media Query
 - **Severity:** CRITICAL
 - **Validation:** deterministic
-- **Rule:** CSS must include `@media (prefers-reduced-motion: reduce)` that sets all `animation` and `transition` to `0.01ms`.
+- **Rule:** CSS must include `@media (prefers-reduced-motion: reduce)` that sets all `animation` and `transition` durations to `0.01ms` and all `animation-delay` and `transition-delay` values to `0s`. A delay left in place keeps text hidden until it runs out (DSN-10).
 - **Rationale:** Users who enable reduced motion in their OS settings (due to vestibular disorders, motion sensitivity, or preference) must have animations suppressed. Setting durations to `0.01ms` (rather than `0s`) prevents some browsers from skipping the animation entirely and breaking state-dependent CSS.
 
 ### RDM-02 — JS Reduced Motion Detection

@@ -17,7 +17,7 @@ Britt decided these on October 27, 2026.
 
 - Jess opens each segment, and the teams keep their own examples. Jess is the fictional SNAP mom of two from Part 2, and she already has a captioned video. Each segment starts with one Jess moment, such as a payday, a bill, or a suspicious text. Activities keep their current characters, for example the five people in Part 6.
 - Britt will propose a full unification to the teams, with every activity rebuilt around Jess. Until they agree, do not rewrite team examples around Jess.
-- The chapter map below is the working placeholder the team will discuss. The topic map's original single-lesson skeleton is not presented to the team. `lesson-flow.html` is the shareable two-page view of this flow, with the fonts and logo embedded so it opens anywhere. `lesson-flow.pdf` is its print copy for the team.
+- The chapter map below is the working placeholder the team will discuss. The topic map's original single-lesson skeleton is not presented to the team. `lesson-flow.html` is the shareable two-page view of this flow, with the fonts and logo embedded so it opens anywhere. `lesson-flow.pdf` is its print copy for the team. `money-management-lesson-map.html` shows the draft lesson plan as a minute-by-minute map; `build_lesson_map.py` redraws it.
 
 ### Proposed, not yet approved
 
@@ -57,6 +57,8 @@ Eight segments at about 12 minutes each plus about 25 minutes of shared stages i
   5. Independent Application, which is My Money Plan with its next step.
 
   The rubric's student expectations are the seven draft objectives. Rows 2 and 3 describe activities that Parts 3 & 5 and 8 have not built yet, so revise those rows when the teams deliver.
+
+- **Lesson plan.** The draft for team review is `Handouts/Money_Management_Lesson_Plan.docx` (November 9, 2026). It uses the WV Adult Basic Education template from the Part 2 plan and covers the seven objectives, the 13-row activity plan (about 121 minutes), assessment, materials, extensions and draft status. `Handouts/build_money_management_lesson_plan.py` builds it with the Python standard library: change the content in the script and rebuild, not the Word file. Parts 3 & 5, 8 and 9, the knowledge checks and the exit ticket are marked TEAM TO BUILD or TO WRITE.
 
 ## Draft objectives
 
@@ -144,4 +146,5 @@ Git tracks only Part 2. Git ignores the other part folders until licenses and dr
 ## Known stale items
 
 - The Part 2 Teacher's Guide PDF and lesson plan still list the Cushion Challenge at `lesson-Money-Management/cushion-challenge.html`.
-- The guide's source script is fixed. The PDF needs a rebuild with `reportlab`, which this Mac does not have.
+- The guide's source script is fixed. Since November 9, 2026 it also matches the rebalanced Cushion Challenge: Month labels, the $120 tire, the habit and refund split, and Back. The script uses `fpdf2`, `fonttools` and `brotli`, not `reportlab`. Britt rebuilt the PDF on November 9, 2026; two later text fixes (the tire note for an empty cushion and the checklist path) need one more rebuild.
+- The Part 2 lesson plan still uses Payday labels. The game now says Month 1 to Month 4.

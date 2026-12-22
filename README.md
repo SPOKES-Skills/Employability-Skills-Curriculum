@@ -6,21 +6,23 @@ SPOKES interactive employability curriculum system with standards, templates, an
 
 Round 2 teams use BeSpoke during Teams calls to choose the visual style of their
 lessons: colors, fonts, backgrounds, layouts and cards. Britt puts each team's
-private 8-character code in that team's OneDrive folder. Teams use **Save shared
-design** and **Open team design** to save and resume their shared choices across
+private 8-character code in that team's OneDrive folder. Teams use **Save for the
+team** and **Open team design** to save and resume their shared choices across
 computers. One spokesperson operates BeSpoke during the call; OneDrive can hold
 optional files from **Download backup**. No lesson-writing form, coding or GitHub
 account is required for this workflow.
-The current local builder uses **Start → Slide designs → Review & save**. Choose a
-preset or Build my own, use Shared theme and any slide editors optionally, then
-review the effective design. Start with the [BeSpoke visual design guide](bespoke/team-guide.html).
+The builder has four stages: **Lesson & team**, **Pick a look**, **Make it yours**
+and **Send**. Pick a look or choose Build my own. Shared theme and the slide
+editors are optional. On Send, check the design and choose **Send to Britt**.
+Start with the [BeSpoke visual design guide](bespoke/team-guide.html).
 Britt/builders follow [the handoff and design verification procedure](docs/bespoke/builder-handoff.md).
 Administrators follow [shared service setup and hosted acceptance](docs/bespoke/auto-handoff-setup.md).
 The earlier v1 hosted Save/Open/Send flow passed
 [live acceptance](docs/bespoke/verification-2026-09-22.md), including two browser
-sessions and a real review proposal. The current v2 builder is for local review;
-its synthetic tests do not establish hosted v2 acceptance. In that local preview,
-Save test design and Open test design use a local test service, and Send is disabled.
+sessions and a real review proposal. The current v2 builder is live on GitHub
+Pages. Its hosted Save, Open and Send passed on October 30, 2026. A local preview
+runs only on `localhost`, for developers. There the buttons read Save test design
+and Open test design, they use a local test service, and Send is hidden.
 The six Phase 1 lessons are out of QA and ready for teaching (September 23, 2026).
 Phase 2 (Round 2) builds six new lessons with instructor teams: Goal Setting,
 Money Management - Budget, Professionalism and Diversity, Knowing Your Rights in
@@ -46,7 +48,7 @@ Earlier review evidence:
 - `SPOKES-Project-Plan.md` — phased project delivery plan
 - `SPOKES-Master-Action-Plan.md` — consolidated issue register + sprint plan
 - `Dashboard.html` — curriculum launcher/dashboard (`index.html` redirects here)
-- `bespoke/` — BeSpoke instructor visual design builder; v2 is under local review, with the earlier v1 hosted acceptance recorded separately
+- `bespoke/`: BeSpoke instructor visual design builder. The v2 builder is live on GitHub Pages, and its hosted Save, Open and Send passed on October 30, 2026. The earlier v1 hosted acceptance is recorded separately.
 - `netlify/` — private-team Save/Open and review handoff service; deploy the staged service package
 - `docs/bespoke/decisions.md` — greenlit Bespoke lock decisions
 - `lesson-registry.json` — per-lesson status, theme, and quality-gate registry

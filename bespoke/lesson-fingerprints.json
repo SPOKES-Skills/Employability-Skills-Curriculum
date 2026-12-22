@@ -14,7 +14,7 @@
       "title": "Communicating with the Public",
       "source": {
         "path": "lesson-communicating-with-the-public/index.html",
-        "sha256": "de444474246cd5781f0303bdf86542fe5719630a9af156e6cae036571303784a",
+        "sha256": "92985bf7617c872421d5581d0428aa287f280394c8152b93bd4734bee4de28a6",
         "status": "ready"
       },
       "roles": {
@@ -31,7 +31,7 @@
         "accent": null
       },
       "fonts": {
-        "heading": null,
+        "heading": "crimson-pro",
         "body": "work-sans"
       },
       "background": "crosshatch",
@@ -100,8 +100,7 @@
             "rgb(96, 99, 107)",
             "rgb(0, 64, 113)",
             "rgb(255, 255, 255)",
-            "rgb(0, 19, 63)",
-            "rgba(255, 255, 255, 0.85)"
+            "rgb(0, 19, 63)"
           ],
           "reason": "The colors vary, use transparency, or are outside the eleven exact brand swatches."
         },
@@ -120,9 +119,8 @@
         "fonts.heading": {
           "selector": ".slide-title h1",
           "observed": [
-            "\"Bookman Old Style\", \"Crimson Pro\", serif"
-          ],
-          "reason": "Font declarations differ or begin with a family outside the catalog. Platform fallback is not treated as a known catalog font."
+            "\"Crimson Pro\", serif"
+          ]
         },
         "fonts.body": {
           "selector": ".slide:not(.slide-title):not(.slide-section):not(.slide-closing):not(.slide-video):not(.big-statement) p, .slide:not(.slide-title):not(.slide-section):not(.slide-closing):not(.slide-video):not(.big-statement) li",
@@ -157,48 +155,48 @@
         "slides.title.colors": {
           "selector": ".slide-title background and split panels",
           "observed": [
-            "linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.82) 42%, rgba(255, 255, 255, 0.22) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image1.png\")"
+            "none"
           ],
           "reason": "Photo/composite title has no equivalent one-color or two-color finish."
         },
         "roles.titleBackground": {
           "selector": ".slide-title background / first gradient stop / left split panel",
           "observed": [
-            "linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.82) 42%, rgba(255, 255, 255, 0.22) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image1.png\")"
+            "rgba(0, 0, 0, 0)"
           ],
           "reason": "No single exact first color when null (photo, transparency or more than two stops)."
         },
         "roles.titleBackgroundEnd": {
           "selector": ".slide-title last gradient stop",
           "observed": [
-            "linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.82) 42%, rgba(255, 255, 255, 0.22) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image1.png\")"
+            "none"
           ],
           "reason": "No comparable second color: solid, photo, multi-color split panel, or unsupported gradient."
         },
         "slides.divider.layout": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(110deg, rgba(55, 181, 80, 0.96) 0%, rgba(0, 123, 175, 0.94) 45%, rgba(0, 64, 113, 0.96) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image24.png\"); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(110deg, rgba(55, 181, 80, 0.96) 0%, rgba(0, 123, 175, 0.94) 45%, rgba(0, 64, 113, 0.96) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image24.png\"); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720"
           ],
           "reason": "The reference uses mixed or unsupported values for this characteristic."
         },
         "slides.divider.watermark": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(110deg, rgba(55, 181, 80, 0.96) 0%, rgba(0, 123, 175, 0.94) 45%, rgba(0, 64, 113, 0.96) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image24.png\"); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(110deg, rgba(55, 181, 80, 0.96) 0%, rgba(0, 123, 175, 0.94) 45%, rgba(0, 64, 113, 0.96) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image24.png\"); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720"
           ]
         },
         "slides.divider.colors": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(110deg, rgba(55, 181, 80, 0.96) 0%, rgba(0, 123, 175, 0.94) 45%, rgba(0, 64, 113, 0.96) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image24.png\"); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(110deg, rgba(55, 181, 80, 0.96) 0%, rgba(0, 123, 175, 0.94) 45%, rgba(0, 64, 113, 0.96) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image24.png\"); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720"
           ],
           "reason": "The reference uses mixed or unsupported values for this characteristic."
         },
         "roles.dividerBackground": {
           "selector": ".slide-section background (every chapter)",
           "observed": [
-            "linear-gradient(110deg, rgba(55, 181, 80, 0.96) 0%, rgba(0, 123, 175, 0.94) 45%, rgba(0, 64, 113, 0.96) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image24.png\"); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(110deg, rgba(55, 181, 80, 0.96) 0%, rgba(0, 123, 175, 0.94) 45%, rgba(0, 64, 113, 0.96) 100%), url(\"lesson-communicating-with-the-public/images/ppt-inspiration/image24.png\"); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720"
           ],
           "reason": "Chapter backgrounds vary or are gradients, photos, overlays or off-palette colors."
         },
@@ -289,7 +287,7 @@
       "title": "Controlling Anger",
       "source": {
         "path": "lesson-controlling-anger/index.html",
-        "sha256": "1d22e9c1601e46b74257eb53d6119cca3e8e1e441bf2fee89a7dd453da7932e5",
+        "sha256": "0dea669c3f2517dffeb517d29557146f054eff32cc84192afc19c98e2706a632",
         "status": "ready"
       },
       "roles": {
@@ -312,8 +310,8 @@
       "background": "diagonal",
       "slides": {
         "title": {
-          "layout": "center",
-          "logo": "above",
+          "layout": "left",
+          "logo": "corner",
           "colors": "solid"
         },
         "divider": {
@@ -391,7 +389,7 @@
         "roles.button": {
           "selector": ".slide .download-btn",
           "observed": [
-            "rgb(211, 178, 87); none",
+            "rgba(0, 0, 0, 0); none",
             "rgb(167, 37, 63); none"
           ],
           "reason": "A gradient, photo, overlay, transparent surface, off-palette color, or mixed surfaces has no single exact swatch."
@@ -423,13 +421,13 @@
         "slides.title.layout": {
           "selector": ".slide-title h1 and ::before/::after geometry",
           "observed": [
-            "text-align:center; split-panels:false; title-in-lower-half:false"
+            "text-align:left; split-panels:false; title-in-lower-half:false"
           ]
         },
         "slides.title.logo": {
           "selector": ".slide-title .logo geometry relative to h1",
           "observed": [
-            "position:static; above-title:true"
+            "position:absolute; above-title:true"
           ]
         },
         "slides.title.colors": {
@@ -454,25 +452,25 @@
         "slides.divider.layout": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "slides.divider.watermark": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "slides.divider.colors": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "roles.dividerBackground": {
           "selector": ".slide-section background (every chapter)",
           "observed": [
-            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "slides.cards.count": {
@@ -549,7 +547,7 @@
       "title": "Employee Accountability",
       "source": {
         "path": "lesson-employee-accountability/index.html",
-        "sha256": "6a0cb8091098a60418abf6cb17669d70126befc1ac62f336285568a29f8b41ce",
+        "sha256": "8e657781516fc7fa61a5f7e002c4ae5086a78f8124016827c6d035f43780a402",
         "status": "ready"
       },
       "roles": {
@@ -572,7 +570,7 @@
       "background": "soft-gradient",
       "slides": {
         "title": {
-          "layout": "center",
+          "layout": "left",
           "logo": "above",
           "colors": "gradient"
         },
@@ -647,6 +645,7 @@
         "roles.button": {
           "selector": ".slide .download-btn",
           "observed": [
+            "rgba(0, 0, 0, 0); none",
             "rgb(0, 64, 113); none",
             "rgb(211, 178, 87); none"
           ],
@@ -680,7 +679,7 @@
         "slides.title.layout": {
           "selector": ".slide-title h1 and ::before/::after geometry",
           "observed": [
-            "text-align:center; split-panels:false; title-in-lower-half:false"
+            "text-align:left; split-panels:false; title-in-lower-half:false"
           ]
         },
         "slides.title.logo": {
@@ -710,25 +709,25 @@
         "slides.divider.layout": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(135deg, rgb(0, 123, 175) 0%, rgb(0, 64, 113) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "linear-gradient(135deg, rgb(0, 123, 175) 0%, rgb(0, 64, 113) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "slides.divider.watermark": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(135deg, rgb(0, 123, 175) 0%, rgb(0, 64, 113) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "linear-gradient(135deg, rgb(0, 123, 175) 0%, rgb(0, 64, 113) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "slides.divider.colors": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(135deg, rgb(0, 123, 175) 0%, rgb(0, 64, 113) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "linear-gradient(135deg, rgb(0, 123, 175) 0%, rgb(0, 64, 113) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "roles.dividerBackground": {
           "selector": ".slide-section background (every chapter)",
           "observed": [
-            "linear-gradient(135deg, rgb(0, 123, 175) 0%, rgb(0, 64, 113) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "linear-gradient(135deg, rgb(0, 123, 175) 0%, rgb(0, 64, 113) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ],
           "reason": "Chapter backgrounds vary or are gradients, photos, overlays or off-palette colors."
         },
@@ -811,7 +810,7 @@
       "title": "Interview Skills",
       "source": {
         "path": "lesson-interview-skills/index.html",
-        "sha256": "69410ecb850b1919e3aedc0dc113e8d8efb82679a9c02f1010df95ec28ad21fd",
+        "sha256": "5d3c489749a527da72b76ec4c14e2c32837849fdff0f780033f594f4cd9c696f",
         "status": "ready"
       },
       "roles": {
@@ -913,7 +912,7 @@
         "roles.button": {
           "selector": ".slide .download-btn",
           "observed": [
-            "rgb(211, 178, 87); none",
+            "rgba(0, 0, 0, 0); none",
             "rgb(0, 19, 63); none"
           ],
           "reason": "A gradient, photo, overlay, transparent surface, off-palette color, or mixed surfaces has no single exact swatch."
@@ -951,7 +950,7 @@
         "slides.title.logo": {
           "selector": ".slide-title .logo geometry relative to h1",
           "observed": [
-            "position:absolute; above-title:false"
+            "position:absolute; above-title:true"
           ]
         },
         "slides.title.colors": {
@@ -976,25 +975,25 @@
         "slides.divider.layout": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "slides.divider.watermark": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "slides.divider.colors": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "roles.dividerBackground": {
           "selector": ".slide-section background (every chapter)",
           "observed": [
-            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1000x720"
+            "none; rgb(0, 19, 63); text-align:center; custom-side-panel:false; watermark:false; frame:1015x720"
           ]
         },
         "slides.cards.count": {
@@ -1063,7 +1062,7 @@
       "title": "Problem Solving & Decision Making",
       "source": {
         "path": "lesson-problem-solving-and-decision-making/index.html",
-        "sha256": "afe42b77f06d964e0f6107bbe484f1508310af87dc31dfd38a9641d23fc54b16",
+        "sha256": "0f9e2f3db78c38481b1262f2d61e1b6f99a152eea90baf42ce70b4b13fafada3",
         "status": "ready"
       },
       "roles": {
@@ -1160,7 +1159,7 @@
         "roles.sidebar": {
           "selector": ".sidebar",
           "observed": [
-            "rgb(6, 23, 53); linear-gradient(rgba(15, 155, 154, 0.14), rgba(0, 0, 0, 0) 288px), none"
+            "rgb(6, 23, 53); linear-gradient(rgba(15, 155, 154, 0.14), rgba(0, 0, 0, 0) 272.102px), none"
           ],
           "reason": "A gradient, photo, overlay, transparent surface, off-palette color, or mixed surfaces has no single exact swatch."
         },
@@ -1232,30 +1231,30 @@
         "slides.divider.layout": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(115deg, rgba(6, 23, 53, 0.98) 0%, rgba(6, 23, 53, 0.96) 39%, rgba(247, 251, 251, 0.94) 39.2%, rgba(255, 250, 240, 0.98) 100%), radial-gradient(circle at 18% 50%, rgba(232, 180, 63, 0.28), rgba(0, 0, 0, 0) 288px); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720",
-            "linear-gradient(115deg, rgba(8, 49, 87, 0.98) 0%, rgba(8, 49, 87, 0.96) 39%, rgba(255, 250, 240, 0.98) 39.2%, rgba(234, 244, 242, 0.98) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(115deg, rgba(6, 23, 53, 0.98) 0%, rgba(6, 23, 53, 0.96) 39%, rgba(247, 251, 251, 0.94) 39.2%, rgba(255, 250, 240, 0.98) 100%), radial-gradient(circle at 18% 50%, rgba(232, 180, 63, 0.28), rgba(0, 0, 0, 0) 272.102px); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720",
+            "linear-gradient(115deg, rgba(8, 49, 87, 0.98) 0%, rgba(8, 49, 87, 0.96) 39%, rgba(255, 250, 240, 0.98) 39.2%, rgba(234, 244, 242, 0.98) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720"
           ],
           "reason": "The reference uses mixed or unsupported values for this characteristic."
         },
         "slides.divider.watermark": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(115deg, rgba(6, 23, 53, 0.98) 0%, rgba(6, 23, 53, 0.96) 39%, rgba(247, 251, 251, 0.94) 39.2%, rgba(255, 250, 240, 0.98) 100%), radial-gradient(circle at 18% 50%, rgba(232, 180, 63, 0.28), rgba(0, 0, 0, 0) 288px); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720",
-            "linear-gradient(115deg, rgba(8, 49, 87, 0.98) 0%, rgba(8, 49, 87, 0.96) 39%, rgba(255, 250, 240, 0.98) 39.2%, rgba(234, 244, 242, 0.98) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(115deg, rgba(6, 23, 53, 0.98) 0%, rgba(6, 23, 53, 0.96) 39%, rgba(247, 251, 251, 0.94) 39.2%, rgba(255, 250, 240, 0.98) 100%), radial-gradient(circle at 18% 50%, rgba(232, 180, 63, 0.28), rgba(0, 0, 0, 0) 272.102px); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720",
+            "linear-gradient(115deg, rgba(8, 49, 87, 0.98) 0%, rgba(8, 49, 87, 0.96) 39%, rgba(255, 250, 240, 0.98) 39.2%, rgba(234, 244, 242, 0.98) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720"
           ]
         },
         "slides.divider.colors": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(115deg, rgba(6, 23, 53, 0.98) 0%, rgba(6, 23, 53, 0.96) 39%, rgba(247, 251, 251, 0.94) 39.2%, rgba(255, 250, 240, 0.98) 100%), radial-gradient(circle at 18% 50%, rgba(232, 180, 63, 0.28), rgba(0, 0, 0, 0) 288px); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720",
-            "linear-gradient(115deg, rgba(8, 49, 87, 0.98) 0%, rgba(8, 49, 87, 0.96) 39%, rgba(255, 250, 240, 0.98) 39.2%, rgba(234, 244, 242, 0.98) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(115deg, rgba(6, 23, 53, 0.98) 0%, rgba(6, 23, 53, 0.96) 39%, rgba(247, 251, 251, 0.94) 39.2%, rgba(255, 250, 240, 0.98) 100%), radial-gradient(circle at 18% 50%, rgba(232, 180, 63, 0.28), rgba(0, 0, 0, 0) 272.102px); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720",
+            "linear-gradient(115deg, rgba(8, 49, 87, 0.98) 0%, rgba(8, 49, 87, 0.96) 39%, rgba(255, 250, 240, 0.98) 39.2%, rgba(234, 244, 242, 0.98) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720"
           ]
         },
         "roles.dividerBackground": {
           "selector": ".slide-section background (every chapter)",
           "observed": [
-            "linear-gradient(115deg, rgba(6, 23, 53, 0.98) 0%, rgba(6, 23, 53, 0.96) 39%, rgba(247, 251, 251, 0.94) 39.2%, rgba(255, 250, 240, 0.98) 100%), radial-gradient(circle at 18% 50%, rgba(232, 180, 63, 0.28), rgba(0, 0, 0, 0) 288px); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720",
-            "linear-gradient(115deg, rgba(8, 49, 87, 0.98) 0%, rgba(8, 49, 87, 0.96) 39%, rgba(255, 250, 240, 0.98) 39.2%, rgba(234, 244, 242, 0.98) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(115deg, rgba(6, 23, 53, 0.98) 0%, rgba(6, 23, 53, 0.96) 39%, rgba(247, 251, 251, 0.94) 39.2%, rgba(255, 250, 240, 0.98) 100%), radial-gradient(circle at 18% 50%, rgba(232, 180, 63, 0.28), rgba(0, 0, 0, 0) 272.102px); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720",
+            "linear-gradient(115deg, rgba(8, 49, 87, 0.98) 0%, rgba(8, 49, 87, 0.96) 39%, rgba(255, 250, 240, 0.98) 39.2%, rgba(234, 244, 242, 0.98) 100%); rgba(0, 0, 0, 0); text-align:center; custom-side-panel:true; watermark:false; frame:1015x720"
           ],
           "reason": "Chapter backgrounds vary or are gradients, photos, overlays or off-palette colors."
         },
@@ -1325,7 +1324,7 @@
       "title": "Time Management",
       "source": {
         "path": "lesson-time-management/index.html",
-        "sha256": "17f56cae6e1785b602a32fa214a6d3233d4d8f173534a3ab79a37bf39ace773f",
+        "sha256": "d03b7eb8c866b5a829cc2be503f5951a5095f239193f0ff8933989face8beebf",
         "status": "ready"
       },
       "roles": {
@@ -1415,7 +1414,8 @@
           "observed": [
             "rgb(96, 99, 107)",
             "rgb(18, 63, 92)",
-            "rgba(255, 255, 255, 0.85)",
+            "rgb(255, 255, 255)",
+            "rgb(0, 19, 63)",
             "rgb(16, 32, 51)"
           ],
           "reason": "The colors vary, use transparency, or are outside the eleven exact brand swatches."
@@ -1423,7 +1423,7 @@
         "roles.sidebar": {
           "selector": ".sidebar",
           "observed": [
-            "rgb(16, 32, 51); linear-gradient(rgba(0, 167, 157, 0.18), rgba(0, 0, 0, 0) 288px), none"
+            "rgb(16, 32, 51); linear-gradient(rgba(0, 167, 157, 0.18), rgba(0, 0, 0, 0) 272.102px), none"
           ],
           "reason": "A gradient, photo, overlay, transparent surface, off-palette color, or mixed surfaces has no single exact swatch."
         },
@@ -1498,26 +1498,26 @@
         "slides.divider.layout": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(115deg, rgba(16, 32, 51, 0.98) 0%, rgba(16, 32, 51, 0.96) 38%, rgba(255, 248, 234, 0.96) 38.2%, rgba(251, 253, 254, 0.98) 100%); rgba(0, 0, 0, 0); text-align:left; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(115deg, rgba(16, 32, 51, 0.98) 0%, rgba(16, 32, 51, 0.96) 38%, rgba(255, 248, 234, 0.96) 38.2%, rgba(251, 253, 254, 0.98) 100%); rgba(0, 0, 0, 0); text-align:left; custom-side-panel:true; watermark:false; frame:1015x720"
           ],
           "reason": "The reference uses mixed or unsupported values for this characteristic."
         },
         "slides.divider.watermark": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(115deg, rgba(16, 32, 51, 0.98) 0%, rgba(16, 32, 51, 0.96) 38%, rgba(255, 248, 234, 0.96) 38.2%, rgba(251, 253, 254, 0.98) 100%); rgba(0, 0, 0, 0); text-align:left; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(115deg, rgba(16, 32, 51, 0.98) 0%, rgba(16, 32, 51, 0.96) 38%, rgba(255, 248, 234, 0.96) 38.2%, rgba(251, 253, 254, 0.98) 100%); rgba(0, 0, 0, 0); text-align:left; custom-side-panel:true; watermark:false; frame:1015x720"
           ]
         },
         "slides.divider.colors": {
           "selector": ".slide-section (every chapter)",
           "observed": [
-            "linear-gradient(115deg, rgba(16, 32, 51, 0.98) 0%, rgba(16, 32, 51, 0.96) 38%, rgba(255, 248, 234, 0.96) 38.2%, rgba(251, 253, 254, 0.98) 100%); rgba(0, 0, 0, 0); text-align:left; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(115deg, rgba(16, 32, 51, 0.98) 0%, rgba(16, 32, 51, 0.96) 38%, rgba(255, 248, 234, 0.96) 38.2%, rgba(251, 253, 254, 0.98) 100%); rgba(0, 0, 0, 0); text-align:left; custom-side-panel:true; watermark:false; frame:1015x720"
           ]
         },
         "roles.dividerBackground": {
           "selector": ".slide-section background (every chapter)",
           "observed": [
-            "linear-gradient(115deg, rgba(16, 32, 51, 0.98) 0%, rgba(16, 32, 51, 0.96) 38%, rgba(255, 248, 234, 0.96) 38.2%, rgba(251, 253, 254, 0.98) 100%); rgba(0, 0, 0, 0); text-align:left; custom-side-panel:true; watermark:false; frame:1000x720"
+            "linear-gradient(115deg, rgba(16, 32, 51, 0.98) 0%, rgba(16, 32, 51, 0.96) 38%, rgba(255, 248, 234, 0.96) 38.2%, rgba(251, 253, 254, 0.98) 100%); rgba(0, 0, 0, 0); text-align:left; custom-side-panel:true; watermark:false; frame:1015x720"
           ],
           "reason": "Chapter backgrounds vary or are gradients, photos, overlays or off-palette colors."
         },

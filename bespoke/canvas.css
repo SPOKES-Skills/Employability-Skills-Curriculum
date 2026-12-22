@@ -4,6 +4,8 @@
    too and their Slide options drawer scrolls on its own. Phones (760px and narrower)
    keep the stacked layout. Chrome only; lesson colors stay inside the preview. */
 :root{--bar-h:52px}
+/* Shown beside the docked editor (761px and up, below); the phone layout keeps the stage panel's own Continue button. */
+#btnToSend{display:none}
 
 /* ---- Top bar ---------------------------------------------------------- */
 .app-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:var(--bar-h);padding:4px 16px;background:#fff;border-bottom:1px solid var(--line)}
@@ -68,7 +70,7 @@ body:has(.workspace[data-editor=true]) #btnMenuOptions{display:flex}
 /* Notices stay slim; the session strip appears only when it holds a decision. */
 .notice{padding:8px 16px;font-size:var(--fs-sm)}
 .team-session{display:none;padding:8px 16px;background:#fff5d7;border-bottom:1px solid #d3b257;font-size:var(--fs-sm)}
-.team-session:has(#btnLoadLatest:not([hidden]),#btnKeepLocal:not([hidden]),#btnCheckStatus:not([hidden]),#historyPanel:not([hidden]),#lastReviewReceipt:not([hidden])){display:flex}
+.team-session:has(#btnCheckStatus:not([hidden]),#historyPanel:not([hidden]),#lastReviewReceipt:not([hidden])){display:flex}
 .team-session[hidden]{display:none}
 .team-session .review-receipt{margin:0}
 
@@ -96,7 +98,7 @@ body:has(.workspace[data-editor=true]) #btnMenuOptions{display:flex}
  .workspace[data-editor=true]{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:start;min-height:calc(100dvh - var(--bar-h));background:#eef1f4}
  .workspace[data-editor=true][data-options=true]{grid-template-columns:150px minmax(0,1fr) 380px}
  .workspace[data-editor=true] .slide-rail{position:sticky;top:var(--bar-h);grid-column:1;height:calc(100dvh - var(--bar-h));padding:12px 8px;overflow:auto;border-right:1px solid var(--line);background:#fff}
- .workspace[data-editor=true] .slide-rail h2,.workspace[data-editor=true] .slide-rail>p{display:none}
+ .workspace[data-editor=true] .slide-rail>p{display:none}
  .workspace[data-editor=true] .preview-pane{position:relative;grid-column:2;min-width:0;padding:10px 32px 24px}
  .workspace[data-editor=true] .chrome-rail,.workspace[data-editor=true][data-options=true] .chrome-rail{position:sticky;top:var(--bar-h);grid-column:3;height:calc(100dvh - var(--bar-h));overflow:auto;border-left:1px solid var(--line);background:#fff;box-shadow:-8px 0 24px #00133f14}
  .workspace[data-editor=true][data-options=false] .chrome-rail{display:none}
@@ -111,6 +113,9 @@ body:has(.workspace[data-editor=true]) #btnMenuOptions{display:flex}
 }
 
 @media(min-width:761px){
+ /* The options drawer can hide at every docked width (761px and up), taking the stage's own Continue button with it,
+    so the heading row carries one. */
+ .workspace[data-editor=true] #btnToSend{display:inline-flex}
  /* Docked toolbar: in normal flow above the slide. When it needs more room it wraps and pushes the slide down. */
  .context-toolbar.is-docked{display:flex;flex-wrap:wrap;align-items:end;gap:8px 10px;margin:0;padding:8px 10px;border:1px solid var(--line);border-radius:var(--radius-dialog);background:#fff;box-shadow:0 4px 14px #00133f14}
  .context-toolbar.is-docked .toolbar-field{flex:0 0 auto;max-width:170px;color:var(--muted);font-size:var(--fs-2xs)}

@@ -1,13 +1,15 @@
 name: Spoke Signals
-run-name: ${{ inputs.submission_id && format('Bespoke receipt {0} {1}', inputs.lesson_id, inputs.submission_id) || format('Spoke Signal {0}', github.event.issue.number || github.run_id) }}
+run-name: ${{ inputs.submission_id && format('Bespoke receipt {0} {1}', inputs.lesson_id, inputs.submission_id) || format('Spoke Signal {0}', github.run_id) }}
 
 # Opens a lesson-tagged PR from a Bespoke submission.
 # BeSpoke dispatches a saved revision through its authenticated handoff service.
-# The browser never holds a GitHub token. Issues/manual dispatch remain builder fallbacks.
+# The browser never holds a GitHub token. A manual dispatch from the Actions tab
+# (by someone with write access, no receipt) is the builder fallback.
+# There is no issue trigger: any GitHub account can open an issue, so an issue
+# must never start this workflow. scripts/test-bespoke-workflow-trigger.mjs
+# fails if one comes back.
 
 on:
-  issues:
-    types: [opened, edited]
   workflow_dispatch:
     inputs:
       payload_json:
@@ -15,7 +17,7 @@ on:
         required: true
         type: string
       submission_id:
-        description: "Stable saved-design receipt ID (service only; leave empty for manual intake)"
+        description: "Stable saved-design receipt ID (service only; leave empty for a manual dispatch)"
         required: false
         type: string
       lesson_id:
@@ -23,21 +25,17 @@ on:
         required: false
         type: string
 
+# Only the "Create pull request" step needs these: contents to push the
+# bespoke-signal branch, pull-requests to open the draft PR.
 permissions:
   contents: write
   pull-requests: write
-  issues: write
 
 jobs:
   open-pr:
     concurrency:
-      group: spoke-signal-${{ inputs.submission_id && format('{0}-{1}', inputs.lesson_id, inputs.submission_id) || github.event.issue.number || github.run_id }}
+      group: spoke-signal-${{ inputs.submission_id && format('{0}-{1}', inputs.lesson_id, inputs.submission_id) || github.run_id }}
       cancel-in-progress: false
-    if: >
-      github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'issues' &&
-       (contains(github.event.issue.title, '[Spoke Signal]') ||
-        contains(join(github.event.issue.labels.*.name, ','), 'spoke-signal')))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -49,69 +47,13 @@ jobs:
         id: payload
         uses: actions/github-script@v7
         env:
-          DISPATCH_PAYLOAD: ${{ github.event_name == 'workflow_dispatch' && inputs.payload_json || '' }}
+          DISPATCH_PAYLOAD: ${{ inputs.payload_json }}
         with:
           script: |
             const fs = require('fs');
-            // Issue bodies are attacker-controlled. These linear indexOf scans
-            // replace nested lazy regexes that backtracked super-linearly
-            // (ReDoS) and return exactly what those regexes captured.
-            const skipSpace = (text, from) => {
-              let i = from;
-              while (i < text.length && /\s/.test(text[i])) i++;
-              return i;
-            };
-            // begin marker, then ```json <payload> ```, then end marker.
-            const fencedPayload = (body) => {
-              const beginMarker = '<!-- bespoke-payload:begin -->';
-              const begin = body.indexOf(beginMarker);
-              const open = begin === -1 ? -1 : body.indexOf('```json', begin + beginMarker.length);
-              const close = open === -1 ? -1 : body.indexOf('```', open + 7);
-              if (close === -1 || body.indexOf('<!-- bespoke-payload:end -->', close + 3) === -1) return null;
-              return body.slice(skipSpace(body, open + 7), close);
-            };
-            // Only the first ```json block that opens with "{" can match: a
-            // later block starts further on, so it cannot find a schema or
-            // closing brace that the first one missed.
-            const firstJsonBrace = (body) => {
-              for (let open = body.indexOf('```json'); open !== -1; open = body.indexOf('```json', open + 7)) {
-                const at = skipSpace(body, open + 7);
-                if (body[at] === '{') return at;
-              }
-              return -1;
-            };
-            // ```json {... "schema": "bespoke-selection/v1|v2" ...} ```
-            const barePayload = (body) => {
-              const start = firstJsonBrace(body);
-              if (start === -1) return null;
-              const schema = /"schema"\s*:\s*"bespoke-selection\/v[12]"/g;
-              schema.lastIndex = start + 1;
-              if (!schema.exec(body)) return null;
-              for (let end = body.indexOf('}', schema.lastIndex); end !== -1; end = body.indexOf('}', end + 1)) {
-                if (body.startsWith('```', skipSpace(body, end + 1))) return body.slice(start, end + 1);
-              }
-              return null;
-            };
-            let raw = '';
-            if (context.eventName === 'workflow_dispatch') {
-              raw = process.env.DISPATCH_PAYLOAD || '';
-            } else {
-              const body = context.payload.issue.body || '';
-              const fence = fencedPayload(body);
-              if (fence !== null) {
-                raw = fence;
-              } else {
-                const alt = barePayload(body);
-                if (alt === null) {
-                  core.setFailed('No bespoke-selection JSON payload found in issue body.');
-                  return;
-                }
-                raw = alt;
-              }
-            }
             let data;
             try {
-              data = JSON.parse(raw.trim());
+              data = JSON.parse((process.env.DISPATCH_PAYLOAD || '').trim());
             } catch (e) {
               core.setFailed('Invalid JSON payload: ' + e.message);
               return;
@@ -163,22 +105,8 @@ jobs:
             Selection validation and Bespoke regression tests ran in this workflow.
             Approve the GitHub-token-created PR workflow runs and require full quality before merging.
 
-            ${{ github.event_name == 'issues' && format('Source issue: #{0}', github.event.issue.number) || 'Source: workflow_dispatch' }}
+            Source: workflow_dispatch
           labels: |
             bespoke
             spoke-signal
           draft: true
-
-      - name: Comment on issue
-        if: github.event_name == 'issues' && steps.proposal.outputs.pull-request-url != ''
-        uses: actions/github-script@v7
-        env:
-          PROPOSAL_URL: ${{ steps.proposal.outputs.pull-request-url }}
-        with:
-          script: |
-            await github.rest.issues.createComment({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-              body: 'Validated design proposal: ' + process.env.PROPOSAL_URL + '. Britt must review this draft before any lesson build. The intake template still needs the team’s full content.'
-            });

@@ -2,7 +2,7 @@
 window.SPOKES_PRINT_MANIFEST = {
   "version": 1,
   "lessonTitle": "Controlling Anger",
-  "sourceHash": "e5388eebf874e856bf591a6bc05058e758e55277fbc8eb1a45de9f306913534f",
+  "sourceHash": "531258174a968b9ad383b5ea70353c8831be236eb87dfa1c0673f9179763b0b9",
   "pictures": [
     {
       "slide": 1,
@@ -214,11 +214,38 @@ window.SPOKES_PRINT_MANIFEST = {
     {
       "slide": 24,
       "title": "12 Ways to Manage Anger",
-      "label": "",
+      "label": "section 1 of 4",
       "student": "print/s24.jpg",
       "teacher": "print/s24.jpg",
       "width": 2400,
-      "height": 1604
+      "height": 1352
+    },
+    {
+      "slide": 24,
+      "title": "12 Ways to Manage Anger",
+      "label": "section 2 of 4",
+      "student": "print/s24-v2.jpg",
+      "teacher": "print/s24-v2.jpg",
+      "width": 2400,
+      "height": 1352
+    },
+    {
+      "slide": 24,
+      "title": "12 Ways to Manage Anger",
+      "label": "section 3 of 4",
+      "student": "print/s24-v3.jpg",
+      "teacher": "print/s24-v3.jpg",
+      "width": 2400,
+      "height": 1352
+    },
+    {
+      "slide": 24,
+      "title": "12 Ways to Manage Anger",
+      "label": "section 4 of 4",
+      "student": "print/s24-v4.jpg",
+      "teacher": "print/s24-v4.jpg",
+      "width": 2400,
+      "height": 1352
     },
     {
       "slide": 26,
@@ -245,7 +272,7 @@ window.SPOKES_PRINT_MANIFEST = {
       "student": "print/s28.jpg",
       "teacher": "print/s28.jpg",
       "width": 2400,
-      "height": 1436
+      "height": 1352
     },
     {
       "slide": 29,
@@ -254,7 +281,7 @@ window.SPOKES_PRINT_MANIFEST = {
       "student": "print/s29.jpg",
       "teacher": "print/s29-t.jpg",
       "width": 2400,
-      "height": 1513
+      "height": 1352
     },
     {
       "slide": 30,

@@ -1773,6 +1773,8 @@
         *::before,
         *::after {
           animation-duration: 0.01ms !important;
+          animation-delay: 0s !important;
+          transition-delay: 0s !important;
           animation-iteration-count: 1 !important;
           transition-duration: 0.01ms !important;
           scroll-behavior: auto !important;
@@ -2532,9 +2534,13 @@
         if (index < 0) index = 0;
         if (index >= slides.length) index = slides.length - 1;
 
+        // Counted now, so a second press before the change is drawn still moves one more slide.
+        const fromIndex = currentIndex;
+        currentIndex = index;
+
         const doTransition = () => {
-          const departingSlide = slides[currentIndex];
-          if (departingSlide && currentIndex !== index) {
+          const departingSlide = slides[fromIndex];
+          if (departingSlide && fromIndex !== index) {
             departingSlide.querySelectorAll("video").forEach((video) => video.pause());
           }
           currentIndex = index;
@@ -2665,33 +2671,68 @@
       }
 
       // Keyboard navigation
-      document.addEventListener("keydown", (e) => {
-        const target = e.target;
-        if (
-          target instanceof HTMLInputElement ||
-          target instanceof HTMLTextAreaElement ||
-          target instanceof HTMLSelectElement ||
-          target?.closest('[role="tablist"]')
-        ) return;
-        if (e.key === "ArrowRight" || e.key === " ") {
+      // Keys (NAV-09, NAV-14, NAV-15). The same handler in every lesson.
+      document.addEventListener('keydown', (e) => {
+        const target = e.target instanceof Element ? e.target : document.body;
+        if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
+        // Typing keeps every key. So does an open dialog, wherever focus is.
+        if (target.isContentEditable || target.closest('input, textarea, select, [contenteditable="true"]')) return;
+        if (document.querySelector('#printPlanner.open, dialog[open]')) return;
+        const video = target.closest('video');
+        const tab = target.closest('[role="tab"]');
+        // Presenter remotes send PageDown and PageUp. Nothing on a slide uses them, so they always move the deck.
+        if (e.key === 'PageDown' || e.key === 'PageUp') {
           e.preventDefault();
-          nextSlide();
-        } else if (e.key === "ArrowLeft") {
-          e.preventDefault();
-          prevSlide();
+          if (e.key === 'PageDown') nextSlide(); else prevSlide();
+          return;
         }
+        // Home and End belong to a video or a tab list while it has focus.
+        if (e.key === 'Home' || e.key === 'End') {
+          if (video || target.closest('[role="tablist"]')) return;
+          e.preventDefault();
+          showSlide(e.key === 'Home' ? 0 : slides.length - 1);
+          return;
+        }
+        const arrow = e.key === 'ArrowRight' || e.key === 'ArrowLeft';
+        if (!arrow && e.key !== ' ') return;
+        // A video keeps Space (play, pause). It keeps the arrows (seek) only while it is part way through.
+        if (video && (!arrow || (video.currentTime > 0 && !video.ended))) return;
+        // On a focused tab the arrows move to the next tab.
+        if (arrow && tab) {
+          const tabs = [...(tab.closest('[role="tablist"]')?.querySelectorAll('[role="tab"]') ?? [])];
+          if (tabs.length < 2) return;
+          e.preventDefault();
+          const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          next.click();
+          return;
+        }
+        // Space presses whatever control has focus.
+        if (!arrow && target.closest('button, a, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])')) return;
+        e.preventDefault();
+        if (e.key === 'ArrowLeft') prevSlide(); else nextSlide();
       });
 
-      // Touch/swipe support
-      let touchStartX = 0;
-      mainEl.addEventListener("touchstart", (e) => {
-        touchStartX = e.changedTouches[0].screenX;
+      // A mouse click on a tab hands the keyboard back to the deck (NAV-15).
+      // A keyboard user keeps the tab: Enter, Space and a scripted click report detail 0.
+      document.addEventListener('click', (e) => {
+        const tab = e.detail > 0 && e.target instanceof Element ? e.target.closest('.slide [role="tab"]') : null;
+        if (tab) tab.blur();
+      });
+
+      // Swipe (NAV-10): sideways only, and never one that starts on a video, a tab list, a carousel or a text box.
+      let swipeStart = null;
+      mainEl.addEventListener('touchstart', (e) => {
+        const from = e.target instanceof Element ? e.target : null;
+        const owned = from && from.closest('video, [role="tablist"], [class*="carousel"], textarea, input, select');
+        swipeStart = owned ? null : { x: e.changedTouches[0].screenX, y: e.changedTouches[0].screenY };
       }, { passive: true });
-      mainEl.addEventListener("touchend", (e) => {
-        const diff = touchStartX - e.changedTouches[0].screenX;
-        if (Math.abs(diff) > 50) {
-          diff > 0 ? nextSlide() : prevSlide();
-        }
+      mainEl.addEventListener('touchend', (e) => {
+        if (!swipeStart) return;
+        const dx = swipeStart.x - e.changedTouches[0].screenX;
+        const dy = swipeStart.y - e.changedTouches[0].screenY;
+        swipeStart = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) { dx > 0 ? nextSlide() : prevSlide(); }
       }, { passive: true });
 
       document.querySelectorAll(".danger-card").forEach((card) => {

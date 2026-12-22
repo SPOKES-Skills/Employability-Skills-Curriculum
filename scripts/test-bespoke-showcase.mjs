@@ -9,6 +9,7 @@ import {COORDINATOR_NOTE, COORDINATOR_AGREE} from '../bespoke/coordinator-note.m
 import {browserType} from './bespoke-test-browser.mjs';
 import {clickMenuItem} from './bespoke-test-navigation.mjs';
 import {chromeControls, chromeFontSizes, recordMotion, motionSeen, motionTour} from './bespoke-test-chrome.mjs';
+import {proxyPageFile} from './bespoke-test-proxy.mjs';
 
 const server = await createDevServer({port: 0});
 const browser = await browserType.launch({headless: true});
@@ -78,7 +79,7 @@ const openHosted = async (width, height, save = () => ({status: 409, json: {ok: 
       throw new Error('Unexpected synthetic action: ' + body.action);
     }
     const {origin, referer, ...headers} = route.request().headers();
-    await route.fulfill({response: await route.fetch({url: server.baseUrl + url.pathname + url.search, headers})});
+    await proxyPageFile(route, server, {headers});
   });
   const page = await context.newPage();
   page.on('pageerror', e => errors.push(e.message));
@@ -188,12 +189,15 @@ try {
     // A host that is not localhost renders the shared-save wording; the local preview renders "Save test design".
     const context = await browser.newContext({viewport: {width: 1440, height: 900}, reducedMotion: 'reduce'});
     await context.route('http://bespoke.example.test/**', async route => {
-      const url = new URL(route.request().url());
       // The dev server only answers its own origin, so forward the request without the browser's Origin.
       const {origin, referer, ...headers} = route.request().headers();
-      await route.fulfill({response: await route.fetch({url: server.baseUrl + url.pathname + url.search, headers})});
+      await proxyPageFile(route, server, {headers});
     });
-    await context.addInitScript(() => { window.__bespokeAutosave = {enabled: false}; });
+    // A hosted page stays on Lesson & team until it has a team code, so this page already has one.
+    await context.addInitScript(() => {
+      window.__bespokeAutosave = {enabled: false};
+      localStorage.setItem('bespoke-team-session-v2', JSON.stringify({lessonId: 'money-management', editCode: 'synthetic-review-test-access-code', revision: null, savedAt: null, baseSelectionKey: null, pendingSave: null}));
+    });
     const page = await context.newPage();
     page.on('pageerror', e => errors.push(e.message));
     await page.goto('http://bespoke.example.test/bespoke/');
@@ -732,12 +736,11 @@ try {
     await page.locator('#stage-review').click();
     await page.locator('#coordinatorAgree').check();
     await page.locator('#btnSendToBritt').click();
-    const unsaved = 'Save the current shared design before sending it to Britt.';
-    assert.equal(await textOf(page, '#sendFeedback'), unsaved, 'a send that cannot start says why beside the buttons');
-    assert.equal(await textOf(page, '#fileStatus'), unsaved, 'the strip still shows the warning');
-    await page.locator('#btnSendSave').click();
+    // Send saves first (Britt, 2026-11-18). This fake service answers the save with a newer version, so the
+    // send stops there and says why beside the buttons and in the strip.
     await page.locator('#sendFeedback').filter({hasText: 'Someone saved a newer shared version'}).waitFor({timeout: 4000});
     assert.match(await textOf(page, '#fileStatus'), /Someone saved a newer shared version/, 'the strip still shows the conflict');
+    assert.equal(await page.locator('#sendWaitDialog').isVisible(), false, 'nothing was sent');
     await context.close();
     pass('send errors show beside the buttons');
   }

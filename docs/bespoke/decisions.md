@@ -21,6 +21,15 @@ Britt decided these on October 22, 2026 for Part 1 of `docs/superpowers/specs/20
 | 2026-10-29 | Teams are told their design is a suggestion: "Final design choices are made in collaboration with the SPOKES Coordinator. Some parts of your design may not appear in the final lesson." The note sits on Send above the notes field and at the top of the team guide. The team ticks "We have read and understand this note." before sending. **Send to Britt →** stays off until the box is ticked, and the More menu's Send asks for the tick too. The tick lasts for the browser session and is not saved with the design. Britt's final approval (October 22) still stands. |
 | 2026-10-29 | The same note also shows on Pick a look, in the side column above **Make it ours →**, so teams see it before design work starts. The checkbox stays on Send only. Both places read the wording from `bespoke/coordinator-note.mjs`. |
 
+## Send feedback and team-facing status: October 30, 2026
+
+| Date | Decision |
+|---|---|
+| 2026-10-30 | A team enters its team code before it builds. Until the code is accepted, BeSpoke stays on Lesson & team and any move to another stage opens the code dialog. This supersedes the October 9 line "The stage never blocks navigation or Save." The local preview and view links are exempt. Britt found that entering a code after building reset the design. |
+| 2026-10-30 | Entering a code or opening a team link never wipes work already in the browser when no saved design exists. The work stays and counts as unsaved, so Save sends it. A team with a saved design still opens that design, and the replaced browser work stays in the recovery copy. |
+| 2026-10-30 | **Send to Britt** opens a pop-up saying the click worked and the wait can take a minute or two. Britt's test showed the page looked idle for up to two minutes. The pop-up never claims arrival, and it closes on a receipt or a failure message. |
+| 2026-10-30 | Teams see no links to GitHub. The Sent view loses its Details disclosure. The band at the top of the page becomes a status line in plain words, with no receipt id. It reports only what BeSpoke knows: sent, waiting for review, or changed since sending. Showing Britt's review outcome or a written update needs a separate channel that does not exist yet. |
+
 ## Showcase polish: October 19, 2026
 
 Britt approved the showcase polish spec (`docs/superpowers/specs/2026-10-19-bespoke-showcase-polish-design.md`).
@@ -38,7 +47,7 @@ Statement and Fresh Start are not shipped, so the preset rows in the October 2 t
 below no longer apply. Team edit codes are main's 8-character codes, and
 `--reissue all|<lesson-id>` replaces `--rotate-team-codes`. View codes keep this
 branch's hardening: a separate `view:` hash, a broken view table turns off only view
-links, and a view never shows the Team Leader's email, the review notes or the archived
+links, and a view never shows the spokesperson's email, the review notes or the archived
 original. The flow is main's four stages; Quick pick and the step path stay specs.
 ## Merge of main into the presets branch, October 15, 2026
 
@@ -48,7 +57,7 @@ below disagree, this entry wins.
 | October 2 row | Now |
 |---|---|
 | Nine presets | Main's twelve layout presets (October 7) stand. |
-| The builder link goes privately to the Team Leader, and `--rotate-team-codes` replaces edit codes | Edit access uses main's 8-character team codes, kept in each team's OneDrive folder (October 13 and 14). `--reissue all` or `--reissue <lesson-id>` replaces codes. `--rotate-team-codes` is withdrawn. |
+| The builder link goes privately to the spokesperson, and `--rotate-team-codes` replaces edit codes | Edit access uses main's 8-character team codes, kept in each team's OneDrive folder (October 13 and 14). `--reissue all` or `--reissue <lesson-id>` replaces codes. `--rotate-team-codes` is withdrawn. |
 | Team view links | Unchanged: hashed with a `view:` prefix, a broken view table turns off only view links, and the viewer copy leaves out contact details, review notes and the archived original. |
 | Sidebar color and text from the preview | The preview's feature inspector (October 7) edits the sidebar. More options on the sidebar opens Shared theme, which keeps the Sidebar text color choice. |
 
@@ -111,13 +120,13 @@ Britt approved the design in `docs/superpowers/specs/2026-10-02-bespoke-start-pa
 |---|---|
 | Six presets (September 18) | Nine presets. Open Air, Gold Standard and Slate are new, and every preset is redesigned. `scripts/build-bespoke-presets.mjs` is the source. |
 | Sidebar text color is chosen for you (September 24) | Optional choice saved as `design.roles.sidebarText`. Absent means Automatic. Advisory at 4.5 to 1. |
-| Start is one page with Lesson & team, Build my own and six presets (September 24) | A four-screen intake wizard (lesson team, Team Leader, who is building, how the team works), then scratch or preset. Replaced on October 6 by Quick pick; see the October 7 entry above. |
+| Start is one page with Lesson & team, Build my own and six presets (September 24) | A four-screen intake wizard (lesson team, spokesperson, who is building, how the team works), then scratch or preset. Replaced on October 6 by Quick pick; see the October 7 entry above. |
 | Guide me walks slide by slide with four suggested colors (September 30) | Step by step walks twelve steps: colors, layout, fonts. Every color screen shows all eleven. Ships in the second pull request. |
 | Guide me owns the preview while it runs (October 1) | A preview click opens the matching step or the preview editor. Ships in the second pull request. |
 | One private link per team, and it edits (September 22) | Two links per team. The builder link edits. The team view link opens the latest saved design read-only. |
-| The spokesperson operates the preview (September 22) | The saved design names a Team Leader and, when different, one builder as `team.builder.name`. The team decides together on a Teams call with the builder sharing their screen. |
-| A private team link is pinned in the team's channel (September 22) | The team view link is pinned. The builder link goes privately to the Team Leader, who passes it to the one builder. Existing edit codes can be replaced with `--rotate-team-codes` without touching the encryption key. |
-| A view of a design is a frozen snapshot link | The team view link always opens the latest saved design. It leaves out the Team Leader's email, the review notes and any old wizard draft. |
+| The spokesperson operates the preview (September 22) | The saved design names a spokesperson and, when different, one builder as `team.builder.name`. The team decides together on a Teams call with the builder sharing their screen. |
+| A private team link is pinned in the team's channel (September 22) | The team view link is pinned. The builder link goes privately to the spokesperson, who passes it to the one builder. Existing edit codes can be replaced with `--rotate-team-codes` without touching the encryption key. |
+| A view of a design is a frozen snapshot link | The team view link always opens the latest saved design. It leaves out the spokesperson's email, the review notes and any old wizard draft. |
 
 The saved format stays `bespoke-selection/v2`. The service is redeployed before the first pull request merges, because it bundles the schema and the catalog.
 
@@ -215,3 +224,10 @@ shared revisions open unchanged with new readability warnings where necessary. T
 3:1 headings and 4.5:1 supporting text remain guidance on both title and divider
 surfaces, including gradients and patterns. Writes and artifacts preserve the team
 leader’s choice. Defaults/presets meet the guidance.
+
+## Saved-design card: November 6, 2026
+
+| Date | Decision |
+|---|---|
+| 2026-11-06 | Two versions never merge or replace without a click. Replace it applies only to the version it names. |
+| 2026-11-06 | Saved means the service acknowledged it and the screen matches. |

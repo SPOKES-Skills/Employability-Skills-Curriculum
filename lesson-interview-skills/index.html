@@ -60,7 +60,7 @@
 
     /* Sidebar */
     .sidebar {
-      width: 280px;
+      width: 17.5rem;
       background: var(--dark);
       padding: 2rem 1.5rem;
       display: flex;
@@ -71,8 +71,29 @@
     }
 
     .sidebar.collapsed {
-      margin-left: -280px;
+      margin-left: -17.5rem;
     }
+
+    /* NAV-16: a labelled way to hide the menu, under the lesson title. */
+    .sidebar-hide {
+      align-self: flex-start;
+      min-height: 44px;
+      margin: 0 0 0.75rem;
+      padding: 0 0.9rem;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      color: var(--light);
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sidebar-hide:hover { background: rgba(255, 255, 255, 0.12); }
+    .sidebar-hide:active { background: rgba(255, 255, 255, 0.22); }
+    .sidebar-hide:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
     .sidebar-toggle {
       position: absolute;
@@ -181,7 +202,7 @@
     }
 
     .chapter-item.expanded .slide-list {
-      max-height: 500px;
+      max-height: 31.25rem;
     }
 
     .slide-item {
@@ -327,7 +348,7 @@
       margin-top: 2rem;
       padding: 1rem 1.5rem;
       background: rgba(0, 123, 175, 0.06);
-      border-radius: 12px;
+      border-radius: 0.75rem;
       border: 1px solid rgba(0, 123, 175, 0.1);
       align-self: flex-start;
       flex-wrap: wrap;
@@ -377,7 +398,7 @@
       position: absolute;
       bottom: 1.5rem;
       right: 1.5rem;
-      max-width: 80px;
+      max-width: 5rem;
       height: auto;
       opacity: 1;
       z-index: 100;
@@ -535,14 +556,14 @@
     }
 
     .slide-title .divider {
-      width: 120px;
+      width: 7.5rem;
       height: 5px;
       background: var(--gold);
       margin-bottom: 2rem;
     }
 
     .slide-title .logo {
-      max-width: 280px;
+      max-width: 17.5rem;
       height: auto;
       margin-bottom: 2rem;
       background: var(--light);
@@ -611,7 +632,7 @@
     .card {
       background: var(--muted);
       padding: 2rem 2.5rem;
-      border-radius: 12px;
+      border-radius: 0.75rem;
       border-left: 6px solid var(--accent);
       display: flex;
       flex-direction: column;
@@ -651,8 +672,8 @@
     }
 
     .takeaway-num {
-      width: 40px;
-      height: 40px;
+      width: 2.5rem;
+      height: 2.5rem;
       background: var(--primary);
       border-radius: 50%;
       display: flex;
@@ -694,8 +715,8 @@
     }
 
     .smart-letter {
-      width: 44px;
-      height: 44px;
+      width: 2.75rem;
+      height: 2.75rem;
       background: var(--primary);
       border-radius: 8px;
       display: flex;
@@ -736,7 +757,7 @@
 
     .matrix-cell {
       padding: 1.5rem;
-      border-radius: 16px;
+      border-radius: 1rem;
       text-align: center;
       display: flex;
       flex-direction: column;
@@ -777,8 +798,8 @@
       flex: 1;
       perspective: 1000px;
       cursor: pointer;
-      height: 200px;
-      min-width: 110px;
+      height: 12.5rem;
+      min-width: 6.875rem;
     }
 
     .danger-card-inner {
@@ -798,7 +819,7 @@
       width: 100%;
       height: 100%;
       backface-visibility: hidden;
-      border-radius: 16px;
+      border-radius: 1rem;
       padding: 1.25rem;
       text-align: center;
       display: flex;
@@ -826,7 +847,7 @@
     .area-card {
       flex: 1;
       background: var(--primary);
-      border-radius: 16px;
+      border-radius: 1rem;
       padding: 2rem;
       color: var(--light);
     }
@@ -836,8 +857,8 @@
     .area-header { text-align: center; margin-bottom: 1.5rem; }
 
     .area-icon {
-      width: 60px;
-      height: 60px;
+      width: 3.75rem;
+      height: 3.75rem;
       background: var(--accent);
       border-radius: 50%;
       display: flex;
@@ -890,10 +911,10 @@
       font-size: 4.5rem;
       font-weight: 400;
       line-height: 1.3;
-      max-width: 1200px;
+      max-width: 75rem;
     }
 
-    .big-statement p { max-width: 700px; }
+    .big-statement p { max-width: 43.75rem; }
 
     /* Video Embed Slides */
     .slide-video {
@@ -915,7 +936,7 @@
     .video-container {
       position: relative;
       width: 100%;
-      max-width: 1200px;
+      max-width: 75rem;
     }
 
     .video-container iframe {
@@ -939,9 +960,9 @@
     /* Video wrapper with toolbar */
     .video-wrapper {
       width: 100%;
-      max-width: 1170px;
+      max-width: 73.125rem;
       margin: 0 auto;
-      border-radius: 12px;
+      border-radius: 0.75rem;
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
       overflow: hidden;
     }
@@ -957,7 +978,7 @@
       align-items: center;
       background: var(--royal);
       border-radius: 0;
-      padding: 6px 12px;
+      padding: 6px 0.75rem;
     }
 
     .cc-toggle {
@@ -965,15 +986,15 @@
       color: rgba(255, 255, 255, 0.7);
       border: 1.5px solid rgba(255, 255, 255, 0.4);
       border-radius: 4px;
-      padding: 6px 12px;
+      padding: 6px 0.75rem;
       font-family: var(--font-body);
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 1px;
       cursor: pointer;
       transition: all 0.2s ease;
-      min-width: 44px;
-      min-height: 44px;
+      min-width: 2.75rem;
+      min-height: 2.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1000,7 +1021,7 @@
     .activity-box {
       background: rgba(211, 178, 87, 0.1);
       border: 2px solid var(--gold);
-      border-radius: 12px;
+      border-radius: 0.75rem;
       padding: 1.5rem 2rem;
       margin-top: 2rem;
       align-self: stretch;
@@ -1027,15 +1048,15 @@
 
     .split-text { flex: 1; }
     .split-visual {
-      flex: 0 0 300px;
+      flex: 0 0 18.75rem;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
     .visual-circle {
-      width: 250px;
-      height: 250px;
+      width: 15.625rem;
+      height: 15.625rem;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--primary), var(--dark));
       display: flex;
@@ -1129,7 +1150,7 @@
     }
 
     .slide-section .divider {
-      width: 100px;
+      width: 6.25rem;
       height: 5px;
       background: var(--gold);
       margin-top: 2rem;
@@ -1181,7 +1202,7 @@
 
     .confetti {
       position: absolute;
-      top: -30px;
+      top: -1.875rem;
       animation: confettiFall 4s ease-in-out forwards;
       font-size: 1.5rem;
       line-height: 1;
@@ -1195,8 +1216,8 @@
     .closing-box {
       background: rgba(255,255,255,0.1);
       padding: 4rem 5rem;
-      border-radius: 20px;
-      max-width: 800px;
+      border-radius: 1.25rem;
+      max-width: 50rem;
       position: relative;
       z-index: 10;
     }
@@ -1210,7 +1231,7 @@
     }
 
     .closing-box .divider {
-      width: 80px;
+      width: 5rem;
       height: 4px;
       background: var(--gold);
       margin: 0 auto 2rem;
@@ -1255,7 +1276,7 @@
 
     /* ===== Mobile Responsiveness ===== */
     @media (max-width: 768px) {
-      .sidebar { margin-left: -280px; }
+      .sidebar { margin-left: -17.5rem; }
       .sidebar-toggle { display: flex; }
       .slide { padding: 2rem 1.5rem; }
       .slide h1 { font-size: 2.5rem; }
@@ -1263,15 +1284,15 @@
       .cards-grid { grid-template-columns: 1fr; gap: 1rem; }
       .matrix-grid { grid-template-columns: 1fr; gap: 1rem; }
       .dangers-grid { flex-wrap: wrap; gap: 1rem; }
-      .danger-card { min-width: 120px; height: 180px; }
+      .danger-card { min-width: 7.5rem; height: 11.25rem; }
       .split-layout { flex-direction: column; gap: 1.5rem; }
       .split-visual { flex: 0 0 auto; }
-      .visual-circle { width: 150px; height: 150px; font-size: 3rem; }
+      .visual-circle { width: 9.375rem; height: 9.375rem; font-size: 3rem; }
       .areas-grid { flex-direction: column; }
-      .branding-logo { max-width: 50px; bottom: 0.75rem; right: 0.75rem; }
+      .branding-logo { max-width: 3.125rem; bottom: 0.75rem; right: 0.75rem; }
       .nav-hint { bottom: 1rem; font-size: 0.8rem; }
       .slide-title h1 { font-size: 3rem; }
-      .logo { max-width: 150px; }
+      .logo { max-width: 9.375rem; }
       .download-resource { flex-direction: column; align-items: flex-start; }
       .slide-video h2 { font-size: 1.6rem; margin-bottom: 1.5rem; }
       .video-container { max-width: 100%; }
@@ -1283,15 +1304,17 @@
       .slide h2 { font-size: 1.4rem; }
       .slide-title h1 { font-size: 2.2rem; }
       .dangers-grid { flex-direction: column; }
-      .danger-card { height: 160px; }
+      .danger-card { height: 10rem; }
       .big-statement h2 { font-size: 2rem; }
-      .branding-logo { max-width: 40px; bottom: 0.5rem; right: 0.5rem; }
+      .branding-logo { max-width: 2.5rem; bottom: 0.5rem; right: 0.5rem; }
       .slide-video h2 { font-size: 1.3rem; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        transition-delay: 0s !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
       }
@@ -1381,7 +1404,7 @@
     }
 
     .image-split-visual {
-      flex: 0 0 320px;
+      flex: 0 0 20rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1389,8 +1412,8 @@
 
     .image-split-visual img {
       width: 100%;
-      max-width: 320px;
-      border-radius: 12px;
+      max-width: 20rem;
+      border-radius: 0.75rem;
       box-shadow: 0 6px 24px rgba(0,0,0,0.18);
       display: block;
     }
@@ -1504,7 +1527,7 @@
     .slide-title::before { content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 40%; background: var(--royal); z-index: -1; flex: none !important; display: block; }
     .slide-title::after { content: ''; position: absolute; left: 40%; top: 0; height: 100%; right: 0; background: linear-gradient(135deg, var(--primary), var(--dark)); z-index: -1; flex: none !important; display: block; }
     .slide-title h1, .slide-title .subtitle, .slide-title .logo, .slide-title .copyright { position: static; transform: none; }
-    .slide-title .logo { position: absolute; top: 3rem; left: 5rem; max-width: 250px; margin: 0; }
+    .slide-title .logo { position: absolute; top: 3rem; left: 5rem; max-width: 15.625rem; margin: 0; }
     .slide-title h1 { margin-top: 0; max-width: 90%; position: relative; z-index: 2; }
     .slide-title .divider { margin: 1.5rem 0; position: relative; z-index: 2; }
     .slide-title .subtitle { margin-bottom: 0; max-width: 90%; position: relative; z-index: 2; }
@@ -1626,7 +1649,7 @@
 
     .pitch-lab {
       display: grid;
-      grid-template-columns: minmax(270px, 0.8fr) minmax(520px, 1.2fr);
+      grid-template-columns: minmax(16.875rem, 0.8fr) minmax(32.5rem, 1.2fr);
       gap: 1.4rem;
       align-items: stretch;
       flex: 1;
@@ -1674,10 +1697,10 @@
       color: var(--royal);
       display: flex;
       font-size: 3.6rem;
-      height: 132px;
+      height: 8.25rem;
       justify-content: center;
       margin: 1rem 0;
-      width: 132px;
+      width: 8.25rem;
       z-index: 1;
     }
 
@@ -1711,7 +1734,7 @@
       border-radius: 8px;
       box-shadow: 0 12px 26px rgba(0,64,113,0.08);
       display: grid;
-      grid-template-columns: 92px 1fr;
+      grid-template-columns: 5.75rem 1fr;
       min-height: 0;
       overflow: hidden;
     }
@@ -1750,9 +1773,9 @@
       color: var(--light);
       display: flex;
       font-size: 1.1rem;
-      height: 38px;
+      height: 2.375rem;
       justify-content: center;
-      width: 38px;
+      width: 2.375rem;
     }
 
     .pitch-step:nth-child(2) .pitch-step-icon {
@@ -1824,14 +1847,14 @@
         display: grid;
         grid-template-columns: 1fr auto;
         gap: 1rem;
-        min-height: 210px;
+        min-height: 13.125rem;
       }
 
       .pitch-object-icon {
         grid-row: 1 / span 2;
-        height: 130px;
+        height: 8.125rem;
         margin: 0;
-        width: 130px;
+        width: 8.125rem;
       }
     }
 
@@ -1847,10 +1870,10 @@
       }
 
       .pitch-object-icon {
-        height: 108px;
+        height: 6.75rem;
         font-size: 3rem;
         margin: 1rem auto;
-        width: 108px;
+        width: 6.75rem;
       }
 
       .pitch-flow {
@@ -1858,7 +1881,7 @@
       }
 
       .pitch-step {
-        grid-template-columns: 72px 1fr;
+        grid-template-columns: 4.5rem 1fr;
       }
 
       .pitch-step-body {
@@ -1934,10 +1957,10 @@
       color: var(--royal);
       display: flex;
       font-size: 3rem;
-      height: 122px;
+      height: 7.625rem;
       justify-content: center;
       margin-bottom: 1rem;
-      width: 122px;
+      width: 7.625rem;
     }
 
     .interview-core h3 {
@@ -2033,7 +2056,7 @@
       border: 1px solid var(--offwhite);
       border-radius: 8px;
       display: grid;
-      grid-template-columns: 76px 1fr;
+      grid-template-columns: 4.75rem 1fr;
       overflow: hidden;
     }
 
@@ -2098,9 +2121,9 @@
       border: 2px solid rgba(255,255,255,0.22);
       border-radius: 50%;
       display: block;
-      height: 190px;
+      height: 11.875rem;
       margin-bottom: 1rem;
-      width: 190px;
+      width: 11.875rem;
     }
 
     .body-figure h3 {
@@ -2156,7 +2179,7 @@
       border-bottom: 4px solid var(--primary);
       border-radius: 8px;
       color: var(--light);
-      min-height: 190px;
+      min-height: 11.875rem;
       padding: 1rem;
       position: relative;
       overflow: hidden;
@@ -2234,10 +2257,10 @@
       display: flex;
       font-family: var(--font-heading);
       font-size: 1.6rem;
-      height: 48px;
+      height: 3rem;
       justify-content: center;
       margin-bottom: 0.65rem;
-      width: 48px;
+      width: 3rem;
     }
 
     .star-node h3 {
@@ -2345,7 +2368,7 @@
       background: var(--royal);
       border-radius: 8px;
       color: var(--light);
-      min-height: 235px;
+      min-height: 14.6875rem;
       padding: 1rem;
       position: relative;
       overflow: hidden;
@@ -2511,9 +2534,9 @@
       color: var(--royal);
       display: flex;
       font-size: 2.5rem;
-      height: 105px;
+      height: 6.5625rem;
       justify-content: center;
-      width: 105px;
+      width: 6.5625rem;
     }
 
     .final-list {
@@ -2572,11 +2595,11 @@
       content: "";
       border: 2px solid rgba(211,178,87,0.35);
       border-radius: 50%;
-      height: 220px;
+      height: 13.75rem;
       position: absolute;
-      right: -60px;
-      top: -45px;
-      width: 220px;
+      right: -3.75rem;
+      top: -2.8125rem;
+      width: 13.75rem;
     }
 
     .skill-cycle-core span {
@@ -2612,7 +2635,7 @@
       border-left: 7px solid var(--primary);
       border-radius: 8px;
       display: grid;
-      grid-template-columns: 84px 1fr;
+      grid-template-columns: 5.25rem 1fr;
       min-height: 0;
       overflow: hidden;
     }
@@ -2874,8 +2897,8 @@
       left: 3%;
       top: 50%;
       transform: translateY(-50%);
-      width: 200px;
-      height: 200px;
+      width: 12.5rem;
+      height: 12.5rem;
       z-index: 2;
       opacity: 0;
       animation: circleReveal 0.8s ease-out 0.5s both;
@@ -2893,7 +2916,7 @@
     .slide-section .chapter-label,
     .slide-section h2,
     .slide-section .divider {
-      margin-left: 220px;
+      margin-left: 13.75rem;
     }
     @keyframes circleReveal {
       from { opacity: 0; transform: translateY(-50%) scale(0.6); }
@@ -2901,8 +2924,8 @@
     }
     @media (max-width: 768px) {
       .section-circle {
-        width: 100px;
-        height: 100px;
+        width: 6.25rem;
+        height: 6.25rem;
         left: 1.5rem;
         top: 1.5rem;
         transform: none;
@@ -2919,8 +2942,8 @@
     }
     @media (max-width: 480px) {
       .section-circle {
-        width: 80px;
-        height: 80px;
+        width: 5rem;
+        height: 5rem;
       }
     }
 
@@ -2971,7 +2994,7 @@
     .qa-tab-panel {
       background: var(--muted);
       border-left: 4px solid var(--mauve);
-      border-radius: 0 12px 12px 0;
+      border-radius: 0 0.75rem 0.75rem 0;
       padding: 1.5rem 2rem;
     }
 
@@ -3112,7 +3135,7 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 2px;
-      color: var(--primary);
+      color: var(--dark); /* Blue on the pale box was 4.21:1; Dark is 9.52:1. */
       font-weight: 700;
       margin-bottom: 0.75rem;
       font-family: var(--font-body);
@@ -3123,69 +3146,218 @@
       line-height: 1.5;
       margin: 0;
     }
-    /* Classroom-scale typography: sizing is rem-based, so scaling the root
-       font grows content proportionally on large presentation displays.
-       Scoped above the fit-to-slide-guard's 900px height regime so the two
-       never fight. */
-    @media (min-width: 1600px) and (min-height: 920px) {
-      html { font-size: 19px; }
-      /* px-sized imagery doesn't scale with the root font — grow it here */
-      .pitch-object-icon { width: 210px; height: 210px; }
-      .pitch-step-icon { width: 64px; height: 64px; }
+    /* Room-scale sizing (showcase Level 2, 2026-11-10). Every size in this
+       lesson is in rem (scripts/lesson-px-to-rem.py converted the px ones),
+       so the root size sets how large a whole slide is, sidebar included.
+       The root follows the screen: 2.1% of its height, held to 1.181% of its
+       width so a screen narrower than 16:9 never gets more text per line. On
+       any 16:9 screen the slide area beside the open sidebar is 67rem wide
+       and 47.6rem tall, so a slide that fits one screen fits them all. This
+       replaces the 16px and 19px steps and the short-screen rule block.
+       Phones keep the browser's default root size and are unchanged. */
+    @media (min-width: 769px) {
+      html { font-size: clamp(12px, min(2.1vh, 1.181vw), 48px); }
+      /* The 12px floor is what a 1024px-wide 4:3 projector needs: 1.181vw
+         there is 12.1px, so that screen gets the same 67rem slide area as
+         every 16:9 screen. A 13px floor squeezed it to 61rem and five
+         slides overflowed (review, 2026-11-11). */
+
+      /* Fit. The slide area is 47.6rem tall on any 16:9 screen. Content
+         slides start 1.75rem from the top and stop 4.25rem from the bottom.
+         With the 1rem the centering always leaves, that keeps everything
+         5.25rem clear of the bottom, above the corner logo and the
+         navigation hint. Headings sit 1.5rem above what follows.
+
+         A slide that still holds more than fits is drawn smaller as a whole:
+         its style attribute sets --fit (0.9 draws it at 90%). Text and spacing
+         shrink together, so the slide keeps its proportions, and no --fit is
+         under 0.84, the point where text would be smaller on a 1920x1080
+         screen than it was before this change. The bottom padding grows as
+         --fit shrinks so the 5.25rem stays clear. */
+      .slide:not(.slide-title):not(.slide-section):not(.slide-closing):not(.big-statement) {
+        zoom: var(--fit, 1);
+        padding-top: 1.75rem;
+        padding-bottom: calc(5.25rem / var(--fit, 1) - 1rem);
+      }
+      .slide h2 { margin-bottom: 1.5rem; }
+
+      /* Video slides: the player took the slide's full width and its height
+         followed, so with the sidebar closed it ran off the bottom, and with
+         it open the captions button sat under the corner logo. The player's
+         width is now also held to what the height leaves: the screen less
+         the heading, the toolbar and the padding (14.75rem). */
+      .slide.slide-video:not(.slide-title):not(.slide-section):not(.slide-closing):not(.big-statement) {
+        padding-top: 1rem;
+      }
+      .slide-video h2 { margin-bottom: 1rem; }
+      .slide-video .video-wrapper { max-width: min(73.125rem, calc((100vh - 14.75rem) * 16 / 9)); }
+
+      /* The ten "remix" slides fill their height with no spacer under the
+         content, so they stop 5.25rem from the bottom themselves. (On slide
+         10 the checklist pictures reached under the navigation hint.) The
+         selector repeats the fit rule's so that it out-ranks it. Dividing by
+         --fit keeps the gap true when a slide is drawn smaller. The 76px floor
+         clears the navigation hint on a 1024x768 projector, where 1rem is
+         about 12px and 5.25rem falls short of it. */
+      .slide.remix-slide:not(.slide-title):not(.slide-section):not(.slide-closing):not(.big-statement) {
+        padding-bottom: calc(max(5.25rem, 76px) / var(--fit, 1));
+      }
+
+      /* Closing slide: the box's own padding is 2.75rem, so the box fits
+         and stops above the navigation hint. */
+      .closing-box { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+
+      /* Text floors (Level 2, 2026-11-10). The smallest text on a slide is
+         lifted: labels and the captions button to 0.9rem, and reading text
+         that was under 0.9rem to about 1rem. On a 1920x1080 screen that is
+         20px and 23px. */
+      .slide .activity-label, .slide .checkpoint-label, .slide .cc-toggle { font-size: 0.9rem; }
+      /* Slides 6 and 10: the one-line labels. Slide 3: the pitch label. */
+      .slide .skill-cycle-core span, .slide .prep-brief span, .slide .pitch-spotlight-label { font-size: 0.9rem; }
+      /* Slide 18: the five tip cards. */
+      .slide .tip-card p { font-size: 1rem; }
+    }
+
+    /* Showcase repair 2026-11 */
+    /* Defect fixes only: no wording changes. Colors are palette variables.
+       Each rule names the slide it repairs. */
+
+    /* Fonts: point the two font variables at this lesson's registered pair,
+       so every rule that reads var(--font-heading) or var(--font-body) gets
+       Playfair Display and Inter instead of the default pair. This is the
+       pattern lesson-controlling-anger uses. The base :root keeps the
+       defaults TYP-01 requires. */
+    :root { --font-heading: "Playfair Display", serif; --font-body: "Inter", sans-serif; }
+
+    /* Slide 1: the seam sat at 40% and cut through the headline and
+       subtitle. The title stays a two-panel split: the royal panel runs to
+       73% and the blue panel keeps the remaining 27%, both inside the 25 to
+       75% range that scripts/generate-lesson-fingerprints.mjs counts as a
+       split title. The headline and subtitle wrap at 70% of the content
+       width, so every line ends inside the royal panel at 1920x1080,
+       1600x901, 1280x720 and 1024x768, sidebar open or closed. Headline on
+       --royal 18.03:1, subtitle and button text 8.82:1, copyright 5.14:1. */
+    .slide-title::before { width: 73%; }
+    .slide-title::after { left: 73%; }
+    .slide-title h1,
+    .slide-title .subtitle { max-width: 70%; }
+
+    /* Slide 32: the Exit Ticket question was the smallest text on its
+       slide. It takes the heading color, 16.11:1 on the slide background,
+       and 1.6rem on any screen 1164px wide or more. Narrower screens scale
+       down to the old 1.1rem, so on phones it stays under the heading. */
+    .slide .exit-ticket-question {
+      font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+      line-height: 1.3;
+      color: var(--royal);
+      margin-top: -1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    /* Past phone width the heading's bottom margin is 1.5rem (room-scale
+       block above), so the pull-up would set the question against it. */
+    @media (min-width: 769px) {
+      .slide .exit-ticket-question { margin-top: 0; }
+    }
+    /* Showcase Level 3 2026-11: the STAR method as four rising steps, this
+       lesson's one picture. Drawn in the page from palette colors, on the
+       cover, beside the STAR rows on slide 21, and on the closing. Sizes
+       inside the drawing are attributes in its own units, not CSS px. */
+    .star { display: block; overflow: visible; }
+    .star .sr-block { fill: var(--royal); }
+    .star .sr-step-1 .sr-block { fill-opacity: 0.7; }
+    .star .sr-step-2 .sr-block { fill-opacity: 0.8; }
+    .star .sr-step-3 .sr-block { fill-opacity: 0.9; }
+    .star .sr-edge { fill: var(--gold); }
+    .star .sr-letter { font-family: var(--font-heading); font-weight: 600; fill: var(--gold); }
+    .star .sr-word { font-family: var(--font-body); font-weight: 600; fill: var(--light); }
+
+    /* Motion: the steps rise one at a time, Situation to Result, the way
+       an answer is built. Once, when the slide opens, on the cover and on
+       slide 21. The closing is still. With animation off (reduced motion,
+       print) the finished steps show. */
+    @keyframes srRise { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+    .slide-title.active .sr-step, .star-slide.active .sr-step { animation: srRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .slide-title.active .sr-step-1, .star-slide.active .sr-step-1 { animation-delay: 0.5s; }
+    .slide-title.active .sr-step-2, .star-slide.active .sr-step-2 { animation-delay: 0.85s; }
+    .slide-title.active .sr-step-3, .star-slide.active .sr-step-3 { animation-delay: 1.2s; }
+    .slide-title.active .sr-step-4, .star-slide.active .sr-step-4 { animation-delay: 1.55s; }
+
+    /* Slide 21: the steps stand to the right of the STAR rows, which carry
+       the words, so this drawing has letters only. Phones keep the rows
+       alone. */
+    .star-row { display: block; }
+    .star-panel { display: none; }
+    @media (min-width: 769px) {
+      .star-row { display: flex; gap: 2rem; align-items: center; }
+      .star-row .smart-stack { flex: 1; min-width: 0; }
+      .star-panel { display: block; flex: 0 0 12rem; }
+      .star-panel .star { width: 100%; height: auto; aspect-ratio: 580 / 640; }
+      .star-panel .sr-block { fill: var(--dark); }
+    }
+
+    /* Phones keep the cover and the closing they have. */
+    .slide-title .star, .slide-closing .star { display: none; }
+
+    @media (min-width: 769px) {
+      /* Cover: the royal panel runs to 60% and holds the words; the steps
+         rise in the blue panel. Both panels stay inside the 25 to 75% range
+         that BeSpoke counts as a split title. The words start below the
+         logo, so the logo no longer sits on the title. */
+      .slide-title::before { width: 60%; }
+      .slide-title::after { left: 60%; }
+      .slide.slide-title { padding: 10rem 0 5.25rem 5rem; justify-content: flex-start; }
+      .slide-title h1, .slide-title .subtitle { max-width: 34rem; }
+      .slide-title h1 { font-size: 4.2rem; line-height: 1.08; } /* its size before room-scale: 95px at 1920x1080 */
+      .slide-title .logo { top: 2.25rem; max-width: 9.5rem; }
+      .slide-title .download-resource { margin-top: 1.75rem !important; gap: 0.6rem; }
+      .slide-title .download-btn {
+        background: none !important;
+        color: var(--gold) !important;
+        border: 1.5px solid var(--gold);
+        font-size: 0.9rem;
+        padding: 0.5rem 0.85rem;
+      }
+      .slide-title .star, .slide-closing .star {
+        display: block;
+        position: absolute;
+        width: min(27rem, calc(40% - 4rem));
+        height: auto;
+        aspect-ratio: 580 / 640;
+        pointer-events: none;
+      }
+      .slide-title .star { right: 2.5rem; bottom: 5.25rem; }
+
+      /* Closing: the steps on the left, the words on the right with the
+         take-home line largest. The order on screen is set here; the
+         markup keeps its order. Inline styles from the old closing need
+         !important. The rubric button stays: it marks when the rubric is
+         handed out (Britt). */
+      .slide-closing .star { left: 2.5rem; top: 50%; transform: translateY(-50%); width: min(28rem, calc(100% - 41rem)); }
+      .slide.slide-closing .closing-box {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 5rem;
+        width: 32rem;
+        max-width: none;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+      }
+      .slide-closing .closing-box h2 { order: 1; margin: 0; font-size: 4rem; line-height: 1.08; }
+      .slide-closing .closing-box .divider { order: 2; margin: 1.5rem 0; }
+      .slide-closing .closing-box p { order: 3; margin: 0; font-size: 1.75rem; line-height: 1.5; }
+      .slide-closing .closing-box h3 { order: 4; margin: 1.75rem 0 0 !important; font-size: 1.2rem !important; }
+      .slide-closing .closing-box .download-resource { order: 5; justify-content: flex-start !important; margin-top: 1rem !important; }
     }
   </style>
-    <style id="fit-to-slide-guard">
-      @media (min-width: 769px) and (max-height: 900px) {
-        .slide { overflow: hidden; }
-        .slide:not(.slide-title):not(.slide-section):not(.slide-closing):not(.big-statement) {
-          padding-top: clamp(1rem, 2vh, 2rem);
-          padding-bottom: 5.25rem;
-        }
-        .slide h2 {
-          font-size: clamp(2.2rem, 4.2vw, 3.5rem);
-          margin-bottom: clamp(0.75rem, 1.5vh, 1.5rem);
-        }
-        .slide-video {
-          padding-top: 1rem;
-          padding-bottom: 4.75rem;
-        }
-        .slide-video h2 {
-          font-size: clamp(1.4rem, 2vw, 2rem);
-          margin-bottom: 0.75rem;
-        }
-        .video-container,
-        .video-wrapper {
-          max-height: 62vh;
-        }
-        .video-wrapper video,
-        .local-video {
-          max-height: 58vh;
-          object-fit: contain;
-        }
-        .cards-grid,
-        .takeaways,
-        .smart-stack,
-        .matrix-grid,
-        .areas-grid,
-        .dangers-grid {
-          min-height: 0;
-        }
-        .card {
-          padding-top: clamp(1rem, 2vh, 1.6rem);
-          padding-bottom: clamp(1rem, 2vh, 1.6rem);
-        }
-        .card p,
-        .takeaway-item p,
-        .content-list li {
-          font-size: clamp(1rem, 1.6vw, 1.35rem);
-          line-height: 1.35;
-        }
-        .activity-box,
-        .download-resource {
-          margin-top: clamp(0.75rem, 1.8vh, 1.5rem);
-        }
-      }
-    </style>
   </head>
 <body>
   <a href="#mainContent" class="skip-link">Skip to main content</a>
@@ -3193,6 +3365,7 @@
   <div class="container">
     <nav class="sidebar" id="sidebarNav" aria-label="Lesson navigation">
       <div class="sidebar-title">Interview Skills</div>
+      <button type="button" class="sidebar-hide" id="sidebarHide">&#171; Hide menu</button>
       <ul class="chapter-list" id="chapterList"></ul>
 
       <div class="resources-section">
@@ -3227,6 +3400,32 @@
           <a href="Teacher-Resources/Interview_Skills_Teachers_Guide.pdf" target="_blank" rel="noopener noreferrer" class="download-btn" style="background:var(--gold);color:var(--royal);">Teacher's Guide</a>
         </div>
         <p class="copyright">Copyright &copy; 2026 WV Adult Basic Education</p>
+        <svg class="star" viewBox="0 0 580 640" role="img" aria-label="Four rising steps: Situation, Task, Action, Result.">
+          <g class="sr-step sr-step-1">
+            <rect class="sr-block" x="6" y="500" width="139" height="140"/>
+            <rect class="sr-edge" x="6" y="500" width="139" height="6"/>
+            <text class="sr-letter" x="24" y="582" font-size="80">S</text>
+            <text class="sr-word" x="26" y="622" font-size="22">Situation</text>
+          </g>
+          <g class="sr-step sr-step-2">
+            <rect class="sr-block" x="149" y="372" width="139" height="268"/>
+            <rect class="sr-edge" x="149" y="372" width="139" height="6"/>
+            <text class="sr-letter" x="167" y="454" font-size="80">T</text>
+            <text class="sr-word" x="169" y="494" font-size="22">Task</text>
+          </g>
+          <g class="sr-step sr-step-3">
+            <rect class="sr-block" x="292" y="244" width="139" height="396"/>
+            <rect class="sr-edge" x="292" y="244" width="139" height="6"/>
+            <text class="sr-letter" x="310" y="326" font-size="80">A</text>
+            <text class="sr-word" x="312" y="366" font-size="22">Action</text>
+          </g>
+          <g class="sr-step sr-step-4">
+            <rect class="sr-block" x="435" y="116" width="139" height="524"/>
+            <rect class="sr-edge" x="435" y="116" width="139" height="6"/>
+            <text class="sr-letter" x="453" y="198" font-size="80">R</text>
+            <text class="sr-word" x="455" y="238" font-size="22">Result</text>
+          </g>
+        </svg>
       </section>
 
       <!-- Slide 2 — Section Divider: Warm-Up -->
@@ -3489,7 +3688,7 @@
       </section>
 
       <!-- Slide 10 — Researching the Employer -->
-      <section class="slide" data-chapter="3">
+      <section class="slide" data-chapter="3" style="--fit: 0.96;">
         <h2>Researching the Employer</h2>
         <div class="split-layout">
           <div class="split-text">
@@ -3546,7 +3745,7 @@
       <!-- Slide 14 — Video: Dress for Success -->
       <section class="slide slide-video" data-chapter="4">
         <h2>Watch: What to Wear to an Interview</h2>
-        <div class="video-container" style="position:relative; width:100%; max-width:1170px; margin:0 auto;">
+        <div class="video-container" style="position:relative; width:100%; max-width:73.125rem; margin:0 auto;">
           <div class="video-wrapper">
             <video controls preload="none" class="local-video" aria-label="What to Wear to an Interview: Dress Codes, Outfit Ideas, and What to Avoid" style="width:100%;" poster="videos/what-to-wear.jpg">
               <source src="videos/what-to-wear.mp4" type="video/mp4">
@@ -3592,7 +3791,7 @@
       <!-- Slide 16 — Video: Body Language -->
       <section class="slide slide-video" data-chapter="4">
         <h2>Watch: 7 Body Language Tips to Impress at Your Next Interview</h2>
-        <div class="video-container" style="position:relative; width:100%; max-width:1170px; margin:0 auto;">
+        <div class="video-container" style="position:relative; width:100%; max-width:73.125rem; margin:0 auto;">
           <div class="video-wrapper">
             <video controls preload="none" class="local-video" aria-label="7 Body Language Tips to Impress at Your Next Interview" style="width:100%;" poster="videos/body-language.jpg">
               <source src="videos/body-language.mp4" type="video/mp4">
@@ -3679,9 +3878,10 @@
       </section>
 
       <!-- Slide 20 — STAR Method -->
-      <section class="slide" data-chapter="5">
+      <section class="slide star-slide" data-chapter="5" style="--fit: 0.99">
         <h2>The STAR Method</h2>
         <p style="font-size:1.2rem;color:var(--gray);margin-top:-1.5rem;margin-bottom:2rem;">A structured approach for answering behavioral interview questions</p>
+        <div class="star-row">
         <div class="smart-stack">
           <div class="smart-row">
             <div class="smart-letter">S</div>
@@ -3711,6 +3911,31 @@
               <p>Share the outcome. What happened? What did you accomplish? What did you learn from it?</p>
             </div>
           </div>
+        </div>
+        <div class="star-panel">
+          <svg class="star" viewBox="0 0 580 640" aria-hidden="true">
+            <g class="sr-step sr-step-1">
+              <rect class="sr-block" x="6" y="500" width="139" height="140"/>
+              <rect class="sr-edge" x="6" y="500" width="139" height="6"/>
+              <text class="sr-letter" x="24" y="582" font-size="80">S</text>
+            </g>
+            <g class="sr-step sr-step-2">
+              <rect class="sr-block" x="149" y="372" width="139" height="268"/>
+              <rect class="sr-edge" x="149" y="372" width="139" height="6"/>
+              <text class="sr-letter" x="167" y="454" font-size="80">T</text>
+            </g>
+            <g class="sr-step sr-step-3">
+              <rect class="sr-block" x="292" y="244" width="139" height="396"/>
+              <rect class="sr-edge" x="292" y="244" width="139" height="6"/>
+              <text class="sr-letter" x="310" y="326" font-size="80">A</text>
+            </g>
+            <g class="sr-step sr-step-4">
+              <rect class="sr-block" x="435" y="116" width="139" height="524"/>
+              <rect class="sr-edge" x="435" y="116" width="139" height="6"/>
+              <text class="sr-letter" x="453" y="198" font-size="80">R</text>
+            </g>
+          </svg>
+        </div>
         </div>
         <div class="download-resource">
           <span class="download-prompt">Instructor Resource Available</span>
@@ -3797,7 +4022,7 @@
       </section>
 
       <!-- Slide 24 — Questions to Ask the Interviewer -->
-      <section class="slide" data-chapter="5">
+      <section class="slide" data-chapter="5" style="--fit: 0.97;">
         <h2>Questions to Ask the Interviewer</h2>
         <div class="split-layout">
           <div class="split-text">
@@ -3976,7 +4201,7 @@
       </section>
 
       <!-- Slide 30 — Interactive Practice: Accordion (STAR Scenarios) -->
-      <section class="slide qa-slide" data-chapter="6">
+      <section class="slide qa-slide" data-chapter="6" style="--fit: 0.9;">
         <h2>STAR Method Practice: Think It Through</h2>
         <p style="font-size:1.1rem;color:var(--gray);margin-top:-1.5rem;margin-bottom:1.5rem;">Open each question and discuss how you would frame a STAR answer as a class.</p>
         <div id="qa-accordion">
@@ -4017,7 +4242,7 @@
       <!-- Slide 31 — Exit Ticket / Checkpoint -->
       <section class="slide qa-slide" data-chapter="6">
         <h2>Exit Ticket</h2>
-        <p style="font-size:1.1rem;color:var(--gray);margin-top:-1.5rem;margin-bottom:1.5rem;">You just finished an interview. What should you do within 24 hours?</p>
+        <p class="exit-ticket-question">You just finished an interview. What should you do within 24 hours?</p>
         <div class="qa-choices" id="qa-checkpoint">
           <button type="button" class="qa-choice-btn" data-correct="false">Wait and see if they call you — following up too soon looks desperate.</button>
           <button type="button" class="qa-choice-btn" data-correct="true">Send a personalized thank-you note expressing your continued interest in the role.</button>
@@ -4102,6 +4327,32 @@
       <!-- Slide 35 — Closing -->
       <section class="slide slide-closing" data-chapter="7" id="closingSlide">
         <div class="confetti-container" id="confettiContainer"></div>
+        <svg class="star" viewBox="0 0 580 640" role="img" aria-label="Four rising steps: Situation, Task, Action, Result.">
+          <g class="sr-step sr-step-1">
+            <rect class="sr-block" x="6" y="500" width="139" height="140"/>
+            <rect class="sr-edge" x="6" y="500" width="139" height="6"/>
+            <text class="sr-letter" x="24" y="582" font-size="80">S</text>
+            <text class="sr-word" x="26" y="622" font-size="22">Situation</text>
+          </g>
+          <g class="sr-step sr-step-2">
+            <rect class="sr-block" x="149" y="372" width="139" height="268"/>
+            <rect class="sr-edge" x="149" y="372" width="139" height="6"/>
+            <text class="sr-letter" x="167" y="454" font-size="80">T</text>
+            <text class="sr-word" x="169" y="494" font-size="22">Task</text>
+          </g>
+          <g class="sr-step sr-step-3">
+            <rect class="sr-block" x="292" y="244" width="139" height="396"/>
+            <rect class="sr-edge" x="292" y="244" width="139" height="6"/>
+            <text class="sr-letter" x="310" y="326" font-size="80">A</text>
+            <text class="sr-word" x="312" y="366" font-size="22">Action</text>
+          </g>
+          <g class="sr-step sr-step-4">
+            <rect class="sr-block" x="435" y="116" width="139" height="524"/>
+            <rect class="sr-edge" x="435" y="116" width="139" height="6"/>
+            <text class="sr-letter" x="453" y="198" font-size="80">R</text>
+            <text class="sr-word" x="455" y="238" font-size="22">Result</text>
+          </g>
+        </svg>
         <div class="closing-box">
           <h3 style="color:var(--gold);font-size:1.5rem;margin-bottom:1.5rem;font-family:'Playfair Display',serif;font-weight:400;">Congratulations, you have completed this lesson!</h3>
           <p>"The secret of getting ahead is getting started. Every interview brings you one step closer to your dream job."</p>
@@ -4124,7 +4375,7 @@
       <img src="SPOKES-Logo.png" alt="SPOKES" class="branding-logo" />
 
       <!-- Progress Bar -->
-      <div class="progress-bar" id="progressBar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="36"></div>
+      <div class="progress-bar" id="progressBar" role="progressbar" aria-label="Lesson progress" aria-valuenow="1" aria-valuemin="1" aria-valuemax="36"></div>
     </main>
   </div>
 
@@ -4390,29 +4641,84 @@
     function prevSlide() { showSlide(currentIndex - 1); }
 
     // Keyboard navigation
+    // Keys (NAV-09, NAV-14, NAV-15). The same handler in every lesson.
     document.addEventListener('keydown', (e) => {
-      const target = e.target;
-      const isFormField = target && target.closest('input, textarea, select, [contenteditable="true"]');
-      if (isFormField) return;
-      if (e.defaultPrevented) return;
-      // Only suppress arrow keys for elements that use them internally (tabs)
-      const usesArrowKeys = target && target.closest('[role="tab"]');
-      if (usesArrowKeys && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) return;
-      // Suppress space only on focusable interactive elements (buttons, links, etc.)
-      const isInteractive = target && target.closest('button, a, [role="button"], [role="tab"]');
-      if (isInteractive && e.key === ' ') return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); nextSlide(); }
-      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
-      else if (e.key === ' ') { e.preventDefault(); nextSlide(); }
+      const target = e.target instanceof Element ? e.target : document.body;
+      if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
+      // Typing keeps every key. So does an open dialog, wherever focus is.
+      if (target.isContentEditable || target.closest('input, textarea, select, [contenteditable="true"]')) return;
+      if (document.querySelector('#printPlanner.open, dialog[open]')) return;
+      const video = target.closest('video');
+      const tab = target.closest('[role="tab"]');
+      // Presenter remotes send PageDown and PageUp. Nothing on a slide uses them, so they always move the deck.
+      if (e.key === 'PageDown' || e.key === 'PageUp') {
+        e.preventDefault();
+        if (e.key === 'PageDown') nextSlide(); else prevSlide();
+        return;
+      }
+      // Home and End belong to a video or a tab list while it has focus.
+      if (e.key === 'Home' || e.key === 'End') {
+        if (video || target.closest('[role="tablist"]')) return;
+        e.preventDefault();
+        showSlide(e.key === 'Home' ? 0 : slides.length - 1);
+        return;
+      }
+      const arrow = e.key === 'ArrowRight' || e.key === 'ArrowLeft';
+      if (!arrow && e.key !== ' ') return;
+      // A video keeps Space (play, pause). It keeps the arrows (seek) only while it is part way through.
+      if (video && (!arrow || (video.currentTime > 0 && !video.ended))) return;
+      // On a focused tab the arrows move to the next tab.
+      if (arrow && tab) {
+        const tabs = [...(tab.closest('[role="tablist"]')?.querySelectorAll('[role="tab"]') ?? [])];
+        if (tabs.length < 2) return;
+        e.preventDefault();
+        const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        next.click();
+        return;
+      }
+      // Space presses whatever control has focus.
+      if (!arrow && target.closest('button, a, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])')) return;
+      e.preventDefault();
+      if (e.key === 'ArrowLeft') prevSlide(); else nextSlide();
     });
 
-    // Touch/swipe support
-    let touchStartX = 0;
+    // A mouse click on a tab hands the keyboard back to the deck (NAV-15).
+    // A keyboard user keeps the tab: Enter, Space and a scripted click report detail 0.
+    document.addEventListener('click', (e) => {
+      const tab = e.detail > 0 && e.target instanceof Element ? e.target.closest('.slide [role="tab"]') : null;
+      if (tab) tab.blur();
+    });
+
+    // The menu starts open. A labelled button in it, and the corner button's tooltip, say it can be hidden (NAV-16).
+    const cornerToggle = document.getElementById('sidebarToggle');
+    const sidebarHideBtn = document.getElementById('sidebarHide');
+    const labelSidebarControls = () => {
+      const open = cornerToggle.getAttribute('aria-expanded') === 'true';
+      cornerToggle.title = open ? 'Hide menu' : 'Show menu';
+      sidebarHideBtn.tabIndex = open ? 0 : -1;
+    };
+    new MutationObserver(labelSidebarControls).observe(cornerToggle, { attributes: true, attributeFilter: ['aria-expanded'] });
+    labelSidebarControls();
+    sidebarHideBtn.addEventListener('click', (e) => {
+      toggleSidebar();
+      if (e.detail === 0) cornerToggle.focus();
+    });
+
     const mainEl = document.querySelector('.main');
-    mainEl.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    // Swipe (NAV-10): sideways only, and never one that starts on a video, a tab list, a carousel or a text box.
+    let swipeStart = null;
+    mainEl.addEventListener('touchstart', (e) => {
+      const from = e.target instanceof Element ? e.target : null;
+      const owned = from && from.closest('video, [role="tablist"], [class*="carousel"], textarea, input, select');
+      swipeStart = owned ? null : { x: e.changedTouches[0].screenX, y: e.changedTouches[0].screenY };
+    }, { passive: true });
     mainEl.addEventListener('touchend', (e) => {
-      const diff = touchStartX - e.changedTouches[0].screenX;
-      if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+      if (!swipeStart) return;
+      const dx = swipeStart.x - e.changedTouches[0].screenX;
+      const dy = swipeStart.y - e.changedTouches[0].screenY;
+      swipeStart = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) { dx > 0 ? nextSlide() : prevSlide(); }
     }, { passive: true });
 
     // Auto-collapse sidebar on small screens
@@ -4468,15 +4774,23 @@
       });
     })();
 
-    // Accordion: STAR practice questions
+    // Accordion: STAR practice questions. One panel open at a time, so the
+    // checkpoint under the accordion stays on screen. Opening a panel closes
+    // the others on the same slide; aria-expanded is set on every header.
     (function initAccordion() {
+      function setPanelOpen(trigger, open) {
+        const body = document.getElementById(trigger.getAttribute('aria-controls'));
+        trigger.setAttribute('aria-expanded', String(open));
+        if (body) body.hidden = !open;
+      }
       document.querySelectorAll('.qa-accordion-trigger').forEach(trigger => {
         trigger.addEventListener('click', () => {
           const expanded = trigger.getAttribute('aria-expanded') === 'true';
-          const bodyId = trigger.getAttribute('aria-controls');
-          const body = document.getElementById(bodyId);
-          trigger.setAttribute('aria-expanded', String(!expanded));
-          if (body) body.hidden = expanded;
+          const group = trigger.closest('.slide') || document;
+          group.querySelectorAll('.qa-accordion-trigger').forEach(other => {
+            if (other !== trigger) setPanelOpen(other, false);
+          });
+          setPanelOpen(trigger, !expanded);
         });
       });
     })();

@@ -2,7 +2,7 @@
 window.SPOKES_PRINT_MANIFEST = {
   "version": 1,
   "lessonTitle": "Interview Skills for Employment Success",
-  "sourceHash": "756782389dd7b7aaec940713bfb0ae127bf23a087f84c2463eee54677d177e5b",
+  "sourceHash": "eada2c1251c191d84020eb3ff89f3f3381a2d7bb2e63b536322837366b516c8f",
   "pictures": [
     {
       "slide": 1,
@@ -281,7 +281,7 @@ window.SPOKES_PRINT_MANIFEST = {
       "student": "print/s31.jpg",
       "teacher": "print/s31.jpg",
       "width": 2400,
-      "height": 1497
+      "height": 1530
     },
     {
       "slide": 32,

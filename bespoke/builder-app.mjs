@@ -4,19 +4,30 @@ import { readabilitySuggestions } from './readability.mjs';
 import { compareDesign } from './similarity.mjs';
 import { createPreviewEditor } from './preview-editor.mjs';
 import { watchCanvasFit } from './canvas-fit.mjs';
+import { holdBand } from './toolbar-band.mjs';
 import { fontControl, fontScopeGroup, scopeSentences } from './font-slots.mjs';
 import { convertToStandard, convertAlternatives, convertDraft, conversionNote } from './standard-conversion.mjs';
 import { CONVERTED_STATUS, CONVERTED_NOTE, convertedOnOpen } from './converted-open.mjs';
 import { syncStageChrome } from './canvas-shell.mjs';
 import { createGuide } from './guide/guide.mjs';
 import { showToast } from './toast.mjs';
+import { openSendWait, closeSendWait } from './send-wait.mjs';
 import { renderPickALook, closePickALook } from './pick-a-look.mjs';
-import { slideOptions, designKey, changedKinds, lookDetail, designChanges, sentState, withSampleWords } from './showcase-model.mjs';
+import { slideOptions, designKey, changedKinds, lookDetail, designChanges, sentState, receiptStatus, withSampleWords } from './showcase-model.mjs';
 import { renderSendStage, renderSentView, closeSendStage } from './send-stage.mjs';
 import { scopeLineParts, startingFrom, renderStartingFrom, markRail, pulseRail } from './make-it-yours.mjs';
 import { createTeamView, isShareHash, isSnapshotHash, viewLinkToOpen } from './team-view.mjs';
+import { pendingForSession } from './team-session.mjs';
 import { guideMark, indexForMark, keepsGuide } from './guide/questions.mjs';
 import { buildQuestions, normalizeGuide } from './guide/questions.mjs';
+import { editFacts, drawSavedStatus, conflictSavedText, choiceLists, afterAckedSave, validTime, newestRevision } from './saved-session.mjs';
+import { openChoices } from './saved-card.mjs';
+import { askReplace, replaceEachNamed, REPLACE_STALE_NOTICE, OPEN_CONFLICT_NOTICE, CHOOSE_VERSION_NOTICE, SAVE_CONFLICT_NOTICE, REPLACE_CONFLICT_NOTICE, KEPT_CHANGES_NOTICE, RECOVERY_FULL_NOTICE } from './replace-confirm.mjs';
+import { openOutcome } from './open-outcome.mjs';
+import { recoveredDraft } from './recovered-draft.mjs';
+import { pollStep } from './send-poll.mjs';
+import { teacherMessage, wrongCodeMessage, staleCodeMessage, SERVICE_UNREADABLE } from './service-messages.mjs';
+import { chipShown, formatSavedTime } from './saved-status.mjs';
 
 // Keep the established SPOKES identity. Preview selection edits the cumulative
 // design model; confirmed shared saves remain separate from browser drafts.
@@ -44,7 +55,10 @@ const LEGACY_STEPS = ['welcome','team','colors','fonts','title','divider','cards
 const onStage = id => STEPS[state.step].id === id;
 const teamIdentified = () => Boolean(state.teamName.trim() && state.spokespersonName.trim());
 const state = {step:0,stepId:'start',meta:null,library:null,lessonId:'money-management',teamName:'',spokespersonName:'',spokespersonEmail:'',builderName:'',lessonTitle:'',lessonSubtitle:'',unspoken:'',editCode:'',previewView:'title',design:null,legacySelection:null,alternatives:null,changes:[],redo:[]};
-const ui = {onlySlide:false,mode:'view',renderedStep:null,previewPinned:false,teamSession:null,cloudConflict:null,cloudBusy:false,autosavePaused:false,allowUnload:false,skipNextLocalSave:false,restoreNote:'',restoredFromLink:false,editCodeHash:'',activeRole:'sidebar',paintScope:'slide',themeScope:'slide',localPreview:false,editorRole:'title',sharedThemeOpen:false,meaningfulDesign:false,appliedLook:null,lookSnapshot:null,lookUndoAt:null,onStart:false,coordinatorAgreed:false};
+const ui = {onlySlide:false,mode:'view',renderedStep:null,previewPinned:false,teamSession:null,linkReplacedSession:null,cloudConflict:null,cloudBusy:false,autosavePaused:false,allowUnload:false,skipNextLocalSave:false,restoreNote:'',restoredFromLink:false,editCodeHash:'',activeRole:'sidebar',paintScope:'slide',themeScope:'slide',localPreview:false,editorRole:'title',sharedThemeOpen:false,meaningfulDesign:false,appliedLook:null,lookSnapshot:null,lookUndoAt:null,onStart:false,coordinatorAgreed:false};
+// The saved-design card and badge (saved-status.mjs): which open they describe and what it found.
+const FIRST_LESSON=state.lessonId;
+Object.assign(ui,{lessonChosen:false,openPhase:null,openFor:null,openReplace:false,openedKey:'',savedSnapshot:null,cardDismissed:false,keptChanges:false,priorWork:false,saveFailed:false,aheadSaving:false,savingFor:null});
 ui.guide = null;
 let guide = null;
 let previewEditor = null;
@@ -60,7 +74,7 @@ const AUTOSAVE=Object.freeze({enabled:true,idleMs:30000,stepMs:1500,...(window._
 let startupTeamLink=(()=>{const v=location.hash.startsWith('#team=')?location.hash.slice(6):'';if(v)history.replaceState(null,'',location.pathname+location.search);return v;})();
 let startupViewLink=(()=>{const v=location.hash.startsWith('#view=')?location.hash.slice(6):'';if(v)history.replaceState(null,'',location.pathname+location.search);return v;})();
 const teamView=createTeamView({request:(action,fields)=>handoffRequest(action,fields),apply:selection=>applySelectionPayload(selection),parseLink:value=>parseTeamLink(value),generation:()=>draftGeneration,get storage(){return sessionStorage;},render:()=>render(),
- lessonTitle:id=>findMeta(state.meta.lessons,id)?.title||'',builder:()=>state.builderName.trim()||state.spokespersonName.trim()||'the Team Leader',land:()=>{state.step=stepIndex('review');},note:text=>{ui.restoreNote=text;},enter:lessonId=>{ui.mode='view';if(lessonId)state.lessonId=lessonId;}});
+ lessonTitle:id=>findMeta(state.meta.lessons,id)?.title||'',builder:()=>state.builderName.trim()||state.spokespersonName.trim()||'the spokesperson',land:()=>{state.step=stepIndex('review');},note:text=>{ui.restoreNote=text;},catalog:()=>catalog,design:()=>state.design,choices:()=>showChoices(),enter:lessonId=>{ui.mode='view';if(lessonId)state.lessonId=lessonId;}});
 const clone = value => structuredClone(value);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Every render shows the lesson's name as its title until the team types their own.
@@ -85,7 +99,17 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     if (!el) return;
     el.textContent = text;
     el.title = text;
-    el.dataset.state = /another tab|failed|could not|not saved|not shared|waiting|newer|unsaved|stale|conflict/i.test(text) ? "warn" : "ok";
+    el.dataset.state = /another tab|failed|could not|not saved|not shared|waiting|newer|unsaved|stale|conflict|recovery|unavailable/i.test(text) ? "warn" : "ok";
+    syncSaveChip();
+  }
+
+  // The badge is the one word on saving. The older status text shows only without a badge, or for what the
+  // badge cannot say: this browser's own storage, and a design updated to the standard on open.
+  function syncSaveChip() {
+    const el = byId("saveStatus"), badge = byId("saveBadge");
+    if (!el) return;
+    const text = el.textContent;
+    el.hidden = !(chipShown(text, Boolean(badge) && !badge.hidden) || text === CONVERTED_STATUS);
   }
 
   function queueSaveAnnouncement() {
@@ -138,6 +162,22 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     } catch { /* private mode */ }
   }
 
+  // A private link whose code proves to be a view code opens the team view. The
+  // browser keeps the team session the link replaced, and its pending Send, so the
+  // team's own link or a reload without the view still finds them.
+  function leaveSessionForView() {
+    const replaced = ui.linkReplacedSession;
+    ui.linkReplacedSession = null;
+    ui.teamSession = null;
+    ui.cloudConflict = null;
+    ui.convertedUnsaved = false;
+    state.editCode = "";
+    try {
+      if (replaced) localStorage.setItem(TEAM_SESSION_KEY, replaced);
+      else localStorage.removeItem(TEAM_SESSION_KEY);
+    } catch { /* private mode */ }
+  }
+
   function restoreTeamSession() {
     try {
       const saved = JSON.parse(localStorage.getItem(TEAM_SESSION_KEY) || "null");
@@ -156,6 +196,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
 
   function installTeamSession(lessonId, editCode) {
     teamView.end();
+    ui.linkReplacedSession = null;
     const sameLesson = Boolean(ui.teamSession) && ui.teamSession.lessonId === lessonId;
     if (!sameLesson) draftGeneration++;
     // The same lesson with a new code is the same team's design: keep its revision and baseline, swap only the code.
@@ -188,8 +229,8 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     if (ui.convertedUnsaved && !ui.localPreview) setSaveStatus(CONVERTED_STATUS);
   }
 
-  function canAutosave() {
-    return AUTOSAVE.enabled && autosaveReady && isLeadSession() && Boolean(ui.teamSession) &&
+  function canAutosave(ready = autosaveReady) {
+    return AUTOSAVE.enabled && ready && ui.openPhase === "ready" && ui.openFor === ui.teamSession && isLeadSession() && Boolean(ui.teamSession) &&
       Boolean(handoffApiBase) && !ui.cloudConflict && !ui.autosavePaused && !storageConflict;
   }
 
@@ -213,13 +254,74 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
 
   function draftStatusText() {
     if (!ui.teamSession || !ui.teamSession.revision) return "Browser draft saved";
+    // Until the service has answered for this session, the text claims only the browser copy.
+    if (ui.openFor !== ui.teamSession || ui.openPhase !== "ready") return "Browser draft saved";
     if (ui.localPreview) return hasUnsavedTeamWork() ? "Browser draft saved · local test save pending" : "Local test design up to date";
     if (!hasUnsavedTeamWork()) return ui.convertedUnsaved ? CONVERTED_STATUS : "Shared design up to date";
     if (ui.autosavePaused) return "Choose Save for the team to share";
     return canAutosave() ? "Sharing changes automatically" : "Browser draft saved";
   }
 
+  const savedFacts = () => editFacts(ui.teamSession, ui, hasUnsavedTeamWork());
+
+  // One handlers object for the card's life: renderSavedCard keeps the first draw's closures.
+  const savedCardHandlers = {
+    retry: async () => { await fetchSharedDesign({ replace: ui.openReplace }); await saveAheadWork(); },
+    ok: () => { ui.cardDismissed = true; updateCloudChrome(); },
+    // State 5: nothing loads unless the browser work can go to the recovery copy. The copy itself is
+    // written only once the service has answered (fetchSharedDesign), so a failed open keeps the older copy.
+    useSaved: async () => {
+      if (!canKeepRecoveryCopy()) { actionNotice(RECOVERY_FULL_NOTICE); return; }
+      await fetchSharedDesign({ replace: true });
+    },
+    keepChanges: () => { ui.keptChanges = true; fileNotice(KEPT_CHANGES_NOTICE); updateCloudChrome(); }
+  };
+
+  // Views list the design they applied; the editor lists its save, then what is being edited when that differs.
+  function showChoices() {
+    const viewing = !isLeadSession() && teamView.active();
+    const lists = choiceLists({
+      saved: viewing ? state.design : ui.savedSnapshot,
+      editing: !viewing && hasUnsavedTeamWork() ? state.design : null,
+      converted: viewing ? teamView.converted() : ui.convertedUnsaved,
+      catalog
+    });
+    if (lists.length) openChoices(byId("choicesDialog"), lists);
+  }
+  savedCardHandlers.choices = showChoices;
+
+  function updateSavedCard() {
+    if (!isLeadSession() && teamView.active()) { teamView.drawCard({ section: byId("savedCard"), badgeButton: byId("saveBadge") }); return; }
+    const session = ui.teamSession;
+    // Only the session whose open this page ran is described; another lesson's answer never is.
+    const shown = Boolean(session) && isLeadSession() && ui.openPhase !== null && ui.openFor === session;
+    // The first change to what opened closes the card for this opening.
+    // The competing-versions choice stays until a button is clicked.
+    const choosing = Boolean(ui.cloudConflict) && !ui.keptChanges;
+    if (shown && !choosing && ui.openPhase === "ready" && currentSelectionKey() !== ui.openedKey) ui.cardDismissed = true;
+    // A design back in step with its acknowledged save has no failed save left to report.
+    if (ui.saveFailed && session?.revision && !hasUnsavedTeamWork()) ui.saveFailed = false;
+    drawSavedStatus({ section: byId("savedCard"), button: byId("saveBadge"), facts: shown ? savedFacts() : null, localPreview: ui.localPreview, catalog, snapshot: ui.savedSnapshot, handlers: savedCardHandlers, onBadge: showChoices });
+    syncSaveChip();
+  }
+
+  // A successful open: the card describes this session's design as it now stands.
+  function markOpened(snapshot) {
+    Object.assign(ui, { openPhase: "ready", openFor: ui.teamSession, openedKey: currentSelectionKey(), savedSnapshot: snapshot,
+      cardDismissed: false, keptChanges: false, priorWork: false, saveFailed: false, aheadSaving: false });
+  }
+
+  // State 6: browser work ahead of its own save (no newer save exists) is saved at once, not after the idle delay.
+  async function saveAheadWork() {
+    if (!ui.teamSession?.revision || !canAutosave(true) || !hasUnsavedTeamWork() || handoffBusy) return;
+    ui.aheadSaving = true;
+    await cloudSave({ auto: true });
+    // A failed save keeps the card's "only in this browser"; a save that never started claims nothing.
+    if (ui.aheadSaving && !ui.saveFailed) { ui.aheadSaving = false; updateCloudChrome(); }
+  }
+
   function updateCloudChrome() {
+    updateSavedCard();
     const session = ui.teamSession;
     const panel = byId("teamSessionBar");
     const status = byId("teamSessionStatus");
@@ -237,19 +339,8 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       : `${lesson?.title || session.lessonId} team session.${saved}${dirty}`;
     let delivered=byId('lastReviewReceipt');
     if(!delivered){delivered=document.createElement('p');delivered.id='lastReviewReceipt';delivered.className='review-receipt';panel.append(delivered);}
-    // The Sent view holds the receipt link in its Details, so the band steps aside there (the strip hides when it holds nothing else).
-    delivered.replaceChildren();delivered.hidden=!session.lastReceipt||(onStage("review")&&sendView()==="sent");
-    if(session.lastReceipt){
-      delivered.append(document.createTextNode('Last confirmed review package · '+session.lastReceipt.submissionId+'. '));
-      for(const [field,label] of [['url','Open review request'],['artifactUrl','Exact submitted artifact']]){
-        const value=session.lastReceipt[field];
-        if(typeof value!=='string'||!value.startsWith('https://github.com/doclegg05/Curriculum-Employability-Skills/'))continue;
-        const link=document.createElement('a');link.href=value;link.textContent=label;link.target='_blank';link.rel='noopener';delivered.append(link,document.createTextNode(' · '));
-      }
-      delivered.append(document.createTextNode('Ready for review; delivery does not confirm that the package has been reviewed.'));
-    }
-    byId("btnLoadLatest")?.toggleAttribute("hidden", !ui.cloudConflict);
-    byId("btnKeepLocal")?.toggleAttribute("hidden", !ui.cloudConflict);
+    // The Sent view says the same thing, so the band steps aside there (the strip hides when it holds nothing else).
+    delivered.textContent=receiptStatus(session.lastReceipt,designKey(state.design));delivered.hidden=!session.lastReceipt||(onStage("review")&&sendView()==="sent");
     byId("btnCheckStatus")?.toggleAttribute("hidden", !pendingSubmission());
     refreshNoteButton();
   }
@@ -326,6 +417,9 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     panel.innerHTML = `
       ${heading ? `<h2>Lesson &amp; team</h2>
       <p class="panel-lead">One spokesperson saves the team’s decisions. Confirm the lesson and team for this design.</p>` : ""}
+      ${needsTeamCode() ? `<div class="team-code-first" id="teamCodeFirst"><h3>Start with your team code</h3>
+      <p>Enter your code first so your work saves as you go. It is in your team’s OneDrive folder.</p>
+      <button type="button" class="btn btn-primary" id="btnEnterTeamCode">Enter team code</button></div>` : ""}
       <div class="field-grid two">
         <label class="field">Lesson
           <select id="lessonSelect"></select>
@@ -344,6 +438,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
         </label>
       </div>
     `;
+    byId("btnEnterTeamCode")?.addEventListener("click", () => openOpenDialog());
     const select = byId("lessonSelect");
     state.meta.lessons.forEach((lesson) => {
       const opt = document.createElement("option");
@@ -362,6 +457,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       if (ui.teamSession && !ui.localPreview) return;
       if(ui.localPreview){installTeamSession(select.value,'bespoke-local-preview-synthetic');ui.autosavePaused=true;}
       state.lessonId = select.value;
+      ui.lessonChosen = true;
       saveDraft();
       updatePreview();
       updateTeamPill();
@@ -394,6 +490,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
 
   // Save and send messages: warnings and errors keep the strip, and on Send they also show beside the buttons.
   function actionNotice(message) {
+    closeSendWait();
     fileNotice(message);
     sendFeedback(message);
   }
@@ -416,7 +513,12 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
   function setHandoffBusy(value) {
     handoffBusy = value;
     refreshNoteButton();
+    if (!value) idleWaiters.splice(0).forEach(resume => resume());
   }
+
+  // Resolves once no save, open or send is in flight.
+  const idleWaiters = [];
+  const whenIdle = () => (handoffBusy ? new Promise(resume => idleWaiters.push(resume)) : Promise.resolve());
 
   function refreshNoteButton() {
     const button = byId("btnSendNote");
@@ -603,9 +705,15 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       }
       const previousLesson = state.lessonId;
       restoreTeamSession();
+      // As with a typed code, work built before the link belongs to the team opening it.
+      const keepWork = !ui.teamSession && hasUnclaimedWork();
+      let replaced = null;
+      try { replaced = localStorage.getItem(TEAM_SESSION_KEY); } catch { /* private mode */ }
       installTeamSession(team.lessonId, team.editCode);
+      // Until the service says this code edits, the session it replaced is kept aside.
+      ui.linkReplacedSession = replaced;
       ui.mode = "edit";
-      if (lastSavedRaw && previousLesson !== team.lessonId) {
+      if (lastSavedRaw && previousLesson !== team.lessonId && !keepWork) {
         keepRecoveryCopy();
         resetDesignForLesson(team.lessonId);
         lastSavedRaw = null;
@@ -713,9 +821,10 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       });
       const data = await res.json().catch(() => null);
       if (!data || typeof data !== "object") {
-        return { ok: false, error: "store", message: "The shared store returned an unreadable response. Your browser draft is safe.", httpStatus: res.status };
+        return { ok: false, error: "unreadable", message: SERVICE_UNREADABLE, httpStatus: res.status };
       }
-      return { ...data, httpStatus: res.status };
+      // An outage reads in plain words and says when to tell Britt; every other answer keeps the service's text.
+      return { ...data, message: teacherMessage(data), httpStatus: res.status };
     } catch (error) {
       if (controller.signal.aborted || error?.name === "AbortError") {
         return { ok: false, error: "timeout", message: "The shared store took too long to respond. Your browser draft is safe. Try again." };
@@ -739,6 +848,18 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     return payload;
   }
 
+  // Whether the recovery copy can be written, without replacing the copy already kept.
+  function canKeepRecoveryCopy() {
+    try {
+      const kept = localStorage.getItem(BACKUP_KEY);
+      localStorage.setItem(BACKUP_KEY, kept ?? "");
+      if (kept === null) localStorage.removeItem(BACKUP_KEY);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   function keepRecoveryCopy() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -759,17 +880,27 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     const generation = draftGeneration, openingKey = currentSelectionKey();
     setHandoffBusy(true);
     ui.cloudBusy = true;
+    Object.assign(ui, { openPhase: "checking", openFor: session, openReplace: replace, aheadSaving: false });
+    updateCloudChrome();
     if (announce) fileNotice("Checking the latest shared design…");
     try {
       const result = await handoffRequest("open", { lessonId: session.lessonId, editCode: session.editCode });
       if (session !== ui.teamSession || generation !== draftGeneration) return false;
       if (!result.ok) {
+        // A remembered code the service refuses (Britt issued a new one) can only be fixed by typing the new
+        // code. Ask for it here, with the browser's work untouched, so nobody has to leave the session to do it.
+        if (result.error === "code") {
+          ui.openPhase = null;
+          clearStrip();
+          openOpenDialog(staleCodeMessage());
+          return false;
+        }
         fileNotice(result.message || "Could not open the shared design. Your browser draft is unchanged.");
         return false;
       }
       if (result.access === "view") {
         const { lessonId, editCode } = session;
-        forgetTeamSession();
+        leaveSessionForView();
         await teamView.open(lessonId + "." + encodeURIComponent(editCode), result);
         render();
         return false;
@@ -781,21 +912,26 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
           return false;
         }
       }
-      const dirty = hasUnsavedTeamWork();
-      const remoteChanged = result.revision !== session.revision;
-      if (dirty && (!replace || openingKey !== currentSelectionKey())) {
-        if (remoteChanged) {
+      const outcome = openOutcome({
+        dirty: hasUnsavedTeamWork(), replace, editedWhileOpening: openingKey !== currentSelectionKey(),
+        remoteChanged: (result.revision ?? null) !== (session.revision ?? null),
+        incomingKey: result.selection ? selectionKey(result.selection) : null,
+        currentKey: currentSelectionKey(), hasWork: hasUnclaimedWork()
+      });
+      if (outcome.action === "conflict" || outcome.action === "blocked") {
+        if (outcome.action === "conflict") {
           ui.cloudConflict = { revision: result.revision, savedAt: result.savedAt };
-          fileNotice("A newer shared version exists. This browser draft was kept. Download a backup, then load the latest shared design before recovering any local choices.");
+          fileNotice(OPEN_CONFLICT_NOTICE);
         } else {
           fileNotice("This browser has unsaved changes, so the shared design was not loaded. Save them or download a backup first.");
         }
+        markOpened(null);
         updateCloudChrome();
         return false;
       }
-      if (replace && !keepRecoveryCopy()) return false;
-      if (result.selection && selectionKey(result.selection) !== currentSelectionKey()) applySelectionPayload(result.selection);
-      else if (!result.selection) resetDesignForLesson(session.lessonId);
+      if (outcome.keepCopy && !keepRecoveryCopy()) return false;
+      if (outcome.action === "apply") applySelectionPayload(result.selection);
+      else if (outcome.action === "reset") resetDesignForLesson(session.lessonId);
       if(result.selection)ui.meaningfulDesign=true;
       state.lessonId = session.lessonId;
       session.revision = result.revision ?? null;
@@ -803,6 +939,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       session.pendingSave = null;
       session.baseSelectionKey = result.selection?.schema === "bespoke-selection/v1" ? selectionKey(result.selection) : currentSelectionKey();
       ui.cloudConflict = null;
+      ui.linkReplacedSession = null;
       ui.autosavePaused = ui.autosavePaused || Boolean(state.legacySelection);
       noteConversion(result.selection);
       persistTeamSession();
@@ -814,24 +951,41 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
         storageConflict = true;
         setSaveStatus("Browser storage unavailable");
       }
+      markOpened(result.selection ? clone(state.design) : null);
       render();
       if(result.selection)successNotice("Opened the latest shared design.");
       else clearStrip();
       return true;
     } finally {
+      // No connection, a service error, an unreadable answer or a throw: nothing was checked.
+      if (ui.openPhase === "checking" && ui.openFor === session) ui.openPhase = "failed";
       setHandoffBusy(false);
       ui.cloudBusy = false;
       updateCloudChrome();
     }
   }
 
-  async function cloudSave({ auto = false } = {}) {
+  // After Keep these changes, each yes replaces exactly the save it named; a newer save asks again.
+  function replaceSavedDesign() {
+    return replaceEachNamed({
+      current: () => (ui.keptChanges ? ui.cloudConflict : null),
+      ask: named => askReplace(document.body, conflictSavedText(named)),
+      save: named => cloudSave({ replaceRevision: named.revision }),
+      onStale: () => actionNotice(REPLACE_STALE_NOTICE)
+    });
+  }
+
+  async function cloudSave(options = {}) {
+    const { auto = false, replaceRevision = null } = options;
     if (!isLeadSession() || handoffBusy) return;
     const session = auto ? ui.teamSession : requireTeamSession();
     if (!session) return;
-    if (ui.cloudConflict) {
+    // Present, not non-null: a 409 for a deleted save names revision null, and that is still the version named.
+    const replacing = !auto && Object.hasOwn(options, 'replaceRevision');
+    if (ui.cloudConflict && !replacing) {
       if (auto) return;
-      actionNotice("A newer shared version exists. Download a backup and load the latest shared design before saving.");
+      if (ui.keptChanges) return replaceSavedDesign();
+      actionNotice(CHOOSE_VERSION_NOTICE);
       updateCloudChrome();
       return;
     }
@@ -845,13 +999,14 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       if (!auto) actionNotice("This team access is locked to a different lesson. Your draft was not saved.");
       return;
     }
-    const requestKey = selectionKey(payload);
+    const requestKey = selectionKey(payload), savedDesign = clone(state.design);
     const generation = draftGeneration;
+    const expectedRevision = replacing ? replaceRevision : (session.revision ?? null);
     let pending = session.pendingSave;
-    if (!pending || pending.selectionKey !== requestKey || pending.expectedRevision !== session.revision) {
+    if (!pending || pending.selectionKey !== requestKey || pending.expectedRevision !== expectedRevision) {
       pending = {
         mutationId: newMutationId(),
-        expectedRevision: session.revision ?? null,
+        expectedRevision,
         selectionKey: requestKey
       };
       session.pendingSave = pending;
@@ -860,6 +1015,8 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     clearTimeout(autosaveTimer);
     autosaveTimer = null;
     setHandoffBusy(true);
+    ui.savingFor = session;
+    updateCloudChrome();
     if (auto) setSaveStatus("Saving to the shared design…");
     else if (!sendFeedback(SAVING_NOTICE)) fileNotice(SAVING_NOTICE);
     try {
@@ -876,12 +1033,17 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
         if (replacedDuringSave) { session.pendingSave = null; persistTeamSession(); return; }
         if (result.httpStatus === 409 || result.error === "conflict") {
           ui.cloudConflict = { revision: result.revision, savedAt: result.savedAt };
+          // The 409 names the latest save, so the card can describe this session even if its open failed or never ran.
+          Object.assign(ui, { openPhase: "ready", openFor: session });
+          // A plain save reopens the choice (state 5); a replace keeps the choice made and asks about the newer save.
+          if (!replacing) Object.assign(ui, { keptChanges: false, cardDismissed: false, openedKey: currentSelectionKey() });
           session.pendingSave = null;
           persistTeamSession();
-          actionNotice("Someone saved a newer shared version. Your browser draft is safe. Download a backup, then load the latest shared design.");
+          actionNotice(replacing ? REPLACE_CONFLICT_NOTICE : SAVE_CONFLICT_NOTICE);
           updateCloudChrome();
           return;
         }
+        ui.saveFailed = true;
         if (auto) setSaveStatus("Automatic save will retry");
         else actionNotice(result.message || "Shared Save did not finish. Your browser draft is safe; try Save again.");
         return;
@@ -892,6 +1054,9 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       session.pendingSave = null;
       ui.cloudConflict = null;
       ui.convertedUnsaved = false;
+      Object.assign(ui, { saveFailed: false, aheadSaving: false, keptChanges: false, savedSnapshot: savedDesign });
+      // A save is acknowledged even when this page never opened the session, or its open failed.
+      Object.assign(ui, afterAckedSave(ui, session, requestKey));
       if (replacedDuringSave) {
         persistTeamSession();
         setSaveStatus(draftStatusText());
@@ -923,6 +1088,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       }
     } finally {
       setHandoffBusy(false);
+      ui.savingFor = null;
       // A save that ends without a message of its own must not leave "Saving…" beside the buttons.
       if (ui.sendFeedback === SAVING_NOTICE) sendFeedback("");
       updateCloudChrome();
@@ -931,8 +1097,10 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
   }
 
   function pendingSubmission() {
-    try { return JSON.parse(localStorage.getItem(PENDING_SUBMISSION_STORAGE) || "null"); }
+    let stored;
+    try { stored = JSON.parse(localStorage.getItem(PENDING_SUBMISSION_STORAGE) || "null"); }
     catch { return null; }
+    return pendingForSession(stored, ui.teamSession);
   }
 
   function storePendingSubmission(value) {
@@ -950,6 +1118,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       persistTeamSession();
     }
     storePendingSubmission(null);
+    closeSendWait();
     ui.sendFeedback = "";
     // On Send the confirmation view is the news; elsewhere one toast says it and the view waits on Send.
     const shown = onStage("review") && sendView() === "sent";
@@ -959,12 +1128,12 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     if (shown) byId(ui.noteFrom !== undefined ? "sentNote" : "sentHeading")?.focus();
   }
 
-  function scheduleSubmissionPoll(receipt, delay = 10000) {
+  function scheduleSubmissionPoll(receipt, delay = 10000, failures = 0) {
     clearTimeout(submissionPollTimer);
-    submissionPollTimer = window.setTimeout(() => pollSubmission(receipt), delay);
+    submissionPollTimer = window.setTimeout(() => pollSubmission(receipt, failures), delay);
   }
 
-  async function pollSubmission(receipt) {
+  async function pollSubmission(receipt, failures = 0) {
     const result = await handoffRequest("status", {
       lessonId: receipt.lessonId,
       editCode: receipt.editCode,
@@ -972,17 +1141,19 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       runId: receipt.runId
     });
     if(ui.teamSession?.lessonId!==receipt.lessonId||ui.teamSession.editCode!==receipt.editCode||pendingSubmission()?.submissionId!==receipt.submissionId)return;
-    if (!result.ok) {
+    const step = pollStep({ result, failures, elapsedMs: receipt.sentAt ? Date.now() - receipt.sentAt : 0 });
+    if (step.kind === "stopped") {
       actionNotice(result.message || "Britt’s receipt could not be checked. We will check again when this page opens.");
       return;
     }
-    if (result.status === "processing") {
-      storePendingSubmission({ ...receipt, runId: result.runId || receipt.runId, stage: "receipt" });
-      pendingNotice("Britt’s review request is processing. You can close this page; this browser will check again when you return.");
-      scheduleSubmissionPoll({ ...receipt, runId: result.runId || receipt.runId }, 10000);
+    if (step.kind === "wait") {
+      const next = result.ok ? { ...receipt, runId: result.runId || receipt.runId } : receipt;
+      if (result.ok) storePendingSubmission({ ...next, stage: "receipt" });
+      pendingNotice(step.notice || "Britt’s review request is processing. You can close this page; this browser will check again when you return.");
+      scheduleSubmissionPoll(next, step.retryIn, step.failures);
       return;
     }
-    if (result.status === "received") {
+    if (step.kind === "received") {
       rememberReceipt(result, receipt);
       return;
     }
@@ -991,8 +1162,22 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
   }
 
   // A follow-up note resends a design the team already sent, so it skips the coordinator tick.
-  async function cloudSend({ followUp = false } = {}) {
-    if (!isLeadSession() || handoffBusy) return;
+  // One Send at a time, from the click to the service's answer. Send can wait for a save and then save
+  // itself, and a second click during either wait would otherwise send the same design twice.
+  async function cloudSend(options = {}) {
+    if (!isLeadSession() || ui.sendActive) return;
+    ui.sendActive = true;
+    try { await sendOnce(options); } finally { ui.sendActive = false; }
+  }
+
+  async function sendOnce({ followUp = false } = {}) {
+    if (handoffBusy) {
+      // A save in flight used to swallow the click. Wait for it, then carry on. An open or a send in flight
+      // shows its own progress.
+      if (!ui.savingFor) return;
+      await whenIdle();
+      if (handoffBusy) return;
+    }
     if (ui.localPreview) { actionNotice("This local preview does not send review requests. Your test design and backups remain available."); return; }
     const session = requireTeamSession();
     if (!session) return;
@@ -1004,11 +1189,12 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       goStage('review');byId('coordinatorAgree')?.focus();actionNotice(COORDINATOR_REQUIRED);
       return;
     }
-    // A converted design is not an edit, so nothing has saved it; pressing Send is the team's action, so it saves first.
-    if (ui.convertedUnsaved && session.revision && !ui.cloudConflict && !hasUnsavedTeamWork()) { await cloudSave(); if (ui.cloudConflict || ui.convertedUnsaved || hasUnsavedTeamWork()) return; }
-    if (ui.cloudConflict || !session.revision || hasUnsavedTeamWork()) {
-      actionNotice("Save the current shared design before sending it to Britt.");
-      return;
+    // Send saves first (Britt, 2026-11-18): unsaved changes, a design never saved, or one updated on open are
+    // saved by the same click. A save that cannot finish says why itself, and then nothing is sent.
+    const needsSave = () => Boolean(ui.cloudConflict) || !session.revision || hasUnsavedTeamWork() || ui.convertedUnsaved;
+    if (needsSave()) {
+      await cloudSave();
+      if (ui.teamSession !== session || handoffBusy || needsSave()) return;
     }
     const existing = pendingSubmission();
     let payload;
@@ -1031,6 +1217,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     };
     storePendingSubmission(pending);
     setHandoffBusy(true);
+    if (!followUp) openSendWait();
     pendingNotice("Requesting Britt’s review…");
     try {
       const result = await handoffRequest("send", pending);
@@ -1047,7 +1234,8 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
         submissionId: result.submissionId,
         runId: result.runId || null,
         designKey: pending.designKey,
-        notes: pending.selection.unspoken ?? ""
+        notes: pending.selection.unspoken ?? "",
+        sentAt: Date.now()
       };
       storePendingSubmission(receipt);
       if (result.status === "received") {
@@ -1058,6 +1246,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       }
     } finally {
       setHandoffBusy(false);
+      if (pendingSubmission()?.stage !== "receipt") closeSendWait();
     }
   }
 
@@ -1078,19 +1267,27 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     const select = byId("openLesson");
     if (!select || !state.meta) return;
     select.replaceChildren();
+    // The service refuses a right code under the wrong lesson, so a lesson nobody picked is never offered as
+    // the answer: the list starts on a prompt unless a session or the team's own choice names the lesson.
+    const known = ui.teamSession?.lessonId || (ui.lessonChosen || state.lessonId !== FIRST_LESSON ? state.lessonId : "");
+    if (!known) {
+      const prompt = document.createElement("option");
+      Object.assign(prompt, { value: "", textContent: "Choose your lesson", disabled: true, selected: true });
+      select.appendChild(prompt);
+    }
     for (const lesson of state.meta.lessons) {
       const option = document.createElement("option");
       option.value = lesson.id;
       option.textContent = lesson.title;
-      if ((ui.teamSession?.lessonId || state.lessonId) === lesson.id) option.selected = true;
+      if (known === lesson.id) option.selected = true;
       select.appendChild(option);
     }
   }
 
-  function openOpenDialog() {
+  function openOpenDialog(message = "") {
     fillOpenLessons();
     const err = byId("openError");
-    if (err) err.textContent = "";
+    if (err) err.textContent = message;
     const input = byId("openEditCode");
     if (input) input.value = "";
     const dialog = byId("openDialog");
@@ -1098,12 +1295,25 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     input?.focus();
   }
 
+  // The code dialog's Open. A new code for the team already open here keeps the browser's work and lets the
+  // usual open decide what the saved design does to it; any other code opens that team's design.
   async function cloudOpen() {
+    if (await openWithCode() !== "same-team") return;
+    await fetchSharedDesign();
+    await saveAheadWork();
+  }
+
+  async function openWithCode() {
     if (handoffBusy) return;
     const generation = draftGeneration, openingKey = currentSelectionKey();
     const lessonId = byId("openLesson")?.value || "";
     const editCode = (byId("openEditCode")?.value || "").trim();
     const err = byId("openError");
+    if (!lessonId) {
+      if (err) err.textContent = "Choose your team's lesson first.";
+      byId("openLesson")?.focus();
+      return;
+    }
     if (editCode.length < EDIT_CODE_MIN) {
       if (err) err.textContent = "Enter the 8-character team code from your team's OneDrive folder.";
       return;
@@ -1118,12 +1328,20 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
         return;
       }
       if (!result.ok) {
-        if (err) err.textContent = result.message || "That private team access could not be opened. Check the lesson and code, then try again.";
+        const lessonTitle = findMeta(state.meta.lessons, lessonId)?.title || "that lesson";
+        if (err) err.textContent = result.error === "code" ? wrongCodeMessage(lessonTitle)
+          : result.message || "That private team access could not be opened. Check the lesson and code, then try again.";
         byId("openEditCode")?.focus();
         return;
       }
       // A view code opens a team view; an editing session with it could never save.
       if (result.access === "view") { if (err) err.textContent = ""; byId("openDialog").close(); await teamView.open(lessonId + "." + encodeURIComponent(editCode), result); render(); return; }
+      if (ui.teamSession?.lessonId === lessonId) {
+        installTeamSession(lessonId, editCode);
+        if (err) err.textContent = "";
+        byId("openDialog").close();
+        return "same-team";
+      }
       if (result.selection) {
         try { validateSelectionPayload(result.selection,{draft:true}); }
         catch (error) {
@@ -1131,20 +1349,26 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
           return;
         }
       }
-      if (!keepRecoveryCopy()) {
+      // Work built before the code is this team's when it has no saved design yet.
+      const keepWork = !ui.teamSession && !result.selection && hasUnclaimedWork();
+      // The one recovery copy is for work this open replaces; work that stays on screen needs none.
+      if (!keepWork && !keepRecoveryCopy()) {
         if (err) err.textContent = "Could not keep a browser recovery copy. Download backup before opening another team.";
         return;
       }
 
+      // With a save to load, that work went to the recovery copy above (state 8).
+      const priorWork = !ui.teamSession && Boolean(result.selection) && hasUnclaimedWork();
       installTeamSession(lessonId, editCode);
       ui.mode = "edit";
       if (result.selection) applySelectionPayload(result.selection);
-      else resetDesignForLesson(lessonId);
+      else if (!keepWork) resetDesignForLesson(lessonId);
       state.lessonId = lessonId;
       ui.teamSession.revision = result.revision ?? null;
       ui.teamSession.savedAt = result.savedAt ?? null;
       ui.teamSession.pendingSave = null;
-      ui.teamSession.baseSelectionKey = result.selection?.schema === "bespoke-selection/v1" ? selectionKey(result.selection) : currentSelectionKey();
+      // Kept work has never been saved, so it has no baseline and Save still sends it.
+      ui.teamSession.baseSelectionKey = keepWork ? null : result.selection?.schema === "bespoke-selection/v1" ? selectionKey(result.selection) : currentSelectionKey();
       noteConversion(result.selection);
       ui.autosavePaused = Boolean(state.legacySelection);
       ui.cloudConflict = null;
@@ -1159,8 +1383,11 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
       }
       if (err) err.textContent = "";
       byId("openDialog").close();
+      markOpened(result.selection ? clone(state.design) : null);
+      ui.priorWork = priorWork;
       render();
       if(result.selection)successNotice("Opened the latest shared design.");
+      else if(keepWork)successNotice("Team code accepted. Your work is kept.");
       else clearStrip();
     } finally {
       setHandoffBusy(false);
@@ -1189,10 +1416,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     trigger?.setAttribute("aria-expanded", "true");
     if (trigger) trigger.textContent = "Hide previous versions";
     panel.textContent = "Loading previous versions…";
-    const [result, latest] = await Promise.all([
-      handoffRequest("history", { lessonId: session.lessonId, editCode: session.editCode }),
-      handoffRequest("open", { lessonId: session.lessonId, editCode: session.editCode })
-    ]);
+    const result = await handoffRequest("history", { lessonId: session.lessonId, editCode: session.editCode });
     if (session !== ui.teamSession || generation !== draftGeneration) { closeHistory(); return; }
     if (!result.ok) {
       panel.textContent = result.message || "Previous versions could not be loaded.";
@@ -1203,30 +1427,35 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
     for (const item of result.history || []) {
       const li = document.createElement("li");
       const text = document.createElement("span");
-      text.textContent = item.savedAt ? new Date(item.savedAt).toLocaleString() : item.revision;
+      const savedText = validTime(item.savedAt) ? formatSavedTime(item.savedAt) : "";
+      // The fresh history names the newest save. This browser's own revision may be older if another device saved since.
+      const newest = item.revision === newestRevision(result.history);
+      text.textContent = (savedText ? `Saved ${savedText}` : item.revision) + (newest ? " · your team's latest save" : "");
       const button = document.createElement("button");
       button.type = "button";
       button.className = "btn btn-secondary";
       button.textContent = "Use these choices";
       button.addEventListener("click", async () => {
         if (session !== ui.teamSession || generation !== draftGeneration) { closeHistory(); return; }
+        // One click used to swap the whole design. Name the version and say where the screen's work goes first.
+        if (!confirm(`Replace what is on screen with the version saved ${savedText || "earlier"}? What is on screen now is kept in ⋯ > Recover previous draft. Your team's saved design does not change until you choose Save for the team.`)) return;
         const openingKey = currentSelectionKey();
+        // Read the latest save now, not when the list opened: an automatic save since then moved it on.
+        const [latest, opened] = await Promise.all([
+          handoffRequest("open", { lessonId: session.lessonId, editCode: session.editCode }),
+          handoffRequest("openRevision", { lessonId: session.lessonId, editCode: session.editCode, revision: item.revision })
+        ]);
+        if (session !== ui.teamSession || generation !== draftGeneration || openingKey !== currentSelectionKey()) {
+          closeHistory();
+          fileNotice("The browser draft changed while opening a previous version. Your current choices were kept.");
+          return;
+        }
         if (!latest.ok) {
           fileNotice("The latest shared version could not be checked. Previous choices were not loaded.");
           return;
         }
         const latestRevision = latest.revision ?? null;
         const latestKey = latest.selection ? selectionKey(latest.selection) : session.baseSelectionKey;
-        const opened = await handoffRequest("openRevision", {
-          lessonId: session.lessonId,
-          editCode: session.editCode,
-          revision: item.revision
-        });
-        if (session !== ui.teamSession || generation !== draftGeneration || openingKey !== currentSelectionKey()) {
-          closeHistory();
-          fileNotice("The browser draft changed while opening a previous version. Your current choices were kept.");
-          return;
-        }
         if (!opened.ok || !opened.selection) {
           fileNotice(opened.message || "That previous version could not be opened.");
           return;
@@ -1243,7 +1472,7 @@ const findOption=(family,slug)=>state.library?.families?.[family]?.options.find(
         state.step = stepIndex("review");
         closeHistory();
         render();
-        fileNotice("Previous choices loaded into this browser draft. Review them, then Save for the team to create a new revision. Later history is preserved.");
+        fileNotice(`Previous choices loaded: you are looking at the version saved ${savedText || "earlier"}. Your team's saved design has not changed. Choose Save for the team to make this the team's design. What was on screen before is in ⋯ > Recover previous draft.`);
         window.requestAnimationFrame(() => byId("stepPanel")?.focus({ preventScroll: true }));
       });
       li.append(text, button);
@@ -1427,7 +1656,7 @@ function applySelectionPayload(payload){
  Object.assign(state,{lessonId:payload.lesson.id,teamName:team.name||'',spokespersonName:team.spokesperson?.name||'',spokespersonEmail:team.spokesperson?.email||'',builderName:team.builder?.name||'',unspoken:payload.unspoken||'',changes:[],redo:[],alternatives:other.alternatives});
  if(payload.schema==='bespoke-selection/v1'){
   state.design=nextDesign;state.legacySelection=clone(payload);ui.autosavePaused=true;
-  ui.restoreNote=['Converted a copy of the older design. '+migrated.warnings.join(' ')+' The original is included in every backup and can be downloaded on Review. Review this conversion before saving.',standardNote].filter(Boolean).join(' ');
+  ui.restoreNote=['Converted a copy of the older design. '+migrated.warnings.join(' ')+' The original is included in every backup: choose Download backup in the ⋯ menu. Check this conversion before saving.',standardNote].filter(Boolean).join(' ');
  }else{state.design=nextDesign;state.legacySelection=payload.legacySelection?clone(payload.legacySelection):null;ui.restoreNote=standardNote;}
 }
 function recordChange(label,before){
@@ -1528,6 +1757,9 @@ function showBuilderHelp(close=false){
  if(close){const menu=byId('filesRecovery');(menu.open?byId('btnHelp'):menu.querySelector(':scope > summary')).focus({preventScroll:true});return;}
  byId('builderHelpContent').innerHTML=builderGuidance();byId('builderHelpTitle').focus();
 }
+// A team enters its code before it builds, so its work is shared from the start. The local preview and view links have nothing to enter.
+function needsTeamCode(){return ui.mode==='edit'&&!ui.teamSession&&!ui.localPreview&&Boolean(handoffApiBase);}
+function hasUnclaimedWork(){return ui.meaningfulDesign||Boolean(state.teamName.trim()||state.spokespersonName.trim());}
 function goStage(id){if(ui.guide?.on&&id!=='slides')ui.guide={...ui.guide,on:false};state.step=stepIndex(id);render();}
 function renderTeamStage(panel){
  heading(panel,'Tell us about your team','Choose the lesson, name your team and say who speaks for it. One spokesperson saves the team’s decisions.');
@@ -1829,7 +2061,7 @@ function sendHost(){
   fillAllSettings:el=>{renderReview(el);renderSharedTheme(el);},
   notesField:reviewNotesField,save:()=>cloudSave(),send:()=>cloudSend(),agreed:()=>ui.coordinatorAgreed,agree:value=>{ui.coordinatorAgreed=value;},feedback:()=>ui.sendFeedback||(pendingSubmission()?.stage==='receipt'?SENDING_NOTICE:''),
   openKind:kind=>{ui.editorRole=kind;ui.moreOptions=false;goStage('slides');},
-  receipt:()=>ui.teamSession?.lastReceipt||null,lessonTitle:()=>findMeta(state.meta?.lessons,state.lessonId)?.title||'',
+  lessonTitle:()=>findMeta(state.meta?.lessons,state.lessonId)?.title||'',
   sentNote:()=>sendView()==='changed'?ui.teamSession.lastReceipt.receivedAt:'',
   keepEditing:()=>{ui.moreOptions=false;goStage('slides');},downloadCopy:()=>saveTeamFile(),
   notes:()=>state.unspoken,editNote:value=>{state.unspoken=value;ui.noteFrom=undefined;saveDraft();},noteReady,sendNote,
@@ -1949,6 +2181,8 @@ function updatePreview(design=state.design,{quick=false}={}){
 function showNoteCount(count){byId('readabilityDetails').hidden=!count;byId('readabilitySummary').textContent=count+' readability '+(count===1?'note':'notes');}
 function showView(view){if(onStage('slides')){ui.editorRole=view;}state.previewView=view;ui.previewPinned=true;if(ui.sharedThemeOpen||onStage('slides'))render(false);else{updatePreview();saveDraft();}}
 function render(focus=true){
+ // Every route between stages ends here, so this one check holds them all at the code.
+ if(needsTeamCode()&&!onStage('team')){state.step=stepIndex('team');openOpenDialog();}
  if(byId('sharedTheme'))ui.sharedThemeOpen=byId('sharedTheme').open;
  const changed=ui.renderedStep!==state.step;if(changed){ui.renderedStep=state.step;ui.changedKinds=new Set();ui.sendFeedback='';ui.noteFrom=undefined;if(onStage('slides'))state.previewView=ui.editorRole;ui.previewPinned=false;}
  const active=document.activeElement,activeId=active?.id;
@@ -2019,7 +2253,7 @@ async function init(){
   thumbnail:kind=>Model.renderSlide(catalog,state.design,kind,renderOptions(state.design))
  });
  const closeOptions=()=>{ui.moreOptions=false;render(false);byId('btnMoreOptions').focus();};
- byId('btnHideDrawer').onclick=closeOptions;byId('btnSwapLook').onclick=()=>goStage('start');
+ byId('btnHideDrawer').onclick=closeOptions;byId('btnSwapLook').onclick=()=>goStage('start');byId('btnToSend').onclick=()=>goStage('review');
  // Show or hide the options drawer by toolbar button, menu command or shortcut (Apple HIG: more than one way to reveal a hidden pane).
  const toggleOptions=()=>{if(byId('workspace').dataset.editor==='true')byId('btnMoreOptions')?.click();};
  byId('btnMenuOptions').onclick=toggleOptions;
@@ -2036,7 +2270,6 @@ async function init(){
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!event.isComposing&&!event.defaultPrevented&&ui.moreOptions&&byId('workspace').dataset.editor==='true'&&!document.querySelector('dialog[open]')){event.preventDefault();closeOptions();}});
  reviewTools=createReviewTools({catalog,options:design=>renderOptions(design),context:()=>({design:state.design,alternatives:state.alternatives,kind:state.previewView,editable:isLeadSession()}),change:(label,action)=>{if(!isLeadSession())return;recordChange(label,clone(state.design));action(state);ui.meaningfulDesign=true;saveDraft();render(false);}});
  byId('btnDownloadBackup').onclick=saveTeamFile;byId('btnOpenBackup').onclick=()=>byId('teamFileInput').click();byId('teamFileInput').onchange=async e=>{await openTeamFile(e.target.files?.[0]);e.target.value='';};
- byId('btnLoadLatest').onclick=()=>fetchSharedDesign({replace:true});byId('btnKeepLocal').onclick=()=>fileNotice('Browser draft kept. Download a backup before loading the latest shared version.');
  byId('btnHistory').onclick=loadHistory;byId('btnCheckStatus').onclick=()=>{const pending=pendingSubmission();if(pending?.stage==='receipt')pollSubmission(pending);else if(pending?.stage==='request')cloudSend();};
  byId('btnUndo').onclick=()=>undoChange();byId('btnRedo').onclick=()=>undoChange(true);
  document.addEventListener('keydown',event=>{
@@ -2050,13 +2283,14 @@ async function init(){
   event.preventDefault();undoChange(redo);
  });
  byId('openCancel').onclick=()=>byId('openDialog').close();byId('openForm').onsubmit=e=>{e.preventDefault();cloudOpen();};
- byId('btnRecoverDraft').onclick=()=>{try{const previous=localStorage.getItem(BACKUP_KEY);if(!previous||!confirm('Restore the previous browser draft? Download a backup first if you need this version.'))return;const raw=localStorage.getItem(STORAGE_KEY),current=lastSavedRaw===null&&raw?raw:serializeDraft();localStorage.setItem(STORAGE_KEY,previous);localStorage.setItem(BACKUP_KEY,current);ui.allowUnload=true;location.reload();}catch{fileNotice('Recovery is unavailable. Open a downloaded backup.');}};
+ byId('btnRecoverDraft').onclick=()=>{try{const previous=localStorage.getItem(BACKUP_KEY);if(!previous||!confirm('Restore the previous browser draft? Download a backup first if you need this version.'))return;const raw=localStorage.getItem(STORAGE_KEY),current=lastSavedRaw===null&&raw?raw:serializeDraft();localStorage.setItem(STORAGE_KEY,recoveredDraft(previous));localStorage.setItem(BACKUP_KEY,current);ui.allowUnload=true;location.reload();}catch{fileNotice('Recovery is unavailable. Open a downloaded backup.');}};
  byId('btnLeaveSession').onclick=()=>{if(!confirm('Leave this session on this browser? Download a backup or save first.'))return;forgetTeamSession();try{localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(BACKUP_KEY);}catch{}ui.allowUnload=true;location.reload();};
  byId('btnClear').onclick=()=>{if(!isLeadSession()||!confirm('Start a new browser draft? A recovery copy will be kept. Shared designs remain unchanged.'))return;if(!keepRecoveryCopy())return;ui.guide=null;lastSavedRaw=localStorage.getItem(STORAGE_KEY);storageConflict=false;resetDesignForLesson(state.lessonId);ui.autosavePaused=true;render();};
  document.querySelectorAll('#previewTabs [role=tab]').forEach(tab=>tab.onclick=()=>showView(tab.dataset.view));bindTablistKeys(byId('previewTabs'));
  const workspace=byId('workspace'),surfacePositions={design:0,preview:0};
  const sizeSurfaceNavigation=()=>{const height=document.querySelector('.surface-navigation').getBoundingClientRect().height;document.documentElement.style.setProperty('--surface-navigation-height',Math.ceil(height)+'px');};
  new ResizeObserver(sizeSurfaceNavigation).observe(document.querySelector('.surface-navigation'));sizeSurfaceNavigation();
+ holdBand(byId('previewToolbarMount'));
  watchCanvasFit();
  document.querySelectorAll('#surfaceSwitcher [role=tab]').forEach(tab=>tab.onclick=()=>{surfacePositions[workspace.dataset.activeSurface]=workspace.scrollTop;workspace.dataset.activeSurface=tab.dataset.surface;workspace.scrollTop=surfacePositions[tab.dataset.surface];document.querySelectorAll('#surfaceSwitcher [role=tab]').forEach(t=>t.setAttribute('aria-selected',String(t===tab)));previewEditor.refresh();});bindTablistKeys(byId('surfaceSwitcher'));
  window.addEventListener('storage',event=>{if((event.key===STORAGE_KEY||event.key===null)&&isLeadSession()){storageConflict=true;setSaveStatus('Another tab changed this draft');fileNotice('This tab’s draft is kept. Download a backup before reopening the latest version.');}});
@@ -2064,7 +2298,7 @@ async function init(){
  // Only share links reopen the page; the skip link and other in-page hashes change nothing.
  window.addEventListener('hashchange',()=>{if(isShareHash(hashBody()))openShareLink().then(()=>render()).catch(e=>fileNotice(e.message));});
  render();saveAnnounceReady=true;
- if(ui.teamSession&&!startup?.snapshot){await fetchSharedDesign({replace:mayReplace});await resumePendingSubmission();}
+ if(ui.teamSession&&!startup?.snapshot){await fetchSharedDesign({replace:mayReplace});await saveAheadWork();await resumePendingSubmission();}
  autosaveReady=true;scheduleAutosave(AUTOSAVE.idleMs);
  if(ui.localPreview){byId('localPreviewNotice').hidden=false;byId('btnSave').textContent='Save test design';byId('btnOpen').textContent='Open test design';byId('btnSend').hidden=true;}
 }

@@ -11,7 +11,7 @@ from bespoke_support import require_valid_selection, selection_digest
 def check_receipt(payload, receipt_id, lesson_id):
     require_valid_selection(payload)
     if not receipt_id and not lesson_id:
-        return  # Existing manual/issue intake has no service receipt.
+        return  # A manual dispatch (write access only) has no service receipt.
     expected = f"{payload['date']}-{selection_digest(payload)[:16]}"
     if receipt_id != expected or lesson_id != payload['lesson']['id']:
         raise ValueError("Receipt does not identify this saved lesson revision")

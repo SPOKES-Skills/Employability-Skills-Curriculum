@@ -2,7 +2,7 @@
 window.SPOKES_PRINT_MANIFEST = {
   "version": 1,
   "lessonTitle": "Problem-Solving & Decision-Making",
-  "sourceHash": "01d787b68602696999269952c93d301fe1a68ec3e2ded87c7104fe108ee142a7",
+  "sourceHash": "ea3cb8f38704f5e1a5e3a932160c5d64cbca4a6f885e41f01cc0c65005efedbf",
   "pictures": [
     {
       "slide": 1,
@@ -20,7 +20,7 @@ window.SPOKES_PRINT_MANIFEST = {
       "student": "print/s03.jpg",
       "teacher": "print/s03-t.jpg",
       "width": 2400,
-      "height": 2125
+      "height": 1771
     },
     {
       "slide": 4,

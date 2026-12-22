@@ -5,6 +5,14 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+# A run that skips the browser checks proves little, so it fails unless the
+# caller sets QUALITY_ALLOW_SKIP=1 to say the partial run is meant.
+SKIPPED=""
+skip_browser() {
+  echo "$1 SKIPPED: harness deps not installed (npm ci && npx playwright install chromium to enable)"
+  SKIPPED="yes"
+}
+
 echo "==> SPOKES validator: all lesson decks"
 for lesson in lesson-*/index.html; do
   echo "--- $lesson"
@@ -16,6 +24,7 @@ python3 scripts/validate-lesson.py "SPOKES Builder/template.html"
 
 echo "==> validator test suite"
 python3 -m unittest discover -s scripts -p 'test_validator*.py' -v
+python3 -m unittest discover -s scripts -p 'test_lesson_px_to_rem.py' -v
 
 echo "==> offline lessons package builder"
 python3 -m unittest discover -s scripts -p 'test_offline_package.py' -v
@@ -36,9 +45,12 @@ node scripts/test-bespoke-role-contracts.mjs
 node scripts/test-bespoke-similarity.mjs
 node scripts/test-bespoke-showcase-model.mjs
 node scripts/test-bespoke-make-it-yours.mjs
+node scripts/test-bespoke-test-proxy.mjs
 python3 -m unittest discover -s scripts -p 'test_bespoke*.py' -v
+echo "==> cushion challenge money model"
+node scripts/check-cushion-math.mjs
 echo "==> bespoke handoff endpoint"
-node --test scripts/test-bespoke-dev-server.mjs scripts/test-bespoke-v2-contracts.mjs scripts/test-bespoke-handoff.mjs scripts/test-bespoke-provision.mjs scripts/test-bespoke-brief.mjs scripts/test-bespoke-guide.mjs scripts/test-bespoke-team-view.mjs scripts/test-print-slides.mjs scripts/test-print-slides-lib.mjs scripts/test-bespoke-canvas-toolbar.mjs scripts/test-bespoke-canvas-fit.mjs scripts/test-bespoke-background-structures.mjs scripts/test-bespoke-font-slots.mjs scripts/test-bespoke-standard-conversion.mjs scripts/test-bespoke-look-variety.mjs
+node --test scripts/test-bespoke-dev-server.mjs scripts/test-bespoke-v2-contracts.mjs scripts/test-bespoke-handoff.mjs scripts/test-bespoke-provision.mjs scripts/test-bespoke-brief.mjs scripts/test-bespoke-guide.mjs scripts/test-bespoke-team-view.mjs scripts/test-bespoke-team-session.mjs scripts/test-print-slides.mjs scripts/test-print-slides-lib.mjs scripts/test-bespoke-canvas-toolbar.mjs scripts/test-bespoke-canvas-fit.mjs scripts/test-bespoke-background-structures.mjs scripts/test-bespoke-font-slots.mjs scripts/test-bespoke-standard-conversion.mjs scripts/test-bespoke-look-variety.mjs scripts/test-bespoke-saved-status.mjs scripts/test-bespoke-choices-summary.mjs scripts/test-bespoke-saved-session.mjs scripts/test-bespoke-test-waits.mjs scripts/test-bespoke-open-outcome.mjs scripts/test-bespoke-send-poll.mjs scripts/test-bespoke-service-messages.mjs scripts/test-bespoke-toolbar-band.mjs scripts/test-bespoke-recovered-draft.mjs scripts/test-bespoke-workflow-trigger.mjs
 # Valid fixtures + any docs/phase-2/submissions/**/selection.json (skips *invalid*/*broken*)
 python3 scripts/validate-bespoke-selection.py \
   scripts/test-fixtures/bespoke/selection-money-management.json
@@ -72,7 +84,12 @@ if [ -d node_modules/playwright ] && [ -d node_modules/axe-core ]; then
   node scripts/test-bespoke-feature-inspector.mjs
   node scripts/test-bespoke-review-tools.mjs
   node scripts/test-bespoke-review-delivery-browser.mjs
+  node scripts/test-bespoke-send-wait.mjs
+  node scripts/test-bespoke-code-first.mjs
+  node scripts/test-bespoke-session-switch.mjs
+  node scripts/test-bespoke-saved-card.mjs
   node scripts/test-bespoke-guided-browser.mjs
+  node scripts/test-bespoke-canvas-shell.mjs
   node scripts/test-bespoke-workflow-qa.mjs
   node scripts/test-bespoke-streamlined-workflow.mjs
   node scripts/test-bespoke-draft-conversion.mjs
@@ -91,6 +108,10 @@ if [ -d node_modules/playwright ] && [ -d node_modules/axe-core ]; then
   node scripts/test-bespoke-showcase-fit.mjs
   node scripts/test-bespoke-showcase-messages.mjs
   node scripts/generate-lesson-fingerprints.mjs --check
+  echo "==> lesson slides fit the screen (room-scale lessons)"
+  node scripts/check-lesson-fit.mjs
+  echo "==> lesson navigation works in a browser (keys, remote, video, tabs, sidebar, swipe, reduced motion)"
+  node --test scripts/test-lesson-navigation.mjs
   echo "==> offline lessons package opens from file://"
   offline_out="$(mktemp -d)"
   python3 scripts/build-offline-package.py --no-zip --out "$offline_out"
@@ -100,12 +121,10 @@ if [ -d node_modules/playwright ] && [ -d node_modules/axe-core ]; then
   node --test scripts/test-print-slides-browser.mjs scripts/test-print-slides-lessons.mjs
   echo "==> theme library title-slide layouts"
   node scripts/check-title-layouts.mjs
-  if [ -f scripts/test-bespoke-design.mjs ]; then
-    echo "==> bespoke generated-design browser checks"
-    node scripts/test-bespoke-design.mjs
-  fi
+  echo "==> bespoke generated-design browser checks"
+  node scripts/test-bespoke-design.mjs
 else
-  echo "bespoke browser checks SKIPPED: harness deps not installed (npm ci && npx playwright install chromium to enable)"
+  skip_browser "bespoke and lesson browser checks"
 fi
 
 # REPORT-ONLY: prints per-deck Flesch-Kincaid grades (grade-8 ceiling) and
@@ -131,7 +150,16 @@ echo "==> a11y check (axe-core over lesson decks, ratchet vs committed baseline)
 if [ -d node_modules/playwright ] && [ -d node_modules/axe-core ]; then
   node scripts/a11y-check.mjs
 else
-  echo "a11y check SKIPPED: harness deps not installed (npm ci && npx playwright install chromium to enable)"
+  skip_browser "a11y check"
 fi
 
+if [ -n "$SKIPPED" ]; then
+  if [ "${QUALITY_ALLOW_SKIP:-}" = "1" ]; then
+    echo "quality.sh: passed, but the browser checks were SKIPPED (QUALITY_ALLOW_SKIP=1)"
+    exit 0
+  fi
+  echo "quality.sh: FAILED. The browser checks did not run, so this run proves little." >&2
+  echo "Install them (npm ci && npx playwright install chromium), or set QUALITY_ALLOW_SKIP=1 to accept a partial run." >&2
+  exit 1
+fi
 echo "quality.sh: all checks passed"

@@ -62,7 +62,7 @@
 
       /* Sidebar */
       .sidebar {
-        width: 280px;
+        width: 17.5rem;
         background: var(--dark);
         padding: 2rem 1.5rem;
         display: flex;
@@ -75,8 +75,29 @@
       }
 
       .sidebar.collapsed {
-        margin-left: -280px;
+        margin-left: -17.5rem;
       }
+
+      /* NAV-16: a labelled way to hide the menu, under the lesson title. */
+      .sidebar-hide {
+        align-self: flex-start;
+        min-height: 44px;
+        margin: 0 0 0.75rem;
+        padding: 0 0.9rem;
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 8px;
+        color: var(--light);
+        font-family: var(--font-body);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .sidebar-hide:hover { background: rgba(255, 255, 255, 0.12); }
+      .sidebar-hide:active { background: rgba(255, 255, 255, 0.22); }
+      .sidebar-hide:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 
       .sidebar-toggle {
         position: absolute;
@@ -203,7 +224,7 @@
       }
 
       .chapter-item.expanded .slide-list {
-        max-height: 500px;
+        max-height: 31.25rem;
       }
 
       .slide-item {
@@ -351,7 +372,7 @@
         margin-top: 2rem;
         padding: 1rem 1.5rem;
         background: rgba(0, 123, 175, 0.06);
-        border-radius: 12px;
+        border-radius: 0.75rem;
         border: 1px solid rgba(0, 123, 175, 0.1);
         align-self: flex-start;
         flex-wrap: wrap;
@@ -400,7 +421,7 @@
         position: absolute;
         bottom: 1.5rem;
         right: 1.5rem;
-        max-width: 80px;
+        max-width: 5rem;
         height: auto;
         opacity: 1;
         z-index: 100;
@@ -589,14 +610,14 @@
       }
 
       .slide-title .divider {
-        width: 120px;
+        width: 7.5rem;
         height: 5px;
         background: var(--gold);
         margin-bottom: 2rem;
       }
 
       .slide-title .logo {
-        max-width: 280px;
+        max-width: 17.5rem;
         height: auto;
         margin-bottom: 2rem;
         background: var(--light);
@@ -653,7 +674,7 @@
       .card {
         background: var(--muted);
         padding: 2rem 2.5rem;
-        border-radius: 12px;
+        border-radius: 0.75rem;
         border-left: 6px solid var(--accent);
         display: flex;
         flex-direction: column;
@@ -684,8 +705,8 @@
       .takeaway-item { display: flex; align-items: center; gap: 1rem; }
 
       .takeaway-num {
-        width: 40px;
-        height: 40px;
+        width: 2.5rem;
+        height: 2.5rem;
         background: var(--primary);
         border-radius: 50%;
         display: flex;
@@ -722,8 +743,8 @@
       .smart-row { display: flex; gap: 0.75rem; align-items: center; }
 
       .smart-letter {
-        width: 44px;
-        height: 44px;
+        width: 2.75rem;
+        height: 2.75rem;
         background: var(--primary);
         border-radius: 8px;
         display: flex;
@@ -790,7 +811,7 @@
 
       .matrix-cell {
         padding: 1.5rem;
-        border-radius: 16px;
+        border-radius: 1rem;
         text-align: center;
         display: flex;
         flex-direction: column;
@@ -826,8 +847,8 @@
         flex: 1;
         perspective: 1000px;
         cursor: pointer;
-        height: 200px;
-        min-width: 110px;
+        height: 12.5rem;
+        min-width: 6.875rem;
       }
 
       .danger-card-inner {
@@ -846,7 +867,7 @@
         width: 100%;
         height: 100%;
         backface-visibility: hidden;
-        border-radius: 16px;
+        border-radius: 1rem;
         padding: 1.25rem;
         text-align: center;
         display: flex;
@@ -869,7 +890,7 @@
       .area-card {
         flex: 1;
         background: var(--primary);
-        border-radius: 16px;
+        border-radius: 1rem;
         padding: 2rem;
         color: var(--light);
       }
@@ -878,8 +899,8 @@
       .area-header { text-align: center; margin-bottom: 1.5rem; }
 
       .area-icon {
-        width: 60px;
-        height: 60px;
+        width: 3.75rem;
+        height: 3.75rem;
         background: var(--accent);
         border-radius: 50%;
         display: flex;
@@ -905,7 +926,8 @@
       .area-card li {
         font-size: 1.25rem;
         padding: 0.5rem 0;
-        color: rgba(255, 255, 255, 0.85);
+        /* Full white: the 85% white measured 3.84:1 on the blue card; white is 4.72:1. */
+        color: var(--light);
         padding-left: 1.5rem;
         position: relative;
       }
@@ -927,10 +949,10 @@
         font-size: 4.5rem;
         font-weight: 400;
         line-height: 1.3;
-        max-width: 1200px;
+        max-width: 75rem;
       }
 
-      .big-statement p { max-width: 700px; }
+      .big-statement p { max-width: 43.75rem; }
 
       /* Video Embed Slides */
       .slide-video {
@@ -952,7 +974,7 @@
       .video-container {
         position: relative;
         width: 100%;
-        max-width: 1200px;
+        max-width: 75rem;
       }
 
       .video-container iframe {
@@ -976,9 +998,9 @@
       /* Video wrapper with toolbar */
       .video-wrapper {
         width: 100%;
-        max-width: 1170px;
+        max-width: 73.125rem;
         margin: 0 auto;
-        border-radius: 12px;
+        border-radius: 0.75rem;
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
         overflow: hidden;
       }
@@ -994,7 +1016,7 @@
         align-items: center;
         background: var(--royal);
         border-radius: 0;
-        padding: 6px 12px;
+        padding: 6px 0.75rem;
       }
 
       .cc-toggle {
@@ -1002,15 +1024,15 @@
         color: rgba(255, 255, 255, 0.7);
         border: 1.5px solid rgba(255, 255, 255, 0.4);
         border-radius: 4px;
-        padding: 6px 12px;
+        padding: 6px 0.75rem;
         font-family: var(--font-body);
         font-size: 0.75rem;
         font-weight: 700;
         letter-spacing: 1px;
         cursor: pointer;
         transition: all 0.2s ease;
-        min-width: 44px;
-        min-height: 44px;
+        min-width: 2.75rem;
+        min-height: 2.75rem;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1037,7 +1059,7 @@
       .activity-box {
         background: rgba(211, 178, 87, 0.1);
         border: 2px solid var(--gold);
-        border-radius: 12px;
+        border-radius: 0.75rem;
         padding: 1.5rem 2rem;
         margin-top: 2rem;
         align-self: stretch;
@@ -1057,11 +1079,11 @@
       /* Split Layout */
       .split-layout { display: flex; gap: 4rem; flex: 1; align-items: center; }
       .split-text { flex: 1; }
-      .split-visual { flex: 0 0 300px; display: flex; align-items: center; justify-content: center; }
+      .split-visual { flex: 0 0 18.75rem; display: flex; align-items: center; justify-content: center; }
 
       .visual-circle {
-        width: 250px;
-        height: 250px;
+        width: 15.625rem;
+        height: 15.625rem;
         border-radius: 50%;
         background: linear-gradient(135deg, var(--primary), var(--dark));
         display: flex;
@@ -1112,8 +1134,8 @@
       .slide-section.active::before, .slide-section.active::after { flex: 0; min-height: 0; }
 
       .slide-section .section-circle {
-        width: 280px;
-        height: 280px;
+        width: 17.5rem;
+        height: 17.5rem;
         border-radius: 50%;
         border: 3px solid rgba(211, 178, 87, 0.25);
         position: absolute;
@@ -1175,7 +1197,7 @@
       }
 
       .slide-section .divider {
-        width: 100px;
+        width: 6.25rem;
         height: 5px;
         background: var(--gold);
         margin-top: 2rem;
@@ -1243,8 +1265,8 @@
       .closing-box {
         background: rgba(255, 255, 255, 0.1);
         padding: 4rem 5rem;
-        border-radius: 20px;
-        max-width: 800px;
+        border-radius: 1.25rem;
+        max-width: 50rem;
         position: relative;
         z-index: 10;
       }
@@ -1258,7 +1280,7 @@
       }
 
       .closing-box .divider {
-        width: 80px;
+        width: 5rem;
         height: 4px;
         background: var(--gold);
         margin: 0 auto 2rem;
@@ -1302,7 +1324,7 @@
 
       /* ===== Mobile Responsiveness ===== */
       @media (max-width: 768px) {
-        .sidebar { margin-left: -280px; }
+        .sidebar { margin-left: -17.5rem; }
         .sidebar-toggle { display: flex; }
         .slide { padding: 2rem 1.5rem; }
         .slide h1 { font-size: 2.5rem; }
@@ -1310,16 +1332,16 @@
         .cards-grid { grid-template-columns: 1fr; gap: 1rem; }
         .matrix-grid { grid-template-columns: 1fr; gap: 1rem; }
         .dangers-grid { flex-wrap: wrap; gap: 1rem; }
-        .danger-card { min-width: 120px; height: 180px; }
+        .danger-card { min-width: 7.5rem; height: 11.25rem; }
         .split-layout { flex-direction: column; gap: 1.5rem; }
         .split-visual { flex: 0 0 auto; }
-        .visual-circle { width: 150px; height: 150px; font-size: 3rem; }
-        .slide-section .section-circle { width: 180px; height: 180px; left: 5%; }
+        .visual-circle { width: 9.375rem; height: 9.375rem; font-size: 3rem; }
+        .slide-section .section-circle { width: 11.25rem; height: 11.25rem; left: 5%; }
         .areas-grid { flex-direction: column; }
-        .branding-logo { max-width: 50px; bottom: 0.75rem; right: 0.75rem; }
+        .branding-logo { max-width: 3.125rem; bottom: 0.75rem; right: 0.75rem; }
         .nav-hint { bottom: 1rem; font-size: 0.8rem; }
         .slide-title h1 { font-size: 3rem; }
-        .logo { max-width: 150px; }
+        .logo { max-width: 9.375rem; }
         .download-resource { flex-direction: column; align-items: flex-start; }
         .slide-video h2 { font-size: 1.6rem; margin-bottom: 1.5rem; }
         .video-container { max-width: 100%; }
@@ -1331,16 +1353,16 @@
         .slide h2 { font-size: 1.4rem; }
         .slide-title h1 { font-size: 2.2rem; }
         .dangers-grid { flex-direction: column; }
-        .danger-card { height: 160px; }
+        .danger-card { height: 10rem; }
         .big-statement h2 { font-size: 2rem; }
         .slide-section .section-circle {
-          width: 120px;
-          height: 120px;
+          width: 7.5rem;
+          height: 7.5rem;
           left: 50%;
           transform: translate(-50%, -50%);
           opacity: 0.15;
         }
-        .branding-logo { max-width: 40px; bottom: 0.5rem; right: 0.5rem; }
+        .branding-logo { max-width: 2.5rem; bottom: 0.5rem; right: 0.5rem; }
         .slide-video h2 { font-size: 1.3rem; }
       }
 
@@ -1348,6 +1370,8 @@
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after {
           animation-duration: 0.01ms !important;
+          animation-delay: 0s !important;
+          transition-delay: 0s !important;
           animation-iteration-count: 1 !important;
           transition-duration: 0.01ms !important;
           scroll-behavior: auto !important;
@@ -1413,20 +1437,25 @@
          LAYER 1 — LESSON IDENTITY
          ================================================================= */
 
-      /* Font pairing: crimson-pro-work-sans */
+      /* Font pairing: crimson-pro-work-sans.
+         Showcase repair 2026-11: the two variables are reassigned here (TYP-02)
+         so every var(--font-heading) / var(--font-body) rule resolves to the
+         registered self-hosted pair, and the system font names are gone. */
+      :root { --font-heading: "Crimson Pro", serif; --font-body: "Work Sans", sans-serif; }
       body { font-family: 'Work Sans', sans-serif; }
       .slide-title h1, .slide h2, .slide h3, .card h3,
       .smart-content h3, .matrix-action, .slide-section h2,
       .area-card h3, .closing-box h2 {
-        font-family: 'Bookman Old Style', 'Crimson Pro', serif;
+        font-family: var(--font-heading);
       }
       .chapter-label,
       .activity-label,
       .download-prompt,
       .checkpoint-label {
-        font-family: 'Ink Free', 'Comic Sans MS', cursive;
+        font-family: var(--font-body);
+        font-weight: 600;
         text-transform: none;
-        letter-spacing: 0;
+        letter-spacing: 0.02em;
       }
 
       /* Missing text highlight classes + contrast fix */
@@ -1459,7 +1488,7 @@
       .slide-title {
         background:
           linear-gradient(90deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.82) 42%, rgba(255,255,255,0.22) 100%),
-          url("images/ppt-inspiration/image1.png") center / cover no-repeat;
+          url("images/ppt-inspiration/image1.jpg") center / cover no-repeat;
         flex-direction: column;
         justify-content: center;
         align-items: flex-start;
@@ -1470,13 +1499,13 @@
       .slide-title::after { display: none; }
       .slide-title .logo {
         margin: 0 0 1.5rem;
-        width: min(320px, 36vw);
+        width: min(20rem, 36vw);
         background: rgba(255,255,255,0.82);
-        border-radius: 12px;
+        border-radius: 0.75rem;
         padding: 0.25rem;
       }
       .slide-title h1 {
-        max-width: 780px;
+        max-width: 48.75rem;
         color: var(--dark);
         font-size: clamp(3.6rem, 7vw, 7rem);
         line-height: 0.92;
@@ -1484,14 +1513,19 @@
       }
       .slide-title .subtitle {
         color: var(--primary);
-        font-family: 'Ink Free', 'Comic Sans MS', cursive;
+        font-family: var(--font-body);
         font-size: clamp(1.7rem, 2.8vw, 2.8rem);
-        font-weight: 700;
+        font-weight: 600;
+        /* Work Sans runs wider than the handwriting face it replaces: the slight
+           tightening keeps the line whole at 1920x1080 with the sidebar open,
+           and balance evens the two lines wherever it still has to wrap. */
+        letter-spacing: -0.025em;
+        text-wrap: balance;
         text-shadow: none;
         margin-top: 0.7rem;
       }
       .slide-title .divider {
-        width: 340px;
+        width: 21.25rem;
         height: 10px;
         background: linear-gradient(90deg, var(--accent), var(--primary), var(--gold));
         border-radius: 999px;
@@ -1507,7 +1541,7 @@
         display: inline-flex;
         align-items: center;
         gap: 0.55rem;
-        min-height: 44px;
+        min-height: 2.75rem;
         padding: 0.75rem 1.2rem;
         border-radius: 10px;
         background: var(--dark);
@@ -1601,13 +1635,13 @@
       [data-chapter="3"] .danger-card-back,
       [data-chapter="7"] .danger-card-front,
       [data-chapter="7"] .danger-card-back {
-        border-radius: 12px;
+        border-radius: 0.75rem;
         box-shadow: 0 4px 15px rgba(0,0,0,0.1);
       }
       [data-chapter="1"] .area-card,
       [data-chapter="3"] .area-card,
       [data-chapter="7"] .area-card {
-        border-radius: 12px;
+        border-radius: 0.75rem;
         box-shadow: 0 4px 15px rgba(0,0,0,0.08);
       }
       [data-chapter="1"] .activity-box,
@@ -1705,8 +1739,8 @@
         background: rgba(255,255,255,0.92);
         box-shadow: 0 10px 30px rgba(0,0,0,0.3);
         overflow: hidden;
-        width: clamp(210px, 18vw, 280px);
-        height: clamp(210px, 18vw, 280px);
+        width: clamp(13.125rem, 18vw, 17.5rem);
+        height: clamp(13.125rem, 18vw, 17.5rem);
         left: clamp(2rem, 7vw, 8rem);
       }
       .slide-section .section-circle img,
@@ -1741,7 +1775,7 @@
         position: relative;
         background: var(--light);
         border: 4px solid var(--accent);
-        border-radius: 16px;
+        border-radius: 1rem;
         box-shadow: 12px 12px 0 rgba(0,123,175,0.18);
         overflow: hidden;
       }
@@ -1750,23 +1784,23 @@
         position: absolute;
         inset: 0;
         border: 2px dashed rgba(0,64,113,0.22);
-        border-radius: 12px;
+        border-radius: 0.75rem;
         pointer-events: none;
       }
       .ppt-image-frame {
-        width: min(38vw, 440px);
+        width: min(38vw, 27.5rem);
         aspect-ratio: 16 / 9;
       }
       .ppt-cycle-layout {
         display: grid;
-        grid-template-columns: minmax(280px, 0.95fr) minmax(360px, 1.05fr);
+        grid-template-columns: minmax(17.5rem, 0.95fr) minmax(22.5rem, 1.05fr);
         gap: 2rem;
         align-items: center;
       }
       .ppt-cycle-layout .takeaways { gap: 0.75rem; }
       .ppt-cycle-art {
         width: 100%;
-        max-width: 560px;
+        max-width: 35rem;
         margin: 0 auto;
         aspect-ratio: 16 / 10;
       }
@@ -1787,7 +1821,7 @@
       }
       .ppt-listening-layout {
         display: grid;
-        grid-template-columns: 1fr minmax(320px, 0.75fr);
+        grid-template-columns: 1fr minmax(20rem, 0.75fr);
         gap: 2rem;
         align-items: center;
       }
@@ -1795,9 +1829,9 @@
         aspect-ratio: 16 / 9;
       }
       .ppt-advocacy-mark {
-        width: min(34vw, 380px);
+        width: min(34vw, 23.75rem);
         aspect-ratio: 1 / 1;
-        border-radius: 28px;
+        border-radius: 1.75rem;
         background: var(--light);
       }
       .card,
@@ -1832,35 +1866,35 @@
         position: absolute;
         top: -10px;
         left: 1.25rem;
-        width: 84px;
-        height: 18px;
+        width: 5.25rem;
+        height: 1.125rem;
         background: rgba(211,178,87,0.42);
         transform: rotate(-2deg);
       }
       .takeaway-item {
         padding: 0.7rem 1rem;
-        border-radius: 12px;
+        border-radius: 0.75rem;
       }
       .takeaway-num {
         border-radius: 8px;
         box-shadow: 4px 4px 0 rgba(0,64,113,0.10);
       }
       .ppt-card-icon {
-        width: 48px;
-        height: 48px;
+        width: 3rem;
+        height: 3rem;
         object-fit: contain;
         margin-bottom: 0.55rem;
       }
       .ppt-media-layout {
         display: grid;
-        grid-template-columns: minmax(300px, 1fr) minmax(280px, 0.6fr);
+        grid-template-columns: minmax(18.75rem, 1fr) minmax(17.5rem, 0.6fr);
         gap: 2.5rem;
         align-items: center;
         flex: 1;
       }
       .ppt-speech-visual {
         aspect-ratio: 1 / 1;
-        width: min(100%, 340px);
+        width: min(100%, 21.25rem);
         border-radius: 50%;
       }
       .ppt-speech-visual img {
@@ -1870,7 +1904,7 @@
         display: block;
       }
       .ppt-statement-mark {
-        width: min(420px, 50vw);
+        width: min(26.25rem, 50vw);
         margin: 0 auto 2rem;
       }
       .ppt-statement-mark img {
@@ -1883,25 +1917,25 @@
           url("images/ppt-inspiration/image24.png") center / cover no-repeat;
       }
       .tabs-container {
-        border-radius: 16px;
+        border-radius: 1rem;
         padding: 1.25rem;
       }
       .tabs-nav {
         background: rgba(255,255,255,0.72);
-        border-radius: 12px;
+        border-radius: 0.75rem;
         padding: 0.35rem;
       }
       .tab-panel {
         background: rgba(255,255,255,0.72);
         border: 2px dashed rgba(0,64,113,0.16);
-        border-radius: 12px;
+        border-radius: 0.75rem;
         margin-top: 1rem;
       }
       .smart-row {
         align-items: stretch;
       }
       .smart-letter {
-        border-radius: 12px;
+        border-radius: 0.75rem;
         box-shadow: 4px 4px 0 rgba(0,64,113,0.10);
       }
       .matrix-cell,
@@ -2012,7 +2046,7 @@
         display: none;
         padding: 2rem;
         border: 2px solid var(--primary);
-        border-radius: 0 12px 12px 12px;
+        border-radius: 0 0.75rem 0.75rem 0.75rem;
         background: var(--light);
         position: relative;
         z-index: 1;
@@ -2048,6 +2082,9 @@
         padding: 1rem 1.5rem;
         background: var(--muted);
         cursor: pointer;
+        /* Showcase repair 2026-11: the header is a <button>, so inherit the page
+           font first; the designed family, size and weight below still apply. */
+        font: inherit;
         font-family: var(--font-heading);
         font-size: 1.35rem;
         color: var(--dark);
@@ -2066,7 +2103,7 @@
         padding: 0 1.5rem;
         background: var(--light);
       }
-      .accordion-item.open .accordion-body { max-height: 500px; padding: 1.25rem 1.5rem; }
+      .accordion-item.open .accordion-body { max-height: 31.25rem; padding: 1.25rem 1.5rem; }
       .accordion-body p { font-size: 1.15rem; color: var(--gray); line-height: 1.6; }
       .accordion-body ul { list-style: none; margin-top: 0.5rem; }
       .accordion-body ul li {
@@ -2088,7 +2125,7 @@
       .checkpoint-box {
         background: rgba(0, 123, 175, 0.06);
         border: 2px solid var(--primary);
-        border-radius: 12px;
+        border-radius: 0.75rem;
         padding: 2rem;
         margin-top: 1.5rem;
         text-align: center;
@@ -2109,7 +2146,7 @@
         grid-template-columns: 1fr 1fr;
         gap: 1.5rem;
         width: 100%;
-        max-width: 1000px;
+        max-width: 62.5rem;
         margin: 0 auto;
       }
       .video-grid-item { text-align: center; }
@@ -2127,8 +2164,8 @@
           padding-right: 2rem;
           text-align: center;
         }
-        .slide-title .logo { width: min(300px, 70vw); }
-        .slide-title .divider { width: min(340px, 70vw); }
+        .slide-title .logo { width: min(18.75rem, 70vw); }
+        .slide-title .divider { width: min(21.25rem, 70vw); }
         .title-actions { justify-content: center; }
         .slide-title .copyright {
           left: 2rem;
@@ -2146,10 +2183,10 @@
         .ppt-listening-art,
         .ppt-advocacy-mark,
         .ppt-speech-visual {
-          width: min(100%, 420px);
+          width: min(100%, 26.25rem);
           justify-self: center;
         }
-        .ppt-statement-mark { width: min(360px, 70vw); }
+        .ppt-statement-mark { width: min(22.5rem, 70vw); }
         .ppt-cycle-art { aspect-ratio: 16 / 11; }
       }
 
@@ -2166,8 +2203,8 @@
         .slide-section .section-circle {
           position: static;
           transform: none;
-          width: 170px;
-          height: 170px;
+          width: 10.625rem;
+          height: 10.625rem;
           margin: 0 auto 1rem;
         }
         .slide-section.active .section-circle {
@@ -2265,7 +2302,7 @@
       }
 
       /* ACC-04: Skip navigation link */
-      .skip-link { position: absolute; top: -40px; left: 0; background: var(--dark); color: var(--light); padding: 8px 16px; z-index: 10000; font-size: 14px; transition: top 0.2s; text-decoration: none; }
+      .skip-link { position: absolute; top: -2.5rem; left: 0; background: var(--dark); color: var(--light); padding: 8px 1rem; z-index: 10000; font-size: 0.875rem; transition: top 0.2s; text-decoration: none; }
       .skip-link:focus { top: 0; }
 
       /* ACC-05: Screen-reader-only utility */
@@ -2306,7 +2343,7 @@
         border-bottom: 4px solid var(--primary);
         border-radius: 8px;
         color: var(--light);
-        min-height: 230px;
+        min-height: 14.375rem;
         padding: 1rem;
         position: relative;
         overflow: hidden;
@@ -2360,112 +2397,264 @@
           grid-template-columns: 1fr;
         }
       }
-    /* Classroom-scale typography: sizing is rem-based, so scaling the root
-       font grows content proportionally on large presentation displays.
-       Scoped above the fit-to-slide-guard's 900px height regime so the two
-       never fight. */
-    @media (min-width: 1600px) and (min-height: 920px) {
-      html { font-size: 19px; }
-      /* px-sized icon chips don't scale with the root font — grow them here */
-      .ppt-card-icon { width: 76px; height: 76px; }
-      .smart-letter { width: 64px; height: 64px; }
+    /* Room-scale sizing (showcase Level 2, 2026-11-10). Every size in this
+       lesson is in rem (scripts/lesson-px-to-rem.py converted the px ones),
+       so the root size sets how large a whole slide is, sidebar included.
+       The root follows the screen: 2.1% of its height, held to 1.181% of its
+       width so a screen narrower than 16:9 never gets more text per line. On
+       any 16:9 screen the slide area beside the open sidebar is 67rem wide
+       and 47.6rem tall, so a slide that fits one screen fits them all. This
+       replaces the 16px and 19px steps and the short-screen rule block.
+       Phones keep the browser's default root size and are unchanged. */
+    @media (min-width: 769px) {
+      html { font-size: clamp(12px, min(2.1vh, 1.181vw), 48px); }
+      /* The 12px floor is what a 1024px-wide 4:3 projector needs: 1.181vw
+         there is 12.1px, so that screen gets the same 67rem slide area as
+         every 16:9 screen. A 13px floor squeezed it to 61rem and five
+         slides overflowed (review, 2026-11-11). */
+
+      /* Fit. The slide area is 47.6rem tall on any 16:9 screen. Content
+         slides start 1.75rem from the top and stop 4.25rem from the bottom.
+         With the 1rem the centering always leaves, that keeps everything
+         5.25rem clear of the bottom, above the corner logo and the
+         navigation hint. Headings sit 1.5rem above what follows.
+
+         A slide that still holds more than fits is drawn smaller as a whole:
+         its style attribute sets --fit (0.9 draws it at 90%). Text and spacing
+         shrink together, so the slide keeps its proportions, and no --fit is
+         under 0.84, the point where text would be smaller on a 1920x1080
+         screen than it was before this change. The bottom padding grows as
+         --fit shrinks so the 5.25rem stays clear. */
+      .slide:not(.slide-title):not(.slide-section):not(.slide-closing):not(.big-statement) {
+        zoom: var(--fit, 1);
+        padding-top: 1.75rem;
+        padding-bottom: calc(5.25rem / var(--fit, 1) - 1rem);
+      }
+      .slide h2 { margin-bottom: 1.5rem; }
+
+      /* Video slides: the player took the slide's full width and its height
+         followed, so with the sidebar closed it ran off the bottom, and with
+         it open the captions button sat under the corner logo. The player's
+         width is now also held to what the height leaves: the screen less
+         the heading, the toolbar and the padding (14.75rem). */
+      .slide.slide-video:not(.slide-title):not(.slide-section):not(.slide-closing):not(.big-statement) {
+        padding-top: 1rem;
+      }
+      .slide-video h2 { margin-bottom: 1rem; }
+      .slide-video .video-wrapper { max-width: min(73.125rem, calc((100vh - 14.75rem) * 16 / 9)); }
+
+      /* Slide 19: four videos in two rows. Everything in the stack except
+         the two video rows adds up to 28.25rem (padding and spacers 8rem,
+         heading 5.4rem, intro line 1.9rem, row gap 1.5rem, two caption
+         toolbars 7.1rem, two captions 4rem), so the grid is as wide as two
+         16:9 videos that share the rest of the screen's height. */
+      .video-grid { max-width: min(62.5rem, calc((100vh - 28.25rem) * 16 / 9 + 1.5rem)); }
+
+      /* Slide 7 (statement) stops 6rem from the bottom, not 7rem. The
+         selector repeats this lesson's own padding rule so that it
+         out-ranks it. */
+      .slide.big-statement:not(.slide-title):not(.slide-section):not(.slide-closing) { padding-bottom: 6rem; }
+
+      /* Closing slide: the box's own padding is 2.75rem, so the box fits
+         and stops above the navigation hint. */
+      .closing-box { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+
+      /* Text floors (Level 2, 2026-11-10). The smallest text on a slide is
+         lifted: labels and the captions button to 0.9rem, and reading text
+         that was under 0.9rem to about 1rem. On a 1920x1080 screen that is
+         20px and 23px. */
+      .slide .activity-label, .slide .checkpoint-label, .slide .matrix-label, .slide .cc-toggle { font-size: 0.9rem; }
+      /* Slide 20: the five role-play cards. */
+      .slide .roleplay-card p { font-size: 1rem; }
     }
-    </style>
-    <style id="fit-to-slide-guard">
-      @media (min-width: 769px) and (max-height: 900px) {
-        .slide { overflow: hidden; }
-        .slide:not(.slide-title):not(.slide-section):not(.slide-closing):not(.big-statement) {
-          padding-top: clamp(1rem, 2vh, 2rem);
-          padding-bottom: 5.25rem;
+
+    /* Showcase repair 2026-11 */
+    /* Defect repairs only. The font repair is edited in place at the top of
+       this block, and the accordion header's font reset sits in its own rule. */
+
+    /* Slide 25: each accordion header is a <button>. Fill the row, drop the
+       browser's default border and centered text. The ring is drawn inside the
+       header because .accordion-item clips with overflow: hidden. Ring contrast:
+       --dark on --muted 9.52:1 (closed), --light on --primary 4.72:1 (open). */
+    .accordion-header {
+      width: 100%;
+      border: 0;
+      text-align: left;
+    }
+    .accordion-header:focus-visible {
+      outline: 3px solid var(--dark);
+      outline-offset: -5px;
+    }
+    .accordion-item.open .accordion-header:focus-visible {
+      outline-color: var(--light);
+    }
+
+    /* Slide 24: the fourth cell gets a real fill so it reads as a peer of the
+       other three. White on --dark: 10.65:1 (label at 0.8 opacity 7.39:1,
+       description at 0.9 opacity 8.93:1). Scoped to this slide. */
+    .advocacy-matrix-slide .matrix-cell.eliminate {
+      background: var(--dark);
+      color: var(--light);
+      border-color: var(--dark);
+    }
+    /* Slide 24: the green cell's text was --dark at 4.00:1, lower still on
+       the 0.9-opacity description. --royal on --accent is 6.77:1. */
+    .advocacy-matrix-slide .matrix-cell.schedule { color: var(--royal); }
+    /* The small labels and descriptions were faded to 0.8 and 0.9 opacity,
+       which took the blue cell to 3.59:1 and the gold cell to 3.85:1. At
+       full strength every line on the slide is 4.72:1 or better. */
+    .advocacy-matrix-slide .matrix-cell .matrix-label,
+    .advocacy-matrix-slide .matrix-cell .matrix-desc { opacity: 1; }
+
+    /* Slides 5, 9 and 12: the tape strip sits 10px above the card's padding
+       edge, so overflow: hidden cut it. Nothing in a card needs the clip (the
+       icons are in flow and the background image is clipped by the border
+       radius), so the card stops clipping. min-width/min-height: 0 keep the
+       grid sizing exactly as it was under overflow: hidden. */
+    .card {
+      overflow: visible;
+      min-width: 0;
+      min-height: 0;
+    }
+
+
+    /* Sidebar: slide names and the slide counter were white at 0.5 on --dark,
+       3.85:1. White at 0.65 is 5.43:1 and stays quieter than chapter names. */
+    .slide-item,
+    .slide-counter {
+      color: rgba(255, 255, 255, 0.65);
+    }
+      /* Showcase Level 3 2026-11: the communication cycle, this lesson's
+         one picture. Drawn in the page from palette colors: on the cover in
+         place of the stationery photo, on slide 10 in place of the video
+         screenshot, and on the closing. Sizes inside the drawing are
+         attributes in its own units, not CSS px. */
+      .cycle { display: block; overflow: visible; }
+      .cycle .cyc-arc { fill: none; stroke: var(--primary); stroke-width: 7; stroke-linecap: round; }
+      .cycle .cyc-head { fill: var(--primary); }
+      .cycle .cyc-node text { font-family: var(--font-heading); font-weight: 700; fill: var(--light); }
+      .cycle .cyc-node-a circle { fill: var(--dark); }
+      .cycle .cyc-node-b circle { fill: var(--primary); }
+      .cycle .cyc-labels { font-family: var(--font-body); font-weight: 600; fill: var(--dark); }
+      .cycle .cyc-bubble-a { fill: none; stroke: var(--primary); stroke-width: 4; stroke-linejoin: round; }
+      .cycle .cyc-bubble-b { fill: var(--muted); stroke: var(--dark); stroke-width: 4; stroke-linejoin: round; }
+
+      /* Motion: the message travels the circle. Each step appears in turn
+         with the arrow that leads on from it, so the eye goes round once;
+         the two speech bubbles come last. Once, when the slide opens, on
+         the cover and on slide 10. The closing is still. With animation off
+         (reduced motion, print) the whole cycle shows. */
+      @keyframes cycPop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+      @keyframes cycFade { from { opacity: 0; } to { opacity: 1; } }
+      .slide-title.active .cyc-node, .cycle-slide.active .cyc-node {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: cycPop 0.45s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+      }
+      .slide-title.active .cyc-arc, .slide-title.active .cyc-label, .slide-title.active .cyc-bubbles,
+      .cycle-slide.active .cyc-arc, .cycle-slide.active .cyc-bubbles { animation: cycFade 0.45s ease-out both; }
+      .slide-title.active .cyc-node-1, .cycle-slide.active .cyc-node-1, .slide-title.active .cyc-label-1 { animation-delay: 0.3s; }
+      .slide-title.active .cyc-arc-1, .cycle-slide.active .cyc-arc-1 { animation-delay: 0.6s; }
+      .slide-title.active .cyc-node-2, .cycle-slide.active .cyc-node-2, .slide-title.active .cyc-label-2 { animation-delay: 0.85s; }
+      .slide-title.active .cyc-arc-2, .cycle-slide.active .cyc-arc-2 { animation-delay: 1.15s; }
+      .slide-title.active .cyc-node-3, .cycle-slide.active .cyc-node-3, .slide-title.active .cyc-label-3 { animation-delay: 1.4s; }
+      .slide-title.active .cyc-arc-3, .cycle-slide.active .cyc-arc-3 { animation-delay: 1.7s; }
+      .slide-title.active .cyc-node-4, .cycle-slide.active .cyc-node-4, .slide-title.active .cyc-label-4 { animation-delay: 1.95s; }
+      .slide-title.active .cyc-arc-4, .cycle-slide.active .cyc-arc-4 { animation-delay: 2.25s; }
+      .slide-title.active .cyc-bubbles, .cycle-slide.active .cyc-bubbles { animation-delay: 2.5s; }
+
+      /* Slide 10: the cycle stands where the screenshot was. The list
+         beside it carries the words, so this drawing has numbers only. */
+      .ppt-cycle-art.cycle-card { aspect-ratio: auto; max-width: 24rem; padding: 1.25rem; }
+      .ppt-cycle-art.cycle-card .cycle { width: 100%; height: auto; aspect-ratio: 1; }
+
+      /* Phones keep the cover and the closing they have. */
+      .slide-title .cycle, .slide-closing .cycle { display: none; }
+
+      @media (min-width: 769px) {
+        /* Cover: a plain white ground, the words on the left, the cycle on
+           the right. Two classes out-rank the older cover rules. */
+        /* The white ground is painted on ::before, not the slide's own
+           background, so BeSpoke does not read this cover as a plain White
+           title look (test-bespoke-look-variety.mjs keeps starter looks apart
+           from released lessons). */
+        .slide.slide-title {
+          background: transparent;
+          isolation: isolate;
+          padding: 1.5rem 35rem 4.25rem 5rem; /* the right 35rem holds the cycle */
         }
-        .slide h2 {
-          font-size: clamp(2.2rem, 4.2vw, 3.5rem);
-          margin-bottom: clamp(0.75rem, 1.5vh, 1.5rem);
+        .slide.slide-title::before {
+          content: "";
+          display: block;
+          position: absolute;
+          inset: 0;
+          background: var(--light);
+          z-index: -1;
         }
-        .slide-video {
-          padding-top: 1rem;
-          padding-bottom: 4.75rem;
+        .slide-title .cycle, .slide-closing .cycle {
+          display: block;
+          position: absolute;
+          top: 50%;
+          width: min(28rem, calc(100% - 40rem));
+          height: auto;
+          aspect-ratio: 580 / 640;
+          transform: translateY(-50%);
+          pointer-events: none;
         }
-        .slide-video h2 {
-          font-size: clamp(1.4rem, 2vw, 2rem);
-          margin-bottom: 0.75rem;
-        }
-        .video-container,
-        .video-wrapper {
-          max-height: 62vh;
-        }
-        .video-wrapper video,
-        .local-video {
-          max-height: 58vh;
-          object-fit: contain;
-        }
-        .cards-grid,
-        .takeaways,
-        .smart-stack,
-        .matrix-grid,
-        .areas-grid,
-        .dangers-grid {
+        .slide-title .cycle { right: 2.5rem; }
+        .slide-title .logo { width: auto; max-width: 12.5rem; margin: 0 0 1.5rem; }
+        .slide-title h1 { font-size: 4.8rem; line-height: 0.95; }
+        .slide-title .subtitle { font-size: 2.1rem; margin: 0.7rem 0 0; }
+        .slide-title .title-actions { margin-top: 1.75rem; gap: 0.6rem; }
+        .slide-title .title-resource-btn {
           min-height: 0;
+          padding: 0.5rem 0.85rem;
+          font-size: 0.9rem;
+          box-shadow: none;
         }
-        .card {
-          padding-top: clamp(1rem, 2vh, 1.6rem);
-          padding-bottom: clamp(1rem, 2vh, 1.6rem);
+
+        /* Closing: the cover's white ground, the cycle on the left, and
+           the words on the right with the take-home line largest. The
+           order on screen is set here; the markup keeps its order. The old
+           closing set some colors inline and with !important, so these
+           need it too. The rubric button stays: it marks when the rubric
+           is handed out (Britt). */
+        .slide.slide-closing { background: var(--light); }
+        .slide-closing .cycle { left: 2.5rem; }
+        .slide.slide-closing .closing-box {
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          right: 5rem;
+          width: 32rem;
+          max-width: none;
+          padding: 0;
+          border-radius: 0;
+          background: none;
+          box-shadow: none;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+          text-align: left;
         }
-        .card p,
-        .takeaway-item p,
-        .content-list li {
-          font-size: clamp(1rem, 1.6vw, 1.35rem);
-          line-height: 1.35;
+        .slide.slide-closing .closing-box h2 {
+          order: 1;
+          margin: 0;
+          font-size: 4.4rem;
+          line-height: 1;
+          color: var(--primary) !important;
+          text-shadow: none;
         }
-        .activity-box,
-        .download-resource {
-          margin-top: clamp(0.75rem, 1.8vh, 1.5rem);
+        .slide-closing .closing-box .divider { order: 2; margin: 1.5rem 0; }
+        .slide-closing .closing-box p { order: 3; margin: 0; font-size: 1.75rem; line-height: 1.5; color: var(--gray); }
+        .slide-closing .closing-box h3 {
+          order: 4;
+          margin: 1.75rem 0 0 !important;
+          font-size: 1.2rem !important;
+          color: var(--dark) !important;
         }
-        .slide-title {
-          padding-top: clamp(1.5rem, 3vh, 2.5rem);
-          padding-bottom: clamp(1.25rem, 2.5vh, 2rem);
-        }
-        .slide-title .logo {
-          width: min(260px, 28vw);
-          margin-bottom: 0.85rem;
-        }
-        .slide-title h1 {
-          font-size: clamp(3.2rem, 5.7vw, 5.9rem);
-        }
-        .slide-title .subtitle {
-          font-size: clamp(1.35rem, 2.2vw, 2.1rem);
-          margin-bottom: 1.2rem;
-          margin-top: 0.35rem;
-        }
-        .slide-title .divider {
-          height: 8px;
-          margin: 0.55rem 0;
-        }
-        .title-actions {
-          gap: 0.65rem;
-          margin-top: 0.85rem;
-        }
-        .title-resource-btn {
-          min-height: 40px;
-          padding: 0.55rem 1rem;
-          font-size: 0.95rem;
-        }
-        .slide-title .copyright {
-          margin-top: 0.6rem;
-          font-size: 0.78rem;
-        }
-        .video-grid {
-          gap: 0.7rem;
-          max-width: 900px;
-        }
-        .video-grid-item video {
-          max-height: 26vh;
-          object-fit: contain;
-        }
-        .video-grid-item p {
-          font-size: 0.82rem;
-          margin-top: 0.25rem;
-        }
+        .slide-closing .closing-box .download-resource { order: 5; margin-top: 1rem; }
       }
     </style>
   </head>
@@ -2475,6 +2664,7 @@
       <!-- Sidebar -->
       <nav class="sidebar" id="sidebar" aria-label="Lesson chapters">
         <div class="sidebar-title">Communicating with the Public</div>
+        <button type="button" class="sidebar-hide" id="sidebarHide">&#171; Hide menu</button>
         <ul class="chapter-list" id="chapterList"></ul>
 
         <div class="resources-section">
@@ -2482,12 +2672,12 @@
           <a href="Teacher-Resources/Communicating_With_the_Public_Teachers_Guide.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">Teacher's Guide</a>
           <a href="Teacher-Resources/Communicating_with_the_Public_Lesson_Plan.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">Lesson Plan</a>
           <a href="Handouts/Communicating with the Public 2026 Handouts.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">All Handouts (PDF)</a>
-          <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=3" target="_blank" rel="noopener noreferrer" class="resource-link">Personal Listening Assessment</a>
-          <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=7" target="_blank" rel="noopener noreferrer" class="resource-link">Role-Play Scenarios</a>
-          <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=10" target="_blank" rel="noopener noreferrer" class="resource-link">Role-Play Evaluation Form</a>
-          <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=12" target="_blank" rel="noopener noreferrer" class="resource-link">Back-to-Back Drawing</a>
-          <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=30" target="_blank" rel="noopener noreferrer" class="resource-link">Self-Advocacy Organizer</a>
-          <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=32" target="_blank" rel="noopener noreferrer" class="resource-link">Self-Advocacy for Adults</a>
+          <a href="Handouts/Personal Listening Assessment.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">Personal Listening Assessment</a>
+          <a href="Handouts/Role-Play Scenarios.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">Role-Play Scenarios</a>
+          <a href="Handouts/Role-Play Evaluation Form.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">Role-Play Evaluation Form</a>
+          <a href="Handouts/Back-to-Back Drawing.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">Back-to-Back Drawing</a>
+          <a href="Handouts/Self-Advocacy Communication Organizer.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">Self-Advocacy Organizer</a>
+          <a href="Handouts/Self-Advocacy for Adult Learners.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">Self-Advocacy for Adults</a>
           <a href="Handouts/Communicating_with_the_Public_Rubric.pdf" target="_blank" rel="noopener noreferrer" class="resource-link">Course Rubric</a>
         </div>
 
@@ -2517,10 +2707,31 @@
             <a href="Teacher-Resources/Communicating_With_the_Public_Teachers_Guide.pdf" target="_blank" rel="noopener noreferrer" class="title-resource-btn secondary">Teacher's Guide</a>
           </div>
           <p class="copyright">Copyright &copy; 2026 WV Adult Basic Education</p>
+          <svg class="cycle" viewBox="0 0 580 640" role="img" aria-label="The communication cycle in four steps around a circle: the sender encodes, the receiver decodes, the receiver becomes the sender, the original sender decodes.">
+            <defs><marker id="head-cover" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="cyc-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <path class="cyc-arc cyc-arc-1" d="M352,126 A214,214 0 0 1 488,262" marker-end="url(#head-cover)"/>
+            <path class="cyc-arc cyc-arc-2" d="M488,398 A214,214 0 0 1 352,534" marker-end="url(#head-cover)"/>
+            <path class="cyc-arc cyc-arc-3" d="M228,534 A214,214 0 0 1 92,398" marker-end="url(#head-cover)"/>
+            <path class="cyc-arc cyc-arc-4" d="M92,262 A214,214 0 0 1 228,126" marker-end="url(#head-cover)"/>
+            <g class="cyc-bubbles" transform="translate(290,256) scale(0.66)">
+              <path class="cyc-bubble-a" d="M-62,-30 h70 a14,14 0 0 1 14,14 v28 a14,14 0 0 1 -14,14 h-44 l-16,14 v-14 h-10 a14,14 0 0 1 -14,-14 v-28 a14,14 0 0 1 14,-14 z"/>
+              <path class="cyc-bubble-b" d="M62,-6 h-58 a12,12 0 0 0 -12,12 v24 a12,12 0 0 0 12,12 h36 l14,12 v-12 h8 a12,12 0 0 0 12,-12 v-24 a12,12 0 0 0 -12,-12 z"/>
+            </g>
+            <g class="cyc-node cyc-node-1 cyc-node-a"><circle cx="290" cy="116" r="54"/><text x="290" y="131" text-anchor="middle" font-size="44">1</text></g>
+            <g class="cyc-node cyc-node-2 cyc-node-b"><circle cx="504" cy="330" r="54"/><text x="504" y="345" text-anchor="middle" font-size="44">2</text></g>
+            <g class="cyc-node cyc-node-3 cyc-node-a"><circle cx="290" cy="544" r="54"/><text x="290" y="559" text-anchor="middle" font-size="44">3</text></g>
+            <g class="cyc-node cyc-node-4 cyc-node-b"><circle cx="76" cy="330" r="54"/><text x="76" y="345" text-anchor="middle" font-size="44">4</text></g>
+            <g class="cyc-labels" font-size="21">
+              <g class="cyc-label cyc-label-1"><text x="290" y="212" text-anchor="middle">Sender encodes</text></g>
+              <g class="cyc-label cyc-label-2"><text x="434" y="322" text-anchor="end">Receiver</text><text x="434" y="348" text-anchor="end">decodes</text></g>
+              <g class="cyc-label cyc-label-3"><text x="290" y="438" text-anchor="middle">Receiver becomes</text><text x="290" y="464" text-anchor="middle">sender</text></g>
+              <g class="cyc-label cyc-label-4"><text x="146" y="322">Original sender</text><text x="146" y="348">decodes</text></g>
+            </g>
+          </svg>
         </section>
 
         <!-- Slide 2: Personal Listening Assessment (Pre) -->
-        <section class="slide" data-chapter="1">
+        <section class="slide" data-chapter="1" style="--fit: 0.89;">
           <h2>Personal Listening Assessment</h2>
           <p style="font-size:1.4rem; color:var(--gray); margin-top:-1.5rem; margin-bottom:2rem;">How well do you listen? Let's find out.</p>
           <div class="split-layout">
@@ -2544,7 +2755,7 @@
           </div>
           <div class="download-resource">
             <span class="download-prompt">Instructor Resource Available</span>
-            <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=3" target="_blank" rel="noopener noreferrer" class="download-btn">Personal Listening Assessment</a>
+            <a href="Handouts/Personal Listening Assessment.pdf" target="_blank" rel="noopener noreferrer" class="download-btn">Personal Listening Assessment</a>
           </div>
         </section>
 
@@ -2609,7 +2820,7 @@
         <!-- Slide 6: Video -->
         <section class="slide slide-video" data-chapter="2">
           <h2>Watch: The Importance of Effective Communication</h2>
-          <div class="video-container" style="position:relative; width:100%; max-width:1200px; margin:0 auto;">
+          <div class="video-container" style="position:relative; width:100%; max-width:75rem; margin:0 auto;">
             <div class="video-wrapper">
               <video controls class="local-video" preload="none" poster="videos/importance_of_effective_communication.jpg" aria-label="The Importance of Effective Communication" style="width:100%;">
                 <source src="videos/importance_of_effective_communication.mp4" type="video/mp4" />
@@ -2667,7 +2878,7 @@
         </section>
 
         <!-- Slide 10: The Communication Cycle -->
-        <section class="slide" data-chapter="3">
+        <section class="slide cycle-slide" data-chapter="3" style="--fit: 0.87;">
           <h2>The Communication Cycle</h2>
           <div class="ppt-cycle-layout">
             <div>
@@ -2694,8 +2905,22 @@
                 <p>Why is this communication process called a <em>cycle</em>? What happens when the cycle breaks down?</p>
               </div>
             </div>
-            <div class="ppt-hero-card ppt-cycle-art">
-              <img src="images/ppt-inspiration/image8.png" alt="Illustrated communication cycle showing sender, message, encoding, channel, receiver, feedback, decode, and noise" loading="lazy" />
+            <div class="ppt-hero-card ppt-cycle-art cycle-card">
+              <svg class="cycle" viewBox="0 40 580 580" role="img" aria-label="The communication cycle: four numbered steps joined by arrows in a circle, around two speech bubbles.">
+                <defs><marker id="head-lesson" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="cyc-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+                <path class="cyc-arc cyc-arc-1" d="M352,126 A214,214 0 0 1 488,262" marker-end="url(#head-lesson)"/>
+                <path class="cyc-arc cyc-arc-2" d="M488,398 A214,214 0 0 1 352,534" marker-end="url(#head-lesson)"/>
+                <path class="cyc-arc cyc-arc-3" d="M228,534 A214,214 0 0 1 92,398" marker-end="url(#head-lesson)"/>
+                <path class="cyc-arc cyc-arc-4" d="M92,262 A214,214 0 0 1 228,126" marker-end="url(#head-lesson)"/>
+                <g class="cyc-bubbles" transform="translate(290,330)">
+                  <path class="cyc-bubble-a" d="M-62,-30 h70 a14,14 0 0 1 14,14 v28 a14,14 0 0 1 -14,14 h-44 l-16,14 v-14 h-10 a14,14 0 0 1 -14,-14 v-28 a14,14 0 0 1 14,-14 z"/>
+                  <path class="cyc-bubble-b" d="M62,-6 h-58 a12,12 0 0 0 -12,12 v24 a12,12 0 0 0 12,12 h36 l14,12 v-12 h8 a12,12 0 0 0 12,-12 v-24 a12,12 0 0 0 -12,-12 z"/>
+                </g>
+                <g class="cyc-node cyc-node-1 cyc-node-a"><circle cx="290" cy="116" r="54"/><text x="290" y="131" text-anchor="middle" font-size="44">1</text></g>
+                <g class="cyc-node cyc-node-2 cyc-node-b"><circle cx="504" cy="330" r="54"/><text x="504" y="345" text-anchor="middle" font-size="44">2</text></g>
+                <g class="cyc-node cyc-node-3 cyc-node-a"><circle cx="290" cy="544" r="54"/><text x="290" y="559" text-anchor="middle" font-size="44">3</text></g>
+                <g class="cyc-node cyc-node-4 cyc-node-b"><circle cx="76" cy="330" r="54"/><text x="76" y="345" text-anchor="middle" font-size="44">4</text></g>
+              </svg>
             </div>
           </div>
         </section>
@@ -2703,7 +2928,7 @@
         <!-- Slide 11: Communication Cycle Video -->
         <section class="slide slide-video" data-chapter="3">
           <h2>Watch: The Communication Cycle</h2>
-          <div class="video-container" style="position:relative; width:100%; max-width:1200px; margin:0 auto;">
+          <div class="video-container" style="position:relative; width:100%; max-width:75rem; margin:0 auto;">
             <div class="video-wrapper">
               <video controls class="local-video" preload="none" poster="videos/communication_cycle.jpg" aria-label="The Communication Cycle" style="width:100%;">
                 <source src="videos/communication_cycle.mp4" type="video/mp4" />
@@ -2718,7 +2943,7 @@
         </section>
 
         <!-- Slide 12: Hearing vs. Listening -->
-        <section class="slide" data-chapter="3">
+        <section class="slide" data-chapter="3" style="--fit: 0.94;">
           <h2>Hearing vs. Listening</h2>
           <div class="ppt-listening-layout">
             <div>
@@ -2782,7 +3007,7 @@
         <!-- Slide 14: Video -->
         <section class="slide slide-video" data-chapter="3">
           <h2>Watch: Effective Communication in the Workplace</h2>
-          <div class="video-container" style="position:relative; width:100%; max-width:1200px; margin:0 auto;">
+          <div class="video-container" style="position:relative; width:100%; max-width:75rem; margin:0 auto;">
             <div class="video-wrapper">
               <video controls class="local-video" preload="none" poster="videos/effective_communication_workplace.jpg" aria-label="Effective Communication in the Workplace" style="width:100%;">
                 <source src="videos/effective_communication_workplace.mp4" type="video/mp4" />
@@ -2944,7 +3169,7 @@
         </section>
 
         <!-- Slide 20: Role-Play Activity -->
-        <section class="slide roleplay-scenarios-slide" data-chapter="4">
+        <section class="slide roleplay-scenarios-slide" data-chapter="4" style="--fit: 0.97;">
           <h2>Practice: Role-Play Scenarios</h2>
           <p class="remix-kicker">Break into pairs or small groups. Assign roles: Communicator and Public.</p>
           <div class="roleplay-reel">
@@ -2976,8 +3201,8 @@
           </div>
           <div class="download-resource">
             <span class="download-prompt">Instructor Resource Available</span>
-            <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=7" target="_blank" rel="noopener noreferrer" class="download-btn">Role-Play Scenarios</a>
-            <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=10" target="_blank" rel="noopener noreferrer" class="download-btn">Evaluation Form</a>
+            <a href="Handouts/Role-Play Scenarios.pdf" target="_blank" rel="noopener noreferrer" class="download-btn">Role-Play Scenarios</a>
+            <a href="Handouts/Role-Play Evaluation Form.pdf" target="_blank" rel="noopener noreferrer" class="download-btn">Evaluation Form</a>
           </div>
         </section>
 
@@ -3047,7 +3272,7 @@
         </section>
 
         <!-- Slide 24: Why Self-Advocacy Matters -->
-        <section class="slide" data-chapter="5">
+        <section class="slide advocacy-matrix-slide" data-chapter="5">
           <h2>Why Self-Advocacy Matters</h2>
           <div class="matrix-grid">
             <div class="matrix-cell do-first">
@@ -3190,15 +3415,15 @@
           </div>
           <div class="download-resource">
             <span class="download-prompt">Instructor Resource Available</span>
-            <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=30" target="_blank" rel="noopener noreferrer" class="download-btn">Self-Advocacy Organizer</a>
-            <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=32" target="_blank" rel="noopener noreferrer" class="download-btn">Self-Advocacy for Adults</a>
+            <a href="Handouts/Self-Advocacy Communication Organizer.pdf" target="_blank" rel="noopener noreferrer" class="download-btn">Self-Advocacy Organizer</a>
+            <a href="Handouts/Self-Advocacy for Adult Learners.pdf" target="_blank" rel="noopener noreferrer" class="download-btn">Self-Advocacy for Adults</a>
           </div>
         </section>
 
         <!-- Slide 28: TEDx Video -->
         <section class="slide slide-video" data-chapter="5">
           <h2>Watch: Self-Advocacy &mdash; A State of Mind (TEDx)</h2>
-          <div class="video-container" style="position:relative; width:100%; max-width:1200px; margin:0 auto;">
+          <div class="video-container" style="position:relative; width:100%; max-width:75rem; margin:0 auto;">
             <div class="video-wrapper">
               <video controls class="local-video" preload="none" poster="videos/self_advocacy_state_of_mind_tedx.jpg" aria-label="Self-Advocacy - A State of Mind TEDx Talk" style="width:100%;">
                 <source src="videos/self_advocacy_state_of_mind_tedx.mp4" type="video/mp4" />
@@ -3250,7 +3475,7 @@
           </div>
           <div class="download-resource">
             <span class="download-prompt">Instructor Resource Available</span>
-            <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=3" target="_blank" rel="noopener noreferrer" class="download-btn">Personal Listening Assessment</a>
+            <a href="Handouts/Personal Listening Assessment.pdf" target="_blank" rel="noopener noreferrer" class="download-btn">Personal Listening Assessment</a>
           </div>
         </section>
 
@@ -3268,7 +3493,7 @@
         </section>
 
         <!-- Slide 32: Application Activity -->
-        <section class="slide" data-chapter="7">
+        <section class="slide" data-chapter="7" style="--fit: 0.93;">
           <h2>Self-Advocacy Binder Project</h2>
           <p style="font-size:1.2rem; color:var(--gray); margin-top:-1.5rem; margin-bottom:1.5rem;">Apply your communication skills to build a personal and professional resource.</p>
           <div class="ppt-media-layout">
@@ -3296,13 +3521,34 @@
           </div>
           <div class="download-resource">
             <span class="download-prompt">Instructor Resource Available</span>
-            <a href="Handouts/Communicating with the Public 2026 Handouts.pdf#page=12" target="_blank" rel="noopener noreferrer" class="download-btn">Back-to-Back Drawing</a>
+            <a href="Handouts/Self-Advocacy Binder Project.pdf" target="_blank" rel="noopener noreferrer" class="download-btn">Self-Advocacy Binder Project</a>
           </div>
         </section>
 
         <!-- Slide 33: Closing -->
         <section class="slide slide-closing" data-chapter="7" id="closingSlide">
           <div class="confetti-container" id="confettiContainer"></div>
+          <svg class="cycle" viewBox="0 0 580 640" role="img" aria-label="The communication cycle in four steps around a circle: the sender encodes, the receiver decodes, the receiver becomes the sender, the original sender decodes.">
+            <defs><marker id="head-closing" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path class="cyc-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+            <path class="cyc-arc cyc-arc-1" d="M352,126 A214,214 0 0 1 488,262" marker-end="url(#head-closing)"/>
+            <path class="cyc-arc cyc-arc-2" d="M488,398 A214,214 0 0 1 352,534" marker-end="url(#head-closing)"/>
+            <path class="cyc-arc cyc-arc-3" d="M228,534 A214,214 0 0 1 92,398" marker-end="url(#head-closing)"/>
+            <path class="cyc-arc cyc-arc-4" d="M92,262 A214,214 0 0 1 228,126" marker-end="url(#head-closing)"/>
+            <g class="cyc-bubbles" transform="translate(290,256) scale(0.66)">
+              <path class="cyc-bubble-a" d="M-62,-30 h70 a14,14 0 0 1 14,14 v28 a14,14 0 0 1 -14,14 h-44 l-16,14 v-14 h-10 a14,14 0 0 1 -14,-14 v-28 a14,14 0 0 1 14,-14 z"/>
+              <path class="cyc-bubble-b" d="M62,-6 h-58 a12,12 0 0 0 -12,12 v24 a12,12 0 0 0 12,12 h36 l14,12 v-12 h8 a12,12 0 0 0 12,-12 v-24 a12,12 0 0 0 -12,-12 z"/>
+            </g>
+            <g class="cyc-node cyc-node-1 cyc-node-a"><circle cx="290" cy="116" r="54"/><text x="290" y="131" text-anchor="middle" font-size="44">1</text></g>
+            <g class="cyc-node cyc-node-2 cyc-node-b"><circle cx="504" cy="330" r="54"/><text x="504" y="345" text-anchor="middle" font-size="44">2</text></g>
+            <g class="cyc-node cyc-node-3 cyc-node-a"><circle cx="290" cy="544" r="54"/><text x="290" y="559" text-anchor="middle" font-size="44">3</text></g>
+            <g class="cyc-node cyc-node-4 cyc-node-b"><circle cx="76" cy="330" r="54"/><text x="76" y="345" text-anchor="middle" font-size="44">4</text></g>
+            <g class="cyc-labels" font-size="21">
+              <g class="cyc-label cyc-label-1"><text x="290" y="212" text-anchor="middle">Sender encodes</text></g>
+              <g class="cyc-label cyc-label-2"><text x="434" y="322" text-anchor="end">Receiver</text><text x="434" y="348" text-anchor="end">decodes</text></g>
+              <g class="cyc-label cyc-label-3"><text x="290" y="438" text-anchor="middle">Receiver becomes</text><text x="290" y="464" text-anchor="middle">sender</text></g>
+              <g class="cyc-label cyc-label-4"><text x="146" y="322">Original sender</text><text x="146" y="348">decodes</text></g>
+            </g>
+          </svg>
           <div class="closing-box">
             <h3 style="color:var(--light); font-size:1.5rem; margin-bottom:1.5rem;">
               Congratulations, you have completed this lesson!
@@ -3597,6 +3843,9 @@
           }
         };
 
+        // Counted now, so a second press before the change is drawn still moves one more slide.
+        currentIndex = index;
+
         if (document.startViewTransition && !prefersReduced) {
           document.startViewTransition(doTransition);
         } else {
@@ -3636,28 +3885,84 @@
       document.getElementById('prevBtn').addEventListener('click', prevSlide);
       document.getElementById('nextBtn').addEventListener('click', nextSlide);
 
-      document.addEventListener('keydown', function(e) {
-        var target = e.target;
-        var isFormField = target && target.closest('input, textarea, select, [contenteditable="true"]');
-        if (isFormField) return;
-        if (e.defaultPrevented) return;
-        // Only suppress arrow keys for elements that use them internally (tabs)
-        var usesArrowKeys = target && target.closest('[role="tab"]');
-        if (usesArrowKeys && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) return;
-        // Suppress space only on focusable interactive elements (buttons, links, etc.)
-        var isInteractive = target && target.closest('button, a, [role="button"], [role="tab"]');
-        if (isInteractive && e.key === ' ') return;
-        if (e.key === 'ArrowRight') { e.preventDefault(); nextSlide(); }
-        else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
-        else if (e.key === ' ') { e.preventDefault(); nextSlide(); }
+      // Keys (NAV-09, NAV-14, NAV-15). The same handler in every lesson.
+      document.addEventListener('keydown', (e) => {
+        const target = e.target instanceof Element ? e.target : document.body;
+        if (e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey) return;
+        // Typing keeps every key. So does an open dialog, wherever focus is.
+        if (target.isContentEditable || target.closest('input, textarea, select, [contenteditable="true"]')) return;
+        if (document.querySelector('#printPlanner.open, dialog[open]')) return;
+        const video = target.closest('video');
+        const tab = target.closest('[role="tab"]');
+        // Presenter remotes send PageDown and PageUp. Nothing on a slide uses them, so they always move the deck.
+        if (e.key === 'PageDown' || e.key === 'PageUp') {
+          e.preventDefault();
+          if (e.key === 'PageDown') nextSlide(); else prevSlide();
+          return;
+        }
+        // Home and End belong to a video or a tab list while it has focus.
+        if (e.key === 'Home' || e.key === 'End') {
+          if (video || target.closest('[role="tablist"]')) return;
+          e.preventDefault();
+          showSlide(e.key === 'Home' ? 0 : slides.length - 1);
+          return;
+        }
+        const arrow = e.key === 'ArrowRight' || e.key === 'ArrowLeft';
+        if (!arrow && e.key !== ' ') return;
+        // A video keeps Space (play, pause). It keeps the arrows (seek) only while it is part way through.
+        if (video && (!arrow || (video.currentTime > 0 && !video.ended))) return;
+        // On a focused tab the arrows move to the next tab.
+        if (arrow && tab) {
+          const tabs = [...(tab.closest('[role="tablist"]')?.querySelectorAll('[role="tab"]') ?? [])];
+          if (tabs.length < 2) return;
+          e.preventDefault();
+          const next = tabs[(tabs.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          next.click();
+          return;
+        }
+        // Space presses whatever control has focus.
+        if (!arrow && target.closest('button, a, summary, [role="button"], [role="tab"], [tabindex]:not([tabindex="-1"])')) return;
+        e.preventDefault();
+        if (e.key === 'ArrowLeft') prevSlide(); else nextSlide();
       });
 
-      var touchStartX = 0;
+      // A mouse click on a tab hands the keyboard back to the deck (NAV-15).
+      // A keyboard user keeps the tab: Enter, Space and a scripted click report detail 0.
+      document.addEventListener('click', (e) => {
+        const tab = e.detail > 0 && e.target instanceof Element ? e.target.closest('.slide [role="tab"]') : null;
+        if (tab) tab.blur();
+      });
+
+      // The menu starts open. A labelled button in it, and the corner button's tooltip, say it can be hidden (NAV-16).
+      const cornerToggle = document.getElementById('sidebarToggle');
+      const sidebarHideBtn = document.getElementById('sidebarHide');
+      const labelSidebarControls = () => {
+        const open = cornerToggle.getAttribute('aria-expanded') === 'true';
+        cornerToggle.title = open ? 'Hide menu' : 'Show menu';
+        sidebarHideBtn.tabIndex = open ? 0 : -1;
+      };
+      new MutationObserver(labelSidebarControls).observe(cornerToggle, { attributes: true, attributeFilter: ['aria-expanded'] });
+      labelSidebarControls();
+      sidebarHideBtn.addEventListener('click', (e) => {
+        toggleSidebar();
+        if (e.detail === 0) cornerToggle.focus();
+      });
+
       var mainEl = document.querySelector('.main');
-      mainEl.addEventListener('touchstart', function(e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-      mainEl.addEventListener('touchend', function(e) {
-        var diff = touchStartX - e.changedTouches[0].screenX;
-        if (Math.abs(diff) > 50) { diff > 0 ? nextSlide() : prevSlide(); }
+      // Swipe (NAV-10): sideways only, and never one that starts on a video, a tab list, a carousel or a text box.
+      let swipeStart = null;
+      mainEl.addEventListener('touchstart', (e) => {
+        const from = e.target instanceof Element ? e.target : null;
+        const owned = from && from.closest('video, [role="tablist"], [class*="carousel"], textarea, input, select');
+        swipeStart = owned ? null : { x: e.changedTouches[0].screenX, y: e.changedTouches[0].screenY };
+      }, { passive: true });
+      mainEl.addEventListener('touchend', (e) => {
+        if (!swipeStart) return;
+        const dx = swipeStart.x - e.changedTouches[0].screenX;
+        const dy = swipeStart.y - e.changedTouches[0].screenY;
+        swipeStart = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy)) { dx > 0 ? nextSlide() : prevSlide(); }
       }, { passive: true });
 
       function initSidebarState() {

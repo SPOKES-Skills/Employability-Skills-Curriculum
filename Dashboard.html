@@ -64,6 +64,7 @@
                 description: 'Master prioritization, scheduling, and daily planning strategies for workplace success.',
                 themeKey: 'time',
                 path: 'lesson-time-management/index.html',
+                instructorPage: 'instructor/lesson-time-management.html',
                 status: 'ready',
                 slides: 37,
                 chapters: 7,
@@ -76,6 +77,7 @@
                 description: 'Build confidence and master techniques for successful job interviews.',
                 themeKey: 'interview',
                 path: 'lesson-interview-skills/index.html',
+                instructorPage: 'instructor/lesson-interview-skills.html',
                 status: 'ready',
                 slides: 36,
                 chapters: 7,
@@ -88,6 +90,7 @@
                 description: 'Develop personal responsibility, goal-setting, and professional growth habits.',
                 themeKey: 'accountability',
                 path: 'lesson-employee-accountability/index.html',
+                instructorPage: 'instructor/lesson-employee-accountability.html',
                 status: 'ready',
                 slides: 35,
                 chapters: 7,
@@ -100,6 +103,7 @@
                 description: 'Master active listening, communication styles, congruent messaging, and self-advocacy.',
                 themeKey: 'communication',
                 path: 'lesson-communicating-with-the-public/index.html',
+                instructorPage: 'instructor/lesson-communicating-with-the-public.html',
                 status: 'ready',
                 slides: 33,
                 chapters: 7,
@@ -112,6 +116,7 @@
                 description: 'Recognize anger triggers and work through them with the Embrace-Express-Work Through framework.',
                 themeKey: 'anger',
                 path: 'lesson-controlling-anger/index.html',
+                instructorPage: 'instructor/lesson-controlling-anger.html',
                 status: 'ready',
                 slides: 33,
                 chapters: 7,
@@ -124,6 +129,7 @@
                 description: 'Apply structured frameworks, critical thinking, and group decision-making techniques.',
                 themeKey: 'problemSolving',
                 path: 'lesson-problem-solving-and-decision-making/index.html',
+                instructorPage: 'instructor/lesson-problem-solving-and-decision-making.html',
                 status: 'ready',
                 slides: 28,
                 chapters: 7,
@@ -173,10 +179,13 @@
             }
 
             const link = document.createElement('a');
-            link.href = path;
+            // The classroom ZIP contains just the presentations and their print materials.
+            const guide = location.protocol !== 'file:' && sanitizeLessonPath(lesson.instructorPage);
+            link.href = guide || path;
             link.className = 'module-card';
             title.id = 'lesson-title-' + index;
             link.setAttribute('aria-labelledby', title.id);
+            if (guide) link.setAttribute('aria-description', 'Open instructor materials and lesson options');
             const cover = document.createElement('img');
             cover.alt = '';
             cover.addEventListener('error', () => cover.remove(), { once: true });

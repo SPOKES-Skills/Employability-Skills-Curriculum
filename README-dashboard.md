@@ -26,7 +26,9 @@ The dashboard is responsible for:
 
 ### Link Integrity
 
-- All module links resolve to valid `index.html` targets
+- On the website, each released card opens its `instructorPage`. The **Open lesson** button opens the presentation at the registry’s `path` in a new tab. **All lessons** returns to the dashboard.
+- Keep each guide’s PDFs, page counts and slide numbers in sync with the linked presentation. Check its printable and editable links after a resource change.
+- The classroom ZIP and JavaScript-free links open the presentations directly.
 - Dead or renamed module paths are updated before release
 
 ### Responsiveness

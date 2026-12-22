@@ -22,6 +22,7 @@ COMPARED_FIELDS = (
     "description",
     "themeKey",
     "path",
+    "instructorPage",
     "status",
     "slides",
     "chapters",
@@ -168,6 +169,18 @@ def main() -> int:
         problems.append(f"{lesson_id}: in FALLBACK_LESSONS but missing from lesson-registry.json")
 
     for lesson_id in sorted(registry.keys() & fallback.keys()):
+        lesson = registry[lesson_id]
+        if lesson["status"] == "ready":
+            guide = lesson.get("instructorPage", "")
+            page = REPO_ROOT / guide
+            if not guide.startswith("instructor/") or not page.is_file():
+                problems.append(f"{lesson_id}: missing instructor page")
+            else:
+                html = page.read_text(encoding="utf-8")
+                if f'href="../{lesson["path"]}" class="go"' not in html:
+                    problems.append(f"{lesson_id}: Open lesson must launch this presentation")
+                if 'href="../Dashboard.html"' not in html:
+                    problems.append(f"{lesson_id}: missing All lessons link")
         for field in COMPARED_FIELDS:
             reg_value = nested_value(registry[lesson_id], field)
             fb_value = nested_value(fallback[lesson_id], field)
